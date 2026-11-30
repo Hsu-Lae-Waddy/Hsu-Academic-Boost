@@ -3169,295 +3169,428 @@ False</div>
   `
 },
 {
-  title: "🔴 Encapsulation",
+  title: "🟡 E/I/P/A Pillars of OOP",
   content: `
-    <h2>🔴 Encapsulation in Python</h2>
+    <h2>🟡 The Four Pillars of Object-Oriented Programming</h2>
 
     <p>
-      <strong>Encapsulation</strong> is one of the four fundamental principles
-      of Object-Oriented Programming (OOP). It means combining data
-      (attributes) and the methods that work with that data inside a class,
-      while controlling how that data can be accessed or modified.
-    </p>
-
-    <p>
-      In simple words, encapsulation helps protect an object's data from
-      being changed directly in ways that could cause problems.
-    </p>
-
-    <h3>1. What Is Encapsulation?</h3>
-
-    <p>
-      Imagine you have a bank account with $1,000.
-      You should not be able to withdraw $5,000 because you do not have
-      enough money.
-    </p>
-
-    <p>
-      A bank account system needs rules to control how money is accessed
-      and changed.
-    </p>
-
-    <p>
-      This is where encapsulation becomes useful!
+      Object-Oriented Programming (OOP) has four fundamental principles.
+      They are called the <strong>Four Pillars of OOP</strong>.
     </p>
 
     <ul>
-      <li><strong>Data:</strong> The account balance.</li>
-      <li><strong>Methods:</strong> Deposit money and withdraw money.</li>
-      <li><strong>Protection:</strong> Prevent invalid transactions.</li>
+      <li><strong>E – Encapsulation</strong></li>
+      <li><strong>I – Inheritance</strong></li>
+      <li><strong>P – Polymorphism</strong></li>
+      <li><strong>A – Abstraction</strong></li>
     </ul>
 
-    <h3>2. Why Do We Need Encapsulation?</h3>
+    <p>
+      Let's understand these four concepts through a simple
+      everyday-life example!
+    </p>
 
-    <p>Encapsulation helps us:</p>
+    <h3>🍜 Imagine This Situation...</h3>
+
+    <p>
+      Your older sister wants to eat instant spicy noodles.
+      She asks you to go to an ABC Store and buy one packet of noodles.
+    </p>
+
+    <p>
+      You go to the store, buy one packet, and bring it home.
+      But how can this simple situation explain the four pillars of OOP?
+    </p>
+
+    <h3>1. Encapsulation – Packing Everything Together</h3>
+
+    <p>
+      When you buy a packet of instant noodles, it contains
+      noodles and seasoning packets together inside one package.
+    </p>
+
+    <p>
+      The ingredients and related information are organized
+      inside the package.
+    </p>
+
+    <p>
+      In OOP, <strong>Encapsulation</strong> means combining data
+      and the methods that work with that data inside one class,
+      while controlling access to that data.
+    </p>
+
+    <p><strong>Remember:</strong> Encapsulation = Grouping and protecting data.</p>
+
+    <h3>2. Abstraction – Hiding Unnecessary Details</h3>
+
+    <p>
+      Your sister simply tells you:
+      <strong>"I want to eat instant spicy noodles."</strong>
+    </p>
+
+    <p>
+      She doesn't need to know how the noodle company produces the noodles,
+      processes the ingredients, or packages the product.
+    </p>
+
+    <p>
+      She only needs the essential result: instant noodles that she can eat.
+    </p>
+
+    <p>
+      In OOP, <strong>Abstraction</strong> means hiding complex
+      implementation details and showing only the essential
+      features that users need.
+    </p>
+
+    <p><strong>Remember:</strong> Abstraction = Hiding complexity and showing essentials.</p>
+
+    <h3>3. Inheritance – ABC Store Branches</h3>
+
+    <p>
+      Imagine ABC Store has many branches in different locations.
+      They all belong to the same store company.
+    </p>
+
+    <p>
+      Each branch follows the same basic company rules and uses
+      the same brand identity.
+    </p>
+
+    <p>
+      In OOP, <strong>Inheritance</strong> allows one class
+      (child class) to inherit attributes and methods from another
+      class (parent class).
+    </p>
+
+    <p>
+      Just like ABC Store branches share common features from
+      their parent company, child classes can reuse features
+      from parent classes.
+    </p>
+
+    <p><strong>Remember:</strong> Inheritance = Reusing features from a parent class.</p>
+
+    <h3>4. Polymorphism – Different ABC Store Branches</h3>
+
+    <p>
+      Although all branches belong to ABC Store, they may be different.
+    </p>
 
     <ul>
-      <li>Protect important data from accidental changes.</li>
-      <li>Control how attributes are accessed and modified.</li>
-      <li>Validate information before changing data.</li>
-      <li>Keep code organized and easier to maintain.</li>
-      <li>Reduce unexpected errors in a program.</li>
+      <li>One branch may be large and have many products.</li>
+      <li>Another branch may be small and have fewer products.</li>
+      <li>One branch may offer additional services.</li>
     </ul>
 
-    <h3>3. Access Levels in Python</h3>
-
     <p>
-      Python uses naming conventions to indicate whether attributes
-      are intended for public, protected, or private use.
-    </p>
-
-    <p>There are three commonly discussed access levels:</p>
-
-    <h4>1. Public Attributes</h4>
-
-    <p>
-      Public attributes can be accessed and modified from inside
-      and outside the class.
-    </p>
-
-    <div class="code-block">class Student:
-
-    def __init__(self, name):
-        self.name = name
-
-student1 = Student("Alex")
-
-print(student1.name)
-
-student1.name = "John"
-
-print(student1.name)</div>
-
-    <strong>Output:</strong>
-
-    <div class="code-block">Alex
-John</div>
-
-    <p>
-      <strong>Explanation:</strong>
-      The attribute <code>name</code> is public because it does not
-      begin with an underscore. We can access and change it directly.
-    </p>
-
-    <h4>2. Protected Attributes (_attribute)</h4>
-
-    <p>
-      A protected attribute begins with a single underscore
-      (<code>_</code>).
+      They share the same store identity, but their behavior
+      or implementation can differ.
     </p>
 
     <p>
-      It indicates that the attribute is intended for internal use
-      within the class and its subclasses.
+      In OOP, <strong>Polymorphism</strong> means that the same
+      method or interface can produce different behaviors
+      depending on the object using it.
     </p>
 
-    <div class="code-block">class Student:
+    <p><strong>Remember:</strong> Polymorphism = Same interface, different behaviors.</p>
 
-    def __init__(self, name, age):
-        self.name = name
-        self._age = age
-
-student1 = Student("Alex", 15)
-
-print(student1.name)
-print(student1._age)</div>
-
-    <strong>Output:</strong>
-
-    <div class="code-block">Alex
-15</div>
-
-    <p>
-      <strong>Important:</strong>
-      Python does not strictly prevent access to a protected attribute.
-      The single underscore is a convention that tells other programmers
-      to treat it as an internal attribute.
-    </p>
-
-    <h4>3. Private Attributes (__attribute)</h4>
-
-    <p>
-      A private attribute begins with two underscores
-      (<code>__</code>).
-    </p>
-
-    <p>
-      Python uses a mechanism called <strong>name mangling</strong>
-      to make accidental access from outside the class more difficult.
-    </p>
-
-    <div class="code-block">class Student:
-
-    def __init__(self, name, password):
-        self.name = name
-        self.__password = password
-
-student1 = Student("Alex", "abc123")
-
-print(student1.name)
-
-# This will cause an AttributeError
-# print(student1.__password)</div>
-
-    <strong>Output:</strong>
-
-    <div class="code-block">Alex</div>
-
-    <p>
-      The private attribute cannot normally be accessed using
-      <code>student1.__password</code>.
-    </p>
-
-    <p>
-      Python internally changes its name to something similar to
-      <code>_Student__password</code>.
-      This process is called <strong>name mangling</strong>.
-    </p>
-
-    <p>
-      Private attributes are not completely inaccessible.
-      Name mangling helps prevent accidental access, but it is not
-      a strict security mechanism.
-    </p>
-
-    <h3>4. Comparison of Public, Protected, and Private</h3>
+    <h3>📌 Let's Remember All Four!</h3>
 
     <div class="table-responsive">
       <table>
         <thead>
           <tr>
-            <th>Access Level</th>
-            <th>Syntax</th>
-            <th>Meaning</th>
+            <th>Concept</th>
+            <th>Instant Noodle Example</th>
+            <th>Main Idea</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Public</td>
-            <td>name</td>
-            <td>Can be accessed normally from outside the class.</td>
+            <td>Encapsulation</td>
+            <td>Noodles and seasoning grouped inside one package.</td>
+            <td>Grouping and protecting data.</td>
           </tr>
           <tr>
-            <td>Protected</td>
-            <td>_name</td>
-            <td>Intended for internal use; access is still possible.</td>
+            <td>Abstraction</td>
+            <td>Your sister only needs the noodles, not the manufacturing details.</td>
+            <td>Hiding complexity.</td>
           </tr>
           <tr>
-            <td>Private</td>
-            <td>__name</td>
-            <td>Uses name mangling to discourage direct access.</td>
+            <td>Inheritance</td>
+            <td>ABC Store branches share features from the parent company.</td>
+            <td>Reusing features.</td>
+          </tr>
+          <tr>
+            <td>Polymorphism</td>
+            <td>Different branches provide different services or experiences.</td>
+            <td>Different behaviors.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h3>5. Using Methods to Access Private Attributes</h3>
+    <h3>🧠 Easy Way to Memorize</h3>
+
+    <ul>
+      <li>🔒 Encapsulation – Protect and organize.</li>
+      <li>🎭 Abstraction – Hide unnecessary details.</li>
+      <li>👨‍👩‍👧 Inheritance – Reuse from parents.</li>
+      <li>🔄 Polymorphism – One interface, different behaviors.</li>
+    </ul>
 
     <p>
-      If an attribute is private, we can create methods inside the class
-      to access or modify it.
+      <strong>Final thought:</strong> These four principles help
+      programmers build software that is organized, reusable,
+      flexible, and easier to maintain.
+    </p>
+  `
+},
+{
+  title: "🔴 Encapsulation",
+  content: `
+    <h2>🔴 Encapsulation in Python</h2>
+
+    <p>
+      <strong>Encapsulation</strong> is one of the four main pillars of Object-Oriented Programming (OOP).
+      It means combining data (attributes) and the methods that work with that data inside one class.
+      It also helps control how other parts of a program access or modify that data.
     </p>
 
+    <h3>🍜 Everyday Example: Instant Noodles</h3>
+
     <p>
-      These methods are commonly called <strong>getter</strong> and
-      <strong>setter</strong> methods.
+      Imagine your older sister wants to eat instant noodles. She asks you to buy one packet from ABC Store.
+      When you buy the noodles, the noodles and seasoning are packed together inside one package.
     </p>
 
     <ul>
-      <li><strong>Getter:</strong> Returns the value of an attribute.</li>
-      <li><strong>Setter:</strong> Changes the value of an attribute after checking it.</li>
+      <li><strong>Encapsulation:</strong> The noodles and seasoning are grouped together inside one package.</li>
+      <li><strong>Abstraction:</strong> Your sister can prepare the noodles without knowing the factory's manufacturing process.</li>
     </ul>
 
-    <h4>Example: Getter and Setter</h4>
+    <p>
+      In Python, a class groups related data and methods together. It can also control how that data is accessed.
+    </p>
+
+    <h3>1. Why Do We Need Encapsulation?</h3>
+
+    <p>
+      Imagine you are creating a bank account program. A user should not be able to change their account balance
+      to any number they want.
+    </p>
+
+    <p>
+      Without proper control, someone might accidentally or intentionally change the balance directly.
+      Encapsulation helps us protect important data and provide controlled ways to work with it.
+    </p>
+
+    <h3>2. Accessing Attributes in Python</h3>
+
+    <p>
+      Python commonly uses three naming conventions for attributes:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Syntax</th>
+          <th>Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Public</td>
+          <td><code>name</code></td>
+          <td>Can be accessed from inside and outside the class.</td>
+        </tr>
+        <tr>
+          <td>Protected</td>
+          <td><code>_name</code></td>
+          <td>Conventionally intended for internal use and subclasses.</td>
+        </tr>
+        <tr>
+          <td>Private</td>
+          <td><code>__name</code></td>
+          <td>Uses name mangling to make accidental access harder.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      <strong>Important:</strong> Python does not enforce public, protected, and private access in the same way
+      as languages such as Java. The underscore conventions communicate how an attribute should be used.
+      Double underscores trigger name mangling; they do not provide complete security.
+    </p>
+
+    <h3>3. Public Attributes</h3>
+
+    <p>
+      A <strong>public attribute</strong> can be accessed and changed from outside the class.
+      It does not begin with an underscore.
+    </p>
 
     <div class="code-block">class Student:
-
     def __init__(self, name, age):
         self.name = name
-        self.__age = age
+        self.age = age
 
-    # Getter
-    def get_age(self):
-        return self.__age
+student1 = Student("Alice", 15)
 
-    # Setter
-    def set_age(self, age):
-        if age > 0:
-            self.__age = age
-        else:
-            print("Invalid age!")
+print(student1.name)
+print(student1.age)
 
-student1 = Student("Alex", 15)
+student1.age = 16
 
-# Get the age
-print(student1.get_age())
-
-# Change the age
-student1.set_age(16)
-
-print(student1.get_age())
-
-# Try an invalid age
-student1.set_age(-5)
-
-print(student1.get_age())</div>
+print(student1.age)</div>
 
     <strong>Output:</strong>
-
-    <div class="code-block">15
-16
-Invalid age!
+    <div class="code-block">Alice
+15
 16</div>
 
-    <p><strong>Explanation:</strong></p>
+    <p>
+      <strong>Explanation:</strong> We can directly access <code>name</code> and <code>age</code>.
+      We can also change the age from outside the class.
+    </p>
+
+    <h3>4. Protected Attributes</h3>
+
+    <p>
+      A <strong>protected attribute</strong> starts with one underscore (<code>_</code>).
+      It indicates that the attribute is intended for internal use or use by subclasses.
+    </p>
+
+    <div class="code-block">class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self._age = age
+
+student1 = Student("Alice", 15)
+
+print(student1.name)
+print(student1._age) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Alice
+15  </div>
+
+    <p>
+      <strong>Explanation:</strong> Python still allows us to access <code>_age</code> from outside the class.
+      The underscore is a warning or convention for programmers: "This attribute is intended for internal use."
+    </p>
+
+    <h3>5. Private Attributes</h3>
+
+    <p>
+      A <strong>private attribute</strong> starts with two underscores (<code>__</code>).
+      Python changes its internal name through a process called <strong>name mangling</strong>.
+      This helps prevent accidental access or overriding.
+    </p>
+
+    <div class="code-block">class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance
+
+account = BankAccount(5000)
+
+print(account.__balance) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">AttributeError: 'BankAccount' object has no attribute '__balance' </div>
+
+    <p>
+      <strong>Explanation:</strong> We cannot normally access <code>__balance</code> using that name
+      from outside the class.
+    </p>
+
+    <p>
+      Python internally changes the attribute name to something like
+      <code>_BankAccount__balance</code>. This is called name mangling.
+      It is not a security feature, so it is still possible to access the mangled name.
+    </p>
+
+    <h3>6. Getters and Setters</h3>
+
+    <p>
+      If an attribute is intended to be private, how can we read or change its value?
+      We can create methods called <strong>getters</strong> and <strong>setters</strong>.
+    </p>
+
+    <ul>
+      <li><strong>Getter:</strong> A method used to retrieve an attribute's value.</li>
+      <li><strong>Setter:</strong> A method used to update an attribute's value, often with validation.</li>
+    </ul>
+
+    <h4>Example: Bank Account</h4>
+
+    <div class="code-block">class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance
+
+    # Getter
+    def get_balance(self):
+        return self.__balance
+
+    # Setter
+    def set_balance(self, amount):
+        if amount >= 0:
+            self.__balance = amount
+        else:
+            print("Balance cannot be negative!")
+
+account = BankAccount(5000)
+
+print("Current Balance:", account.get_balance())
+
+account.set_balance(8000)
+print("Updated Balance:", account.get_balance())
+
+account.set_balance(-2000)
+print("Final Balance:", account.get_balance()) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Current Balance: 5000
+Updated Balance: 8000
+Balance cannot be negative!
+Final Balance: 8000</div>
+
+    <p>
+      <strong>Explanation:</strong>
+    </p>
 
     <ol>
-      <li><code>__age</code> is a private attribute.</li>
-      <li><code>get_age()</code> returns the current age.</li>
-      <li><code>set_age()</code> checks whether the new age is valid.</li>
-      <li>If the age is greater than zero, the value is updated.</li>
-      <li>If the age is invalid, the original value remains unchanged.</li>
+      <li><code>__balance</code> stores the account balance.</li>
+      <li><code>get_balance()</code> returns the current balance.</li>
+      <li><code>set_balance()</code> checks whether the new amount is valid.</li>
+      <li>If the amount is negative, the method rejects the update.</li>
     </ol>
 
     <p>
-      This gives us control over how the private attribute is accessed
-      and modified.
+      This gives us more control than allowing anyone to change the balance directly.
     </p>
 
-    <h3>6. Using @property in Encapsulation</h3>
+    <h3>7. Using @property</h3>
 
     <p>
-      Python also provides the <strong>@property</strong> decorator.
-      It allows us to access a method like an attribute while still
-      controlling how its value is retrieved or changed.
+      Python provides another convenient way to manage attributes using the
+      <strong><code>@property</code></strong> decorator.
     </p>
 
-    <div class="code-block">class Student:
+    <p>
+      It allows us to access a method like an ordinary attribute.
+      We can also use <code>@attribute_name.setter</code> to control how a value is updated.
+    </p>
 
-    def __init__(self, name, age):
-        self.name = name
-        self.__age = age
+    <h4>Example: Student Age</h4>
+
+    <div class="code-block">class Student:
+    def __init__(self, age):
+        self.age = age
 
     @property
     def age(self):
@@ -3468,55 +3601,84 @@ Invalid age!
         if value > 0:
             self.__age = value
         else:
-            print("Invalid age!")
+            print("Age must be greater than 0!")
 
-student1 = Student("Alex", 15)
+student1 = Student(15)
 
-print(student1.age)
+print("Age:", student1.age)
 
 student1.age = 16
+print("Updated Age:", student1.age)
 
-print(student1.age)
-
-student1.age = -5</div>
+student1.age = -5
+print("Final Age:", student1.age)</div>
 
     <strong>Output:</strong>
+    <div class="code-block">Age: 15
+Updated Age: 16
+Age must be greater than 0!
+Final Age: 16</div>
 
-    <div class="code-block">15
-16
-Invalid age!</div>
-
-    <p><strong>How does it work?</strong></p>
+    <p>
+      <strong>Explanation:</strong>
+    </p>
 
     <ul>
-      <li><code>@property</code> allows us to read age using <code>student1.age</code>.</li>
-      <li><code>@age.setter</code> allows us to control what happens when assigning a new age.</li>
-      <li>The actual stored value is kept in the private attribute <code>__age</code>.</li>
+      <li><code>@property</code> lets us read <code>student1.age</code> like a normal attribute.</li>
+      <li><code>@age.setter</code> controls what happens when we assign a new value to <code>student1.age</code>.</li>
+      <li>The setter checks the value before storing it in <code>__age</code>.</li>
     </ul>
 
     <p>
-      Notice that we do not need to call <code>get_age()</code>
-      or <code>set_age()</code> directly.
+      Notice that we write <code>student1.age = 16</code>, not
+      <code>student1.set_age(16)</code>. The property handles the method call behind the scenes.
     </p>
 
-    <h3>7. Real-World Example: Bank Account</h3>
+    <h3>8. Getters and Setters vs. @property</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Getters and Setters</th>
+          <th>@property</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Reading</td>
+          <td><code>get_age()</code></td>
+          <td><code>student.age</code></td>
+        </tr>
+        <tr>
+          <td>Updating</td>
+          <td><code>set_age(16)</code></td>
+          <td><code>student.age = 16</code></td>
+        </tr>
+        <tr>
+          <td>Style</td>
+          <td>Explicit method calls</td>
+          <td>Attribute-like access</td>
+        </tr>
+      </tbody>
+    </table>
 
     <p>
-      Let's build a simple bank account system using encapsulation.
-      The account balance should not be changed directly.
+      Both approaches can provide controlled access to data.
+      <code>@property</code> is especially useful when you want attribute-style access with validation.
+    </p>
+
+    <h3>9. Real-World Example: Complete Bank Account</h3>
+
+    <p>
+      Let's combine encapsulation, private attributes, and methods in one practical example.
     </p>
 
     <div class="code-block">class BankAccount:
-
     def __init__(self, owner, balance):
         self.owner = owner
         self.__balance = balance
 
-    # Check account balance
-    def get_balance(self):
-        return self.__balance
-
-    # Deposit money
     def deposit(self, amount):
         if amount > 0:
             self.__balance += amount
@@ -3524,184 +3686,184 @@ Invalid age!</div>
         else:
             print("Invalid deposit amount!")
 
-    # Withdraw money
     def withdraw(self, amount):
         if amount <= 0:
             print("Invalid withdrawal amount!")
-
-        elif amount > self.__balance:
-            print("Insufficient balance!")
-
-        else:
+        elif amount <= self.__balance:
             self.__balance -= amount
             print("Withdrawal successful!")
+        else:
+            print("Insufficient balance!")
 
-account1 = BankAccount("Alex", 1000)
+    def get_balance(self):
+        return self.__balance
 
-print("Owner:", account1.owner)
-print("Balance:", account1.get_balance())
+account = BankAccount("Alice", 10000)
 
-account1.deposit(500)
+account.deposit(5000)
+account.withdraw(3000)
+account.withdraw(20000)
 
-account1.withdraw(300)
-
-print("Final Balance:", account1.get_balance())
-
-account1.withdraw(2000)</div>
+print("Account Owner:", account.owner)
+print("Available Balance:", account.get_balance())</div>
 
     <strong>Output:</strong>
-
-    <div class="code-block">Owner: Alex
-Balance: 1000
-Deposit successful!
+    <div class="code-block">Deposit successful!
 Withdrawal successful!
-Final Balance: 1200
-Insufficient balance!</div>
-
-    <p><strong>Explanation:</strong></p>
-
-    <ol>
-      <li>We create a BankAccount class.</li>
-      <li><code>__balance</code> is a private attribute.</li>
-      <li><code>get_balance()</code> allows us to check the balance.</li>
-      <li><code>deposit()</code> adds money after validating the amount.</li>
-      <li><code>withdraw()</code> checks whether the account has enough money.</li>
-      <li>The balance is changed through controlled methods instead of direct assignment.</li>
-    </ol>
+Insufficient balance!
+Account Owner: Alice
+Available Balance: 12000</div>
 
     <p>
-      This is a practical example of encapsulation because the class
-      controls how its internal data is accessed and modified.
+      <strong>Explanation:</strong>
     </p>
-
-    <h3>8. Encapsulation vs Abstraction</h3>
-
-    <p>
-      Encapsulation and abstraction are two important OOP concepts.
-      They are related, but they solve different problems.
-    </p>
-
-    <div class="table-responsive">
-      <table>
-        <thead>
-          <tr>
-            <th>Encapsulation</th>
-            <th>Abstraction</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Combines data and methods while controlling access to data.</td>
-            <td>Hides unnecessary implementation details and exposes essential functionality.</td>
-          </tr>
-          <tr>
-            <td>Focuses on protecting and controlling data.</td>
-            <td>Focuses on simplifying how something is used.</td>
-          </tr>
-          <tr>
-            <td>Example: A private bank balance with deposit and withdrawal methods.</td>
-            <td>Example: Using an ATM without needing to understand its internal software.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>9. Important Things to Remember</h3>
 
     <ul>
-      <li>Encapsulation is one of the four fundamental OOP principles.</li>
-      <li>It combines data and related methods inside a class.</li>
-      <li>Public attributes have no leading underscore.</li>
-      <li>Protected attributes use one leading underscore.</li>
-      <li>Private attributes use two leading underscores.</li>
-      <li>Python uses name mangling for double-underscore attributes.</li>
-      <li>Getters and setters help control access to attributes.</li>
-      <li><code>@property</code> provides a Pythonic way to manage attribute access.</li>
+      <li><code>owner</code> is a public attribute.</li>
+      <li><code>__balance</code> is a private attribute.</li>
+      <li><code>deposit()</code> increases the balance only when the amount is valid.</li>
+      <li><code>withdraw()</code> checks the amount and available balance before withdrawing.</li>
+      <li><code>get_balance()</code> provides a controlled way to read the balance.</li>
     </ul>
 
-    <h3>10. Try It Yourself!</h3>
+    <p>
+      Instead of allowing users to change the balance directly, the class provides methods
+      that control how the balance is updated.
+    </p>
 
-    <p><strong>Activity 1: Student Information System</strong></p>
+    <h3>10. Encapsulation vs. Abstraction</h3>
 
-    <p>Create a class named <code>Student</code>.</p>
+    <p>
+      These two OOP concepts are related, but they have different purposes.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Encapsulation</th>
+          <th>Abstraction</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Groups data and methods inside a class and controls access to data.</td>
+          <td>Hides implementation details and exposes essential features.</td>
+        </tr>
+        <tr>
+          <td>Focuses on data organization and controlled access.</td>
+          <td>Focuses on simplifying how something is used.</td>
+        </tr>
+        <tr>
+          <td>Example: Protecting a bank account balance.</td>
+          <td>Example: Using an ATM without knowing its internal processing.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>11. Try It Yourself! 💻</h3>
+
+    <h4>Activity 1: Student Information</h4>
+
+    <p>
+      Create a class named <code>Student</code>.
+    </p>
 
     <strong>Requirements:</strong>
-
     <ul>
-      <li>Create public attribute <code>name</code>.</li>
-      <li>Create private attribute <code>__marks</code>.</li>
-      <li>Create a getter method named <code>get_marks()</code>.</li>
-      <li>Create a setter method named <code>set_marks()</code>.</li>
-      <li>Only accept marks between 0 and 100.</li>
-      <li>Display the student's name and marks.</li>
+      <li>Create a constructor that accepts a name and age.</li>
+      <li>Store the age as a private attribute called <code>__age</code>.</li>
+      <li>Create a getter method named <code>get_age()</code>.</li>
+      <li>Create a setter method named <code>set_age()</code>.</li>
+      <li>Only accept ages greater than 0.</li>
     </ul>
 
     <strong>Expected Output:</strong>
+    <div class="code-block">Student Name: Alice
+Age: 15
+Updated Age: 16
+Age must be greater than 0!
+Final Age: 16 </div>
 
-    <div class="code-block">Name: Alice
-Marks: 85
-Invalid marks!
-Marks: 85</div>
+    <h4>Activity 2: Bank Account</h4>
 
-    <p><strong>Activity 2: Bank Account System</strong></p>
-
-    <p>Create a class named <code>BankAccount</code>.</p>
+    <p>
+      Create a class named <code>BankAccount</code>.
+    </p>
 
     <strong>Requirements:</strong>
-
     <ul>
-      <li>Create a private attribute named <code>__balance</code>.</li>
-      <li>Create a method named <code>deposit()</code>.</li>
-      <li>Create a method named <code>withdraw()</code>.</li>
-      <li>Create a method named <code>get_balance()</code>.</li>
+      <li>Create a private attribute called <code>__balance</code>.</li>
+      <li>Create a <code>deposit()</code> method.</li>
+      <li>Create a <code>withdraw()</code> method.</li>
+      <li>Create a <code>get_balance()</code> method.</li>
       <li>Do not allow negative deposits or withdrawals.</li>
       <li>Do not allow withdrawals greater than the available balance.</li>
     </ul>
 
-    <h3>11. Quick Knowledge Check</h3>
+    <h3>12. Quick Knowledge Check 🧠</h3>
 
-    <ol>
-      <li>What is encapsulation in OOP?</li>
-      <li>What are the three commonly discussed access levels in Python?</li>
-      <li>What is the difference between a public and a private attribute?</li>
-      <li>What does a single underscore before an attribute indicate?</li>
-      <li>What is name mangling?</li>
-      <li>What is the purpose of a getter method?</li>
-      <li>What is the purpose of a setter method?</li>
-      <li>What does the @property decorator do?</li>
-      <li>How is encapsulation different from abstraction?</li>
-    </ol>
+    <p><strong>1. What is the main purpose of encapsulation?</strong></p>
+    <ul>
+      <li>A. To create loops</li>
+      <li>B. To group data and methods and control access to data</li>
+      <li>C. To print messages</li>
+      <li>D. To create functions only</li>
+    </ul>
 
-    <h3>📌 Final Summary</h3>
+    <p><strong>2. Which symbol is commonly used for a protected attribute?</strong></p>
+    <ul>
+      <li>A. <code>__</code></li>
+      <li>B. <code>_</code></li>
+      <li>C. <code>#</code></li>
+      <li>D. <code>@</code></li>
+    </ul>
+
+    <p><strong>3. What does a getter method do?</strong></p>
+    <ul>
+      <li>A. Deletes an attribute</li>
+      <li>B. Creates a class</li>
+      <li>C. Retrieves an attribute's value</li>
+      <li>D. Stops a program</li>
+    </ul>
+
+    <p><strong>4. What is the purpose of a setter method?</strong></p>
+    <ul>
+      <li>A. To control how an attribute is updated</li>
+      <li>B. To create an object</li>
+      <li>C. To import a module</li>
+      <li>D. To print an output</li>
+    </ul>
+
+    <p><strong>5. What does <code>@property</code> allow us to do?</strong></p>
+    <ul>
+      <li>A. Create a loop</li>
+      <li>B. Access a method like an attribute</li>
+      <li>C. Delete a class</li>
+      <li>D. Create a private class</li>
+    </ul>
+
+    <h3>13. Summary</h3>
 
     <p>
-      <strong>Encapsulation</strong> is an OOP principle that combines
-      data and methods inside a class and controls how that data
-      is accessed or modified.
+      Encapsulation is an important OOP concept that groups related data and methods inside a class
+      and helps control how data is accessed and modified.
     </p>
 
-    <p>Remember:</p>
-
     <ul>
-      <li><strong>Public:</strong> <code>name</code></li>
-      <li><strong>Protected:</strong> <code>_name</code></li>
-      <li><strong>Private:</strong> <code>__name</code></li>
-      <li><strong>Getter:</strong> Reads an attribute's value.</li>
-      <li><strong>Setter:</strong> Changes an attribute's value with validation.</li>
-      <li><strong>@property:</strong> Controls attribute access using property syntax.</li>
+      <li><strong>Public:</strong> <code>name</code> – ordinary attribute access.</li>
+      <li><strong>Protected:</strong> <code>_name</code> – conventionally intended for internal use.</li>
+      <li><strong>Private:</strong> <code>__name</code> – uses name mangling.</li>
+      <li><strong>Getter:</strong> Retrieves an attribute's value.</li>
+      <li><strong>Setter:</strong> Controls how an attribute is updated.</li>
+      <li><strong>@property:</strong> Provides attribute-style access with methods behind the scenes.</li>
     </ul>
 
     <p>
-      The main idea is simple: <strong>Don't allow data to be changed
-      without the necessary rules and checks.</strong>
+      <strong>Remember:</strong> Encapsulation helps us organize our code and protect data from
+      uncontrolled changes. It makes programs easier to maintain and manage.
     </p>
   `
 },
-
-
-   
-
- 
 
 
     
