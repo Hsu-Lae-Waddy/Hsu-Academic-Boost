@@ -3865,7 +3865,1934 @@ Final Age: 16 </div>
   `
 },
 
+,{
+  title: "🔴 Inheritance",
+  content: `
+    <h2>🔴 Inheritance in Python</h2>
 
+    <p>
+      <strong>Inheritance</strong> is one of the four main pillars of Object-Oriented Programming (OOP).
+      It allows a class to receive attributes and methods from another class.
+      This helps us reuse existing code instead of writing the same code repeatedly.
+    </p>
+
+    <h3>1. What Is Inheritance?</h3>
+
+    <p>
+      Imagine a company has several branches. All branches share some common features because
+      they belong to the same company. For example, they may share the company name, logo,
+      and customer service standards.
+    </p>
+
+    <p>
+      However, each branch can also have its own additional features.
+    </p>
+
+    <p>
+      In Python, inheritance works in a similar way:
+    </p>
+
+    <ul>
+      <li><strong>Parent class:</strong> The class whose attributes and methods are inherited.</li>
+      <li><strong>Child class:</strong> The class that inherits from another class.</li>
+    </ul>
+
+    <p>
+      Another common name for a parent class is <strong>base class</strong>.
+      A child class is also called a <strong>derived class</strong>.
+    </p>
+
+    <h3>2. Why Do We Need Inheritance?</h3>
+
+    <p>
+      Imagine you are creating a school management system. You need classes for students,
+      teachers, and administrators.
+    </p>
+
+    <p>
+      All three may have common information such as a name, age, and email address.
+      Without inheritance, you might need to write the same attributes and methods in every class.
+    </p>
+
+    <p>
+      Inheritance allows us to put the shared features in one parent class and reuse them
+      in different child classes.
+    </p>
+
+    <ul>
+      <li>Reduces repeated code.</li>
+      <li>Makes programs easier to maintain.</li>
+      <li>Allows child classes to reuse existing methods.</li>
+      <li>Allows child classes to add their own features.</li>
+    </ul>
+
+    <h3>3. Basic Inheritance Syntax</h3>
+
+    <p>
+      To inherit from a parent class, write the parent class name inside the child class's parentheses.
+    </p>
+
+    <div class="code-block">class Parent:
+    # Parent attributes and methods
+    pass
+
+
+class Child(Parent):
+    # Child attributes and methods
+    pass </div>
+
+    <p>
+      In this example, <code>Child</code> inherits from <code>Parent</code>.
+      The child class can use accessible attributes and methods from its parent.
+    </p>
+
+    <h3>4. Simple Inheritance Example</h3>
+
+    <p>
+      Let's create a parent class called <code>Animal</code> and a child class called <code>Dog</code>.
+    </p>
+
+    <div class="code-block">class Animal:
+    def eat(self):
+        print("This animal is eating.")
+
+
+class Dog(Animal):
+    def bark(self):
+        print("The dog is barking.")
+
+
+dog1 = Dog()
+
+dog1.eat()
+dog1.bark()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">This animal is eating.
+The dog is barking. </div>
+
+    <p><strong>Explanation:</strong></p>
+
+    <ul>
+      <li><code>Animal</code> is the parent class.</li>
+      <li><code>Dog</code> is the child class.</li>
+      <li><code>eat()</code> belongs to the parent class.</li>
+      <li><code>bark()</code> belongs to the child class.</li>
+      <li><code>dog1</code> can use both methods because <code>Dog</code> inherits from <code>Animal</code>.</li>
+    </ul>
+
+    <p>
+      Notice that we did not write the <code>eat()</code> method again inside the <code>Dog</code> class.
+      The child class can reuse it from the parent class.
+    </p>
+
+    <h3>5. Inheritance with Attributes and __init__()</h3>
+
+    <p>
+      A child class can also inherit methods and use information initialized by its parent class.
+      Let's look at an example.
+    </p>
+
+    <div class="code-block">class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def introduce(self):
+        print(f"My name is {self.name}.")
+        print(f"I am {self.age} years old.")
+
+
+class Student(Person):
+    pass
+
+
+student1 = Student("Alice", 15)
+
+student1.introduce() </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">My name is Alice.
+I am 15 years old. </div>
+
+    <p>
+      <strong>Explanation:</strong>
+    </p>
+
+    <ul>
+      <li><code>Person</code> contains the constructor <code>__init__()</code>.</li>
+      <li><code>Student</code> inherits from <code>Person</code>.</li>
+      <li>When we create <code>Student("Alice", 15)</code>, the inherited constructor initializes the student's name and age.</li>
+      <li>The student object can also use the inherited <code>introduce()</code> method.</li>
+    </ul>
+
+    <h3>6. What Is super()?</h3>
+
+    <p>
+      Sometimes, a child class needs its own constructor or wants to use a method from its parent class.
+      Python provides the <strong><code>super()</code></strong> function for this purpose.
+    </p>
+
+    <p>
+      <code>super()</code> gives us access to the next class in the method resolution order (MRO).
+      In a simple inheritance example, this is usually the parent class.
+    </p>
+
+    <p>
+      We commonly use <code>super()</code> to call the parent's constructor.
+    </p>
+
+    <h4>Example: Person and Student</h4>
+
+    <div class="code-block">class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+
+class Student(Person):
+    def __init__(self, name, age, student_id):
+        super().__init__(name, age)
+        self.student_id = student_id
+
+    def display_info(self):
+        print("Name:", self.name)
+        print("Age:", self.age)
+        print("Student ID:", self.student_id)
+
+
+student1 = Student("Alice", 15, "ST001")
+
+student1.display_info()  </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Name: Alice
+Age: 15
+Student ID: ST001 </div>
+
+    <p><strong>Let's understand the important line:</strong></p>
+
+    <div class="code-block">super().__init__(name, age) </div>
+
+    <ul>
+      <li><code>super()</code> accesses the next class in the method resolution order.</li>
+      <li><code>.__init__()</code> calls that class's constructor.</li>
+      <li><code>(name, age)</code> passes the values to initialize the inherited attributes.</li>
+    </ul>
+
+    <p>
+      The <code>Person</code> class handles the common information, while the <code>Student</code>
+      class adds its own <code>student_id</code> attribute.
+    </p>
+
+    <p>
+      <strong>Important:</strong> If a child class defines its own <code>__init__()</code>,
+      Python does not automatically call the parent's constructor.
+      Use <code>super().__init__()</code> when you want to initialize the parent class as well.
+    </p>
+
+    <h3>7. What Is Method Overriding?</h3>
+
+    <p>
+      <strong>Method overriding</strong> happens when a child class defines a method with the same name
+      as a method in its parent class.
+    </p>
+
+    <p>
+      The child class's version is used when that method is called on a child object.
+    </p>
+
+    <h4>Example:</h4>
+
+    <div class="code-block">class Animal:
+    def make_sound(self):
+        print("Animals make different sounds.")
+
+
+class Dog(Animal):
+    def make_sound(self):
+        print("The dog says: Woof!")
+
+
+class Cat(Animal):
+    def make_sound(self):
+        print("The cat says: Meow!")
+
+
+dog1 = Dog()
+cat1 = Cat()
+
+dog1.make_sound()
+cat1.make_sound()  </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">The dog says: Woof!
+The cat says: Meow! </div>
+
+    <p>
+      <strong>Explanation:</strong>
+    </p>
+
+    <ul>
+      <li><code>Animal</code> defines <code>make_sound()</code>.</li>
+      <li><code>Dog</code> overrides the method with its own behavior.</li>
+      <li><code>Cat</code> also overrides the method with a different behavior.</li>
+    </ul>
+
+    <p>
+      Both child classes inherit from <code>Animal</code>, but each provides its own version
+      of <code>make_sound()</code>.
+    </p>
+
+    <h3>8. Types of Inheritance in Python</h3>
+
+    <p>
+      Python supports several inheritance structures. Here are five commonly taught types.
+    </p>
+
+    <h4>1. Single Inheritance</h4>
+
+    <p>
+      One child class inherits from one parent class.
+    </p>
+
+    <AsyncImage query="single inheritance object oriented programming diagram parent class one child class educational simple diagram" aspectRatio="16:9" width="100%" fit="contain"/>
+
+    <div class="code-block">class Animal:
+    def eat(self):
+        print("Eating...")
+
+
+class Dog(Animal):
+    pass
+
+
+dog = Dog()
+dog.eat() </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Eating...</div>
+
+    <h4>2. Multiple Inheritance</h4>
+
+    <p>
+      One child class inherits from more than one parent class.
+    </p>
+
+    <AsyncImage query="multiple inheritance OOP diagram two parent classes one child class educational simple diagram" aspectRatio="16:9" width="100%" fit="contain"/>
+
+    <div class="code-block">class Camera:
+    def take_photo(self):
+        print("Taking a photo...")
+
+
+class Phone:
+    def make_call(self):
+        print("Making a phone call...")
+
+
+class Smartphone(Camera, Phone):
+    pass
+
+
+my_phone = Smartphone()
+
+my_phone.take_photo()
+my_phone.make_call()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Taking a photo...
+Making a phone call... </div>
+
+    <p>
+      <strong>Explanation:</strong> <code>Smartphone</code> inherits features from both
+      <code>Camera</code> and <code>Phone</code>.
+    </p>
+
+    <h4>3. Multilevel Inheritance</h4>
+
+    <p>
+      A class inherits from a child class, creating a chain of inheritance.
+    </p>
+
+    <AsyncImage query="multilevel inheritance OOP diagram grandparent parent child three levels educational simple diagram" aspectRatio="16:9" width="100%" fit="contain"/>
+
+    <div class="code-block">class Animal:
+    def eat(self):
+        print("Eating...")
+
+
+class Dog(Animal):
+    def bark(self):
+        print("Barking...")
+
+
+class Puppy(Dog):
+    def play(self):
+        print("Playing...")
+
+
+puppy = Puppy()
+
+puppy.eat()
+puppy.bark()
+puppy.play()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Eating...
+Barking...
+Playing... </div>
+
+    <p>
+      <strong>Explanation:</strong> <code>Puppy</code> inherits from <code>Dog</code>,
+      and <code>Dog</code> inherits from <code>Animal</code>.
+      Therefore, a puppy can use methods from all three classes.
+    </p>
+
+    <h4>4. Hierarchical Inheritance</h4>
+
+    <p>
+      Multiple child classes inherit from the same parent class.
+    </p>
+
+    <AsyncImage query="hierarchical inheritance OOP diagram one parent class multiple child classes educational simple diagram" aspectRatio="16:9" width="100%" fit="contain"/>
+
+    <div class="code-block">class Animal:
+    def eat(self):
+        print("Eating...")
+
+
+class Dog(Animal):
+    def bark(self):
+        print("Barking...")
+
+
+class Cat(Animal):
+    def meow(self):
+        print("Meowing...")
+
+
+dog = Dog()
+cat = Cat()
+
+dog.eat()
+dog.bark()
+
+cat.eat()
+cat.meow()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Eating...
+Barking...
+Eating...
+Meowing... </div>
+
+    <p>
+      Both <code>Dog</code> and <code>Cat</code> inherit the <code>eat()</code> method
+      from the same parent class, <code>Animal</code>.
+    </p>
+
+    <h4>5. Hybrid Inheritance</h4>
+
+    <p>
+      Hybrid inheritance combines two or more types of inheritance in one class structure.
+    </p>
+
+    <AsyncImage query="hybrid inheritance object oriented programming diagram combining multiple inheritance hierarchical inheritance educational diagram" aspectRatio="16:9" width="100%" fit="contain"/>
+
+    <div class="code-block">class Person:
+    def introduce(self):
+        print("I am a person.")
+
+
+class Student(Person):
+    def study(self):
+        print("I am studying.")
+
+
+class Worker(Person):
+    def work(self):
+        print("I am working.")
+
+
+class WorkingStudent(Student, Worker):
+    pass
+
+
+person = WorkingStudent()
+
+person.introduce()
+person.study()
+person.work() </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">I am a person.
+I am studying.
+I am working. </div>
+
+    <p>
+      <strong>Explanation:</strong> <code>WorkingStudent</code> inherits from both
+      <code>Student</code> and <code>Worker</code>. Both of those classes inherit from
+      <code>Person</code>. This combines hierarchical and multiple inheritance.
+    </p>
+
+    <h3>9. Comparison of Inheritance Types</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Structure</th>
+          <th>Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Single</td>
+          <td>One parent → One child</td>
+          <td>A child inherits from one parent.</td>
+        </tr>
+        <tr>
+          <td>Multiple</td>
+          <td>Multiple parents → One child</td>
+          <td>A child inherits from multiple parents.</td>
+        </tr>
+        <tr>
+          <td>Multilevel</td>
+          <td>Grandparent → Parent → Child</td>
+          <td>Inheritance happens through several levels.</td>
+        </tr>
+        <tr>
+          <td>Hierarchical</td>
+          <td>One parent → Multiple children</td>
+          <td>Several children inherit from one parent.</td>
+        </tr>
+        <tr>
+          <td>Hybrid</td>
+          <td>Combination</td>
+          <td>Two or more inheritance types are combined.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>10. What Is Method Resolution Order (MRO)?</h3>
+
+    <p>
+      When a class inherits from multiple parent classes, Python needs a rule to decide
+      where to look for a method or attribute.
+      This order is called <strong>Method Resolution Order (MRO)</strong>.
+    </p>
+
+    <div class="code-block">class A:
+    def show(self):
+        print("Class A")
+
+
+class B:
+    def show(self):
+        print("Class B")
+
+
+class C(A, B):
+    pass
+
+
+obj = C()
+obj.show()
+
+print(C.mro())</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Class A
+[<class '__main__.C'>, <class '__main__.A'>,
+ <class '__main__.B'>, <class 'object'>]</div>
+
+    <p>
+      <strong>Explanation:</strong>
+    </p>
+
+    <ul>
+      <li><code>C</code> inherits from <code>A</code> first and <code>B</code> second.</li>
+      <li>When <code>obj.show()</code> is called, Python checks <code>C</code> first.</li>
+      <li>Because <code>C</code> does not define <code>show()</code>, Python checks <code>A</code>.</li>
+      <li>It finds <code>show()</code> in <code>A</code>, so it runs that method.</li>
+    </ul>
+
+    <p>
+      You can inspect the inheritance order using <code>ClassName.mro()</code>.
+      Python uses the C3 method resolution order algorithm to create a consistent order.
+    </p>
+
+    <h3>11. Parent Class vs. Child Class</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Parent Class</th>
+          <th>Child Class</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Provides common attributes and methods.</td>
+          <td>Receives accessible attributes and methods from the parent.</td>
+        </tr>
+        <tr>
+          <td>Can be inherited by other classes.</td>
+          <td>Can add its own attributes and methods.</td>
+        </tr>
+        <tr>
+          <td>Example: <code>Person</code></td>
+          <td>Example: <code>Student</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>12. Try It Yourself! 💻</h3>
+
+    <h4>Activity 1: Vehicle Inheritance</h4>
+
+    <p>
+      Create a parent class named <code>Vehicle</code> and a child class named <code>Car</code>.
+    </p>
+
+    <strong>Requirements:</strong>
+    <ul>
+      <li>Create a <code>Vehicle</code> class with a method named <code>start()</code>.</li>
+      <li>Create a <code>Car</code> class that inherits from <code>Vehicle</code>.</li>
+      <li>Add a method named <code>drive()</code> inside the <code>Car</code> class.</li>
+      <li>Create a <code>Car</code> object and call both methods.</li>
+    </ul>
+
+    <strong>Expected Output:</strong>
+    <div class="code-block">The vehicle is starting.
+The car is driving.  </div>
+
+    <h4>Activity 2: Employee Management System</h4>
+
+    <p>
+      Create a parent class named <code>Employee</code> and a child class named <code>Manager</code>.
+    </p>
+
+    <strong>Requirements:</strong>
+    <ul>
+      <li>The <code>Employee</code> class should have <code>name</code> and <code>salary</code> attributes.</li>
+      <li>Create a method named <code>display_info()</code> in the parent class.</li>
+      <li>The <code>Manager</code> class should inherit from <code>Employee</code>.</li>
+      <li>Use <code>super()</code> to initialize the parent's attributes.</li>
+      <li>Add an extra attribute named <code>department</code> to the child class.</li>
+      <li>Display all three pieces of information.</li>
+    </ul>
+
+    <strong>Expected Output:</strong>
+    <div class="code-block">Name: John
+Salary: 50000
+Department: IT</div>
+
+    <h4>Activity 3: Animal Family</h4>
+
+    <p>
+      Create a parent class named <code>Animal</code> and two child classes named
+      <code>Dog</code> and <code>Cat</code>.
+    </p>
+
+    <strong>Requirements:</strong>
+    <ul>
+      <li>Create a parent method named <code>make_sound()</code>.</li>
+      <li>Override <code>make_sound()</code> in the <code>Dog</code> class.</li>
+      <li>Override <code>make_sound()</code> in the <code>Cat</code> class.</li>
+      <li>Create one object from each child class.</li>
+    </ul>
+
+    <strong>Expected Output:</strong>
+    <div class="code-block">The dog says: Woof!
+The cat says: Meow!</div>
+
+    <h3>13. Quick Knowledge Check 🧠</h3>
+
+    <p><strong>1. What is inheritance in Python?</strong></p>
+    <ul>
+      <li>A. Repeating the same code</li>
+      <li>B. Allowing one class to receive features from another class</li>
+      <li>C. Deleting a class</li>
+      <li>D. Creating only private attributes</li>
+    </ul>
+
+    <p><strong>2. What do we call the class that provides features to another class?</strong></p>
+    <ul>
+      <li>A. Child class</li>
+      <li>B. Object class</li>
+      <li>C. Parent class</li>
+      <li>D. Method class</li>
+    </ul>
+
+    <p><strong>3. Which function is commonly used to call a parent's constructor?</strong></p>
+    <ul>
+      <li>A. <code>self()</code></li>
+      <li>B. <code>super()</code></li>
+      <li>C. <code>parent()</code></li>
+      <li>D. <code>inherit()</code></li>
+    </ul>
+
+    <p><strong>4. What is method overriding?</strong></p>
+    <ul>
+      <li>A. Creating a new object</li>
+      <li>B. Defining a method in a child class with the same name as an inherited method</li>
+      <li>C. Removing a parent class</li>
+      <li>D. Changing a variable's data type</li>
+    </ul>
+
+    <p><strong>5. Which inheritance type has one child class and multiple parent classes?</strong></p>
+    <ul>
+      <li>A. Single inheritance</li>
+      <li>B. Hierarchical inheritance</li>
+      <li>C. Multiple inheritance</li>
+      <li>D. Multilevel inheritance</li>
+    </ul>
+
+    <p><strong>6. What does MRO stand for?</strong></p>
+    <ul>
+      <li>A. Method Reuse Object</li>
+      <li>B. Multiple Return Operation</li>
+      <li>C. Method Resolution Order</li>
+      <li>D. Main Runtime Object</li>
+    </ul>
+
+    <h3>14. Summary</h3>
+
+    <p>
+      Inheritance allows a child class to reuse and extend the features of a parent class.
+      It helps reduce repeated code and organize related classes.
+    </p>
+
+    <ul>
+      <li><strong>Parent class:</strong> Provides attributes and methods.</li>
+      <li><strong>Child class:</strong> Inherits and can extend the parent class.</li>
+      <li><strong>super():</strong> Accesses the next class in the method resolution order.</li>
+      <li><strong>Method overriding:</strong> A child class provides its own version of an inherited method.</li>
+      <li><strong>MRO:</strong> Determines the order Python follows when looking for methods.</li>
+    </ul>
+
+    <p>
+      <strong>Remember:</strong> Inheritance helps us write reusable, organized, and maintainable code.
+      A child class can reuse features from its parent while adding its own unique behavior.
+    </p>
+  `
+},{
+  title: "🔴 Polymorphism",
+  content: `
+    <h2>🔴 Polymorphism in Python</h2>
+
+    <p>
+      <strong>Polymorphism</strong> is one of the four main pillars of Object-Oriented Programming (OOP).
+      The word polymorphism comes from two Greek words:
+    </p>
+
+    <ul>
+      <li><strong>Poly</strong> = Many</li>
+      <li><strong>Morph</strong> = Forms</li>
+    </ul>
+
+    <p>
+      Therefore, polymorphism means <strong>"many forms."</strong>
+      In programming, it allows the same method, function, or operation to behave differently
+      depending on the object or data it works with.
+    </p>
+
+    <h3>1. Everyday Example: Different Animals 🐶🐱🐮</h3>
+
+    <p>
+      Imagine you ask three different animals to make a sound.
+      They all receive the same instruction: <strong>"Make a sound!"</strong>
+      However, each animal responds differently.
+    </p>
+
+    <ul>
+      <li>Dog → Woof!</li>
+      <li>Cat → Meow!</li>
+      <li>Cow → Moo!</li>
+    </ul>
+
+    <p>
+      The instruction is the same, but the behavior is different.
+      This is the basic idea of polymorphism.
+    </p>
+
+    <h3>2. Why Do We Need Polymorphism?</h3>
+
+    <p>
+      Imagine you are creating a program that works with different animals.
+      Without polymorphism, you might need to write separate instructions for every animal.
+    </p>
+
+    <p>
+      With polymorphism, you can use the same method name for different objects.
+      Each object can provide its own behavior.
+    </p>
+
+    <ul>
+      <li>Makes code more flexible.</li>
+      <li>Reduces complicated conditional statements.</li>
+      <li>Allows different objects to be used through a common interface.</li>
+      <li>Makes programs easier to extend and maintain.</li>
+    </ul>
+
+    <h3>3. Polymorphism with Inheritance and Method Overriding</h3>
+
+    <p>
+      One common way to achieve polymorphism in Python is through inheritance and method overriding.
+      Different child classes inherit the same method name from a parent class and provide their own implementations.
+    </p>
+
+    <h4>Example: Animal Sounds</h4>
+
+    <div class="code-block">
+class Animal:
+    def make_sound(self):
+        print("Animals make sounds.")
+
+
+class Dog(Animal):
+    def make_sound(self):
+        print("The dog says: Woof!")
+
+
+class Cat(Animal):
+    def make_sound(self):
+        print("The cat says: Meow!")
+
+
+class Cow(Animal):
+    def make_sound(self):
+        print("The cow says: Moo!")
+
+
+dog = Dog()
+cat = Cat()
+cow = Cow()
+
+dog.make_sound()
+cat.make_sound()
+cow.make_sound()
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+The dog says: Woof!
+The cat says: Meow!
+The cow says: Moo!
+    </div>
+
+    <p><strong>Explanation:</strong></p>
+
+    <ul>
+      <li><code>Animal</code> is the parent class.</li>
+      <li><code>Dog</code>, <code>Cat</code>, and <code>Cow</code> are child classes.</li>
+      <li>All three child classes have a method named <code>make_sound()</code>.</li>
+      <li>Each class implements the method differently.</li>
+    </ul>
+
+    <p>
+      The same method name produces different results depending on which object calls it.
+      This is polymorphism.
+    </p>
+
+    <h3>4. Polymorphism with a Common Function</h3>
+
+    <p>
+      We can also pass different objects to the same function.
+      The function does not need to know the exact class of each object.
+      It only needs the object to provide the method it wants to call.
+    </p>
+
+    <h4>Example:</h4>
+
+    <div class="code-block">
+class Dog:
+    def make_sound(self):
+        print("Woof!")
+
+
+class Cat:
+    def make_sound(self):
+        print("Meow!")
+
+
+class Cow:
+    def make_sound(self):
+        print("Moo!")
+
+
+def animal_sound(animal):
+    animal.make_sound()
+
+
+dog = Dog()
+cat = Cat()
+cow = Cow()
+
+animal_sound(dog)
+animal_sound(cat)
+animal_sound(cow)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Woof!
+Meow!
+Moo!
+    </div>
+
+    <p><strong>Explanation:</strong></p>
+
+    <ul>
+      <li><code>animal_sound()</code> is one common function.</li>
+      <li>It accepts an object as its parameter.</li>
+      <li>It calls the object's <code>make_sound()</code> method.</li>
+      <li>The result depends on the object passed to the function.</li>
+    </ul>
+
+    <p>
+      Notice that the function works with <code>Dog</code>, <code>Cat</code>, and <code>Cow</code>
+      without needing separate functions for each animal.
+    </p>
+
+    <h3>5. Polymorphism with Built-in Functions</h3>
+
+    <p>
+      Python has built-in functions that can work with different types of objects.
+      The same function can produce different results depending on the object or value.
+    </p>
+
+    <h4>Example: len()</h4>
+
+    <div class="code-block">
+print(len("Hello"))
+print(len([10, 20, 30, 40]))
+print(len({"name": "Alice", "age": 15}))
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+5
+4
+2
+    </div>
+
+    <p><strong>Explanation:</strong></p>
+
+    <ul>
+      <li>For a string, <code>len()</code> returns the number of characters.</li>
+      <li>For a list, it returns the number of items.</li>
+      <li>For a dictionary, it returns the number of key-value pairs.</li>
+    </ul>
+
+    <p>
+      We use the same function, <code>len()</code>, but its result depends on the type of object.
+      This is another example of polymorphic behavior.
+    </p>
+
+    <h3>6. Polymorphism with Operators</h3>
+
+    <p>
+      Operators can also behave differently depending on the data types they work with.
+    </p>
+
+    <h4>Example: The + Operator</h4>
+
+    <div class="code-block">
+# Adding numbers
+print(10 + 20)
+
+# Joining strings
+print("Hello " + "World")
+
+# Combining lists
+print([1, 2] + [3, 4])
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+30
+Hello World
+[1, 2, 3, 4]
+    </div>
+
+    <p><strong>Explanation:</strong></p>
+
+    <ul>
+      <li>With numbers, <code>+</code> performs addition.</li>
+      <li>With strings, <code>+</code> joins the text together.</li>
+      <li>With lists, <code>+</code> combines the lists.</li>
+    </ul>
+
+    <p>
+      The same operator has different meanings depending on the objects or values involved.
+    </p>
+
+    <h3>7. Method Overriding vs. Polymorphism</h3>
+
+    <p>
+      These two concepts are closely related, but they are not exactly the same.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Method Overriding</th>
+          <th>Polymorphism</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A child class provides its own version of an inherited method.</td>
+          <td>The same interface or operation can produce different behavior.</td>
+        </tr>
+        <tr>
+          <td>It is a technique used to change inherited behavior.</td>
+          <td>It is a broader OOP concept.</td>
+        </tr>
+        <tr>
+          <td>Example: Dog overrides <code>make_sound()</code>.</td>
+          <td>Example: Calling <code>make_sound()</code> works differently for Dog, Cat, and Cow.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      <strong>Remember:</strong> Method overriding is one way to achieve polymorphism in Python.
+    </p>
+
+    <h3>8. Duck Typing in Python 🦆</h3>
+
+    <p>
+      Python supports a programming concept called <strong>Duck Typing</strong>.
+      It means that Python often focuses on what an object can do rather than its exact class.
+    </p>
+
+    <p>
+      The idea comes from this expression:
+    </p>
+
+    <blockquote>
+      "If it walks like a duck and quacks like a duck, it is probably a duck."
+    </blockquote>
+
+    <p>
+      In programming, if an object has the method we need, we can often use it,
+      even if it does not inherit from a particular parent class.
+    </p>
+
+    <h4>Example:</h4>
+
+    <div class="code-block">
+class Duck:
+    def speak(self):
+        print("Quack!")
+
+
+class Person:
+    def speak(self):
+        print("Hello!")
+
+
+class Robot:
+    def speak(self):
+        print("Beep beep!")
+
+
+def make_it_speak(obj):
+    obj.speak()
+
+
+duck = Duck()
+person = Person()
+robot = Robot()
+
+make_it_speak(duck)
+make_it_speak(person)
+make_it_speak(robot)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Quack!
+Hello!
+Beep beep!
+    </div>
+
+    <p><strong>Explanation:</strong></p>
+
+    <ul>
+      <li><code>Duck</code>, <code>Person</code>, and <code>Robot</code> are unrelated classes.</li>
+      <li>They all have a method named <code>speak()</code>.</li>
+      <li><code>make_it_speak()</code> can work with all three objects.</li>
+      <li>The function does not need to check which class the object belongs to.</li>
+    </ul>
+
+    <p>
+      This is duck typing: the object is useful because it provides the behavior the function needs.
+    </p>
+
+    <h3>9. Polymorphism with Abstract Classes</h3>
+
+    <p>
+      Another way to organize polymorphic behavior is with abstract classes.
+      An abstract class can define a method that child classes are required to implement.
+    </p>
+
+    <p>
+      Python provides the <code>abc</code> module for creating abstract base classes.
+      We use <code>@abstractmethod</code> to mark methods that must be implemented by concrete child classes.
+    </p>
+
+    <h4>Example: Shapes</h4>
+
+    <div class="code-block">
+from abc import ABC, abstractmethod
+
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+
+class Rectangle(Shape):
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side * self.side
+
+
+rectangle = Rectangle(5, 3)
+square = Square(4)
+
+print("Rectangle Area:", rectangle.area())
+print("Square Area:", square.area())
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Rectangle Area: 15
+Square Area: 16
+    </div>
+
+    <p><strong>Explanation:</strong></p>
+
+    <ul>
+      <li><code>Shape</code> is an abstract base class.</li>
+      <li><code>area()</code> is marked as an abstract method.</li>
+      <li><code>Rectangle</code> and <code>Square</code> implement their own versions of <code>area()</code>.</li>
+      <li>Each shape calculates its area differently.</li>
+    </ul>
+
+    <p>
+      We cannot create a normal object directly from <code>Shape</code> because it still has
+      an unimplemented abstract method.
+    </p>
+
+    <h3>10. Real-World Example: Payment System</h3>
+
+    <p>
+      Imagine an online shopping website that supports different payment methods:
+      credit cards, mobile wallets, and bank transfers.
+    </p>
+
+    <p>
+      Each payment method works differently, but the website can use the same method name,
+      <code>pay()</code>, for all of them.
+    </p>
+
+    <div class="code-block">
+class CreditCard:
+    def pay(self, amount):
+        print(f"Paid {amount} MMK using Credit Card.")
+
+
+class MobileWallet:
+    def pay(self, amount):
+        print(f"Paid {amount} MMK using Mobile Wallet.")
+
+
+class BankTransfer:
+    def pay(self, amount):
+        print(f"Paid {amount} MMK using Bank Transfer.")
+
+
+def process_payment(payment_method, amount):
+    payment_method.pay(amount)
+
+
+card = CreditCard()
+wallet = MobileWallet()
+bank = BankTransfer()
+
+process_payment(card, 50000)
+process_payment(wallet, 30000)
+process_payment(bank, 100000)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Paid 50000 MMK using Credit Card.
+Paid 30000 MMK using Mobile Wallet.
+Paid 100000 MMK using Bank Transfer.
+    </div>
+
+    <p><strong>Explanation:</strong></p>
+
+    <ul>
+      <li>Each payment class has a <code>pay()</code> method.</li>
+      <li>Each class performs the payment in its own way.</li>
+      <li><code>process_payment()</code> works with any payment object that provides a compatible <code>pay()</code> method.</li>
+    </ul>
+
+    <p>
+      If we add another payment method in the future, such as <code>CashPayment</code>,
+      we can create a new class without changing the main <code>process_payment()</code> function,
+      as long as the new class provides the required method.
+    </p>
+
+    <h3>11. Types and Examples of Polymorphism</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Concept</th>
+          <th>Meaning</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Method Overriding</td>
+          <td>Child classes implement an inherited method differently.</td>
+          <td>Dog and Cat make different sounds.</td>
+        </tr>
+        <tr>
+          <td>Built-in Function Polymorphism</td>
+          <td>One function works with different object types.</td>
+          <td><code>len()</code> works with strings and lists.</td>
+        </tr>
+        <tr>
+          <td>Operator Polymorphism</td>
+          <td>One operator behaves differently with different types.</td>
+          <td><code>+</code> adds numbers or joins strings.</td>
+        </tr>
+        <tr>
+          <td>Duck Typing</td>
+          <td>Objects are used based on the methods they provide.</td>
+          <td>Different objects provide <code>speak()</code>.</td>
+        </tr>
+        <tr>
+          <td>Abstract Classes</td>
+          <td>Child classes implement required abstract methods.</td>
+          <td>Different shapes implement <code>area()</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>12. Try It Yourself! 💻</h3>
+
+    <h4>Activity 1: Animal Sounds</h4>
+
+    <p>
+      Create three classes: <code>Dog</code>, <code>Cat</code>, and <code>Bird</code>.
+    </p>
+
+    <strong>Requirements:</strong>
+    <ul>
+      <li>Each class should have a method named <code>make_sound()</code>.</li>
+      <li>Give each animal a different sound.</li>
+      <li>Create one object from each class.</li>
+      <li>Create a function named <code>animal_sound()</code> that accepts an object and calls its <code>make_sound()</code> method.</li>
+      <li>Pass all three objects to the function.</li>
+    </ul>
+
+    <strong>Expected Output:</strong>
+    <div class="code-block">
+Woof!
+Meow!
+Tweet!
+    </div>
+
+    <h4>Activity 2: Shape Calculator</h4>
+
+    <p>
+      Create two classes: <code>Rectangle</code> and <code>Circle</code>.
+    </p>
+
+    <strong>Requirements:</strong>
+    <ul>
+      <li>Both classes should have a method named <code>area()</code>.</li>
+      <li>For a rectangle, calculate <code>width * height</code>.</li>
+      <li>For a circle, calculate <code>3.14 * radius * radius</code>.</li>
+      <li>Create a function named <code>show_area()</code> that accepts a shape object and displays its area.</li>
+    </ul>
+
+    <strong>Expected Output:</strong>
+    <div class="code-block">
+Rectangle Area: 20
+Circle Area: 78.5
+    </div>
+
+    <h4>Activity 3: Payment System</h4>
+
+    <p>
+      Create three classes: <code>CreditCard</code>, <code>MobileWallet</code>,
+      and <code>BankTransfer</code>.
+    </p>
+
+    <strong>Requirements:</strong>
+    <ul>
+      <li>Each class should have a method named <code>pay(amount)</code>.</li>
+      <li>Each method should display a different payment message.</li>
+      <li>Create a common function named <code>process_payment()</code>.</li>
+      <li>Pass different payment objects to the function.</li>
+    </ul>
+
+    <h3>13. Quick Knowledge Check 🧠</h3>
+
+    <p><strong>1. What does polymorphism mean?</strong></p>
+    <ul>
+      <li>A. One class only</li>
+      <li>B. Many forms</li>
+      <li>C. Hiding all attributes</li>
+      <li>D. Creating a constructor</li>
+    </ul>
+
+    <p><strong>2. What happens in method overriding?</strong></p>
+    <ul>
+      <li>A. A child class provides its own version of an inherited method.</li>
+      <li>B. A class deletes its parent.</li>
+      <li>C. A variable changes its name.</li>
+      <li>D. A method is removed from Python.</li>
+    </ul>
+
+    <p><strong>3. Which Python concept focuses on what an object can do rather than its exact class?</strong></p>
+    <ul>
+      <li>A. Encapsulation</li>
+      <li>B. Inheritance</li>
+      <li>C. Duck Typing</li>
+      <li>D. Compilation</li>
+    </ul>
+
+    <p><strong>4. What does the <code>len()</code> function demonstrate?</strong></p>
+    <ul>
+      <li>A. It only works with strings.</li>
+      <li>B. It can work with different object types.</li>
+      <li>C. It creates classes.</li>
+      <li>D. It changes private attributes.</li>
+    </ul>
+
+    <p><strong>5. What is the purpose of an abstract method?</strong></p>
+    <ul>
+      <li>A. To make a program run faster.</li>
+      <li>B. To require concrete child classes to provide an implementation.</li>
+      <li>C. To delete a parent class.</li>
+      <li>D. To create a private variable.</li>
+    </ul>
+
+    <h3>14. Summary</h3>
+
+    <p>
+      Polymorphism allows the same method, function, or operator to work with different objects
+      and produce different behaviors.
+    </p>
+
+    <ul>
+      <li><strong>Polymorphism:</strong> One interface, many possible behaviors.</li>
+      <li><strong>Method Overriding:</strong> A child class provides its own implementation of an inherited method.</li>
+      <li><strong>Built-in Function Polymorphism:</strong> Functions such as <code>len()</code> work with different types.</li>
+      <li><strong>Operator Polymorphism:</strong> Operators such as <code>+</code> behave differently depending on the data types.</li>
+      <li><strong>Duck Typing:</strong> Objects are used according to the behavior they provide.</li>
+      <li><strong>Abstract Classes:</strong> Define methods that concrete child classes must implement.</li>
+    </ul>
+
+    <p>
+      <strong>Remember:</strong> Polymorphism makes code flexible because we can use the same
+      method or function with different objects, while allowing each object to behave in its own way.
+    </p>
+  `
+},{
+  title: "🔴 Abstraction",
+  content: `
+    <h2>🔴 Abstraction in Python</h2>
+
+    <p>
+      <strong>Abstraction</strong> is one of the four main pillars of Object-Oriented Programming (OOP).
+      It means hiding unnecessary implementation details and showing only the essential features
+      that users need to interact with.
+    </p>
+
+    <p>
+      In simple words, abstraction allows us to focus on <strong>what something does</strong>
+      without needing to understand every detail of <strong>how it works internally</strong>.
+    </p>
+
+    <h3>1. Everyday Example: Using an ATM 🏧</h3>
+
+    <p>
+      Imagine you want to withdraw money from an ATM.
+      You insert your card, enter your PIN, choose the withdrawal option, and enter an amount.
+    </p>
+
+    <p>
+      You receive your money without needing to understand:
+    </p>
+
+    <ul>
+      <li>How the ATM communicates with the bank's server.</li>
+      <li>How the bank checks your account balance.</li>
+      <li>How the machine processes the transaction.</li>
+      <li>How the ATM controls the cash dispenser.</li>
+    </ul>
+
+    <p>
+      You only interact with the essential features displayed on the screen.
+      The complicated internal processes are hidden from you.
+    </p>
+
+    <p>
+      This is the basic idea of abstraction.
+    </p>
+
+    <h3>2. Why Do We Need Abstraction?</h3>
+
+    <p>
+      Imagine creating a payment application. Users only need to select a payment method
+      and make a payment. They should not need to understand every internal processing step.
+    </p>
+
+    <p>Abstraction helps us:</p>
+
+    <ul>
+      <li>Hide unnecessary implementation details.</li>
+      <li>Reduce complexity for users of our classes.</li>
+      <li>Provide a clear and simple interface.</li>
+      <li>Organize large programs into manageable parts.</li>
+      <li>Make code easier to maintain and extend.</li>
+    </ul>
+
+    <h3>3. Abstraction in Python</h3>
+
+    <p>
+      Python supports abstraction through <strong>abstract classes</strong> and
+      <strong>abstract methods</strong>.
+      We can create them using the built-in <code>abc</code> module.
+    </p>
+
+    <p>
+      An abstract class acts as a blueprint for other classes.
+      It can define methods that child classes are required to implement.
+    </p>
+
+    <p>
+      Two important terms:
+    </p>
+
+    <ul>
+      <li><strong>Abstract class:</strong> A class designed to be a base for other classes. It cannot be instantiated if it still has abstract methods.</li>
+      <li><strong>Abstract method:</strong> A method declared in an abstract class that concrete child classes must implement.</li>
+    </ul>
+
+    <h3>4. What Is the abc Module?</h3>
+
+    <p>
+      Python provides a module called <code>abc</code>, which stands for
+      <strong>Abstract Base Classes</strong>.
+    </p>
+
+    <p>
+      We commonly import two things from this module:
+    </p>
+
+    <ul>
+      <li><code>ABC</code> – A base class used to create abstract classes.</li>
+      <li><code>@abstractmethod</code> – A decorator used to declare abstract methods.</li>
+    </ul>
+
+    <div class="code-block">
+from abc import ABC, abstractmethod
+    </div>
+
+    <p>
+      A <strong>decorator</strong> is a special Python feature that modifies or adds behavior
+      to a function or method. We write decorators using the <code>@</code> symbol.
+    </p>
+
+    <h3>5. Creating an Abstract Class</h3>
+
+    <p>
+      Let's create an abstract class named <code>Animal</code>.
+      It will require every concrete child class to implement a method named <code>make_sound()</code>.
+    </p>
+
+    <div class="code-block">
+from abc import ABC, abstractmethod
+
+
+class Animal(ABC):
+
+    @abstractmethod
+    def make_sound(self):
+        pass
+    </div>
+
+    <p><strong>Explanation:</strong></p>
+
+    <ul>
+      <li><code>ABC</code> allows <code>Animal</code> to act as an abstract base class.</li>
+      <li><code>@abstractmethod</code> marks <code>make_sound()</code> as an abstract method.</li>
+      <li><code>pass</code> means there is no implementation in this method yet.</li>
+    </ul>
+
+    <p>
+      The abstract class defines what a child class must provide,
+      but it does not specify how every animal should make its sound.
+    </p>
+
+    <h3>6. Can We Create an Object from an Abstract Class?</h3>
+
+    <p>
+      If an abstract class still has unimplemented abstract methods,
+      Python does not allow us to create an object directly from it.
+    </p>
+
+    <div class="code-block">
+from abc import ABC, abstractmethod
+
+
+class Animal(ABC):
+
+    @abstractmethod
+    def make_sound(self):
+        pass
+
+
+animal = Animal()
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+TypeError: Can't instantiate abstract class Animal
+with abstract method make_sound
+    </div>
+
+    <p>
+      <strong>Explanation:</strong> The <code>Animal</code> class has an abstract method
+      that has not been implemented. Therefore, Python prevents us from creating an
+      <code>Animal</code> object.
+    </p>
+
+    <h3>7. Implementing Abstract Methods in Child Classes</h3>
+
+    <p>
+      To create objects from child classes, we must implement all inherited abstract methods.
+    </p>
+
+    <h4>Example: Animal Sounds</h4>
+
+    <div class="code-block">
+from abc import ABC, abstractmethod
+
+
+class Animal(ABC):
+
+    @abstractmethod
+    def make_sound(self):
+        pass
+
+
+class Dog(Animal):
+    def make_sound(self):
+        print("The dog says: Woof!")
+
+
+class Cat(Animal):
+    def make_sound(self):
+        print("The cat says: Meow!")
+
+
+dog = Dog()
+cat = Cat()
+
+dog.make_sound()
+cat.make_sound()
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+The dog says: Woof!
+The cat says: Meow!
+    </div>
+
+    <p><strong>Explanation:</strong></p>
+
+    <ul>
+      <li><code>Animal</code> defines the required method <code>make_sound()</code>.</li>
+      <li><code>Dog</code> inherits from <code>Animal</code> and implements <code>make_sound()</code>.</li>
+      <li><code>Cat</code> also inherits from <code>Animal</code> and implements <code>make_sound()</code>.</li>
+      <li>Both child classes can now be instantiated.</li>
+    </ul>
+
+    <p>
+      The parent class defines <strong>what method must exist</strong>,
+      while the child classes define <strong>how that method works</strong>.
+    </p>
+
+    <h3>8. Real-World Example: Payment System 💳</h3>
+
+    <p>
+      Imagine an online shopping application that supports different payment methods.
+      Customers can pay using a credit card, mobile wallet, or bank transfer.
+    </p>
+
+    <p>
+      The application needs every payment method to provide a <code>pay()</code> method,
+      but each payment method processes payments differently.
+    </p>
+
+    <div class="code-block">
+from abc import ABC, abstractmethod
+
+
+class Payment(ABC):
+
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+
+class CreditCard(Payment):
+    def pay(self, amount):
+        print(f"Paid {amount} MMK using Credit Card.")
+
+
+class MobileWallet(Payment):
+    def pay(self, amount):
+        print(f"Paid {amount} MMK using Mobile Wallet.")
+
+
+class BankTransfer(Payment):
+    def pay(self, amount):
+        print(f"Paid {amount} MMK using Bank Transfer.")
+
+
+card = CreditCard()
+wallet = MobileWallet()
+bank = BankTransfer()
+
+card.pay(50000)
+wallet.pay(30000)
+bank.pay(100000)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Paid 50000 MMK using Credit Card.
+Paid 30000 MMK using Mobile Wallet.
+Paid 100000 MMK using Bank Transfer.
+    </div>
+
+    <p><strong>Explanation:</strong></p>
+
+    <ul>
+      <li><code>Payment</code> is the abstract parent class.</li>
+      <li><code>pay()</code> is the abstract method.</li>
+      <li><code>CreditCard</code>, <code>MobileWallet</code>, and <code>BankTransfer</code> implement the method differently.</li>
+      <li>Every concrete payment class must provide its own <code>pay()</code> implementation.</li>
+    </ul>
+
+    <p>
+      The application can rely on a common payment interface without needing to know
+      the internal details of every payment method.
+    </p>
+
+    <h3>9. Abstract Class with Normal Methods</h3>
+
+    <p>
+      An abstract class can contain both abstract methods and normal methods.
+      A normal method already has an implementation and can be inherited by child classes.
+    </p>
+
+    <h4>Example: Employee System</h4>
+
+    <div class="code-block">
+from abc import ABC, abstractmethod
+
+
+class Employee(ABC):
+
+    def __init__(self, name):
+        self.name = name
+
+    def introduce(self):
+        print(f"My name is {self.name}.")
+
+    @abstractmethod
+    def calculate_salary(self):
+        pass
+
+
+class FullTimeEmployee(Employee):
+    def calculate_salary(self):
+        return 500000
+
+
+class PartTimeEmployee(Employee):
+    def calculate_salary(self):
+        return 200000
+
+
+employee1 = FullTimeEmployee("Alice")
+employee2 = PartTimeEmployee("Bob")
+
+employee1.introduce()
+print("Salary:", employee1.calculate_salary())
+
+employee2.introduce()
+print("Salary:", employee2.calculate_salary())
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+My name is Alice.
+Salary: 500000
+My name is Bob.
+Salary: 200000
+    </div>
+
+    <p><strong>Explanation:</strong></p>
+
+    <ul>
+      <li><code>Employee</code> is an abstract class.</li>
+      <li><code>introduce()</code> is a normal method shared by all employees.</li>
+      <li><code>calculate_salary()</code> is an abstract method.</li>
+      <li><code>FullTimeEmployee</code> and <code>PartTimeEmployee</code> calculate salary differently.</li>
+    </ul>
+
+    <p>
+      This shows that an abstract class can provide shared functionality while requiring
+      child classes to implement specific behavior.
+    </p>
+
+    <h3>10. Abstraction vs. Encapsulation</h3>
+
+    <p>
+      These two OOP concepts are related, but they solve different problems.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Encapsulation</th>
+          <th>Abstraction</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Groups data and methods inside a class and controls access to data.</td>
+          <td>Hides implementation details and exposes essential features.</td>
+        </tr>
+        <tr>
+          <td>Focuses on how data is organized and accessed.</td>
+          <td>Focuses on what users need to know and use.</td>
+        </tr>
+        <tr>
+          <td>Example: Protecting a bank account balance.</td>
+          <td>Example: Using an ATM without understanding its internal processing.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>11. Abstraction vs. Polymorphism</h3>
+
+    <p>
+      Abstraction and polymorphism often work together, but they have different purposes.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Abstraction</th>
+          <th>Polymorphism</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hides implementation details and defines essential features.</td>
+          <td>Allows the same interface or operation to have different behaviors.</td>
+        </tr>
+        <tr>
+          <td>Focuses on what a class must provide.</td>
+          <td>Focuses on how different objects behave through a common interface.</td>
+        </tr>
+        <tr>
+          <td>Example: An abstract <code>Payment</code> class requires <code>pay()</code>.</td>
+          <td>Different payment classes implement <code>pay()</code> differently.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>12. Important Rules to Remember</h3>
+
+    <ul>
+      <li>Import <code>ABC</code> and <code>abstractmethod</code> from the <code>abc</code> module.</li>
+      <li>Inherit from <code>ABC</code> to create an abstract base class.</li>
+      <li>Use <code>@abstractmethod</code> to declare an abstract method.</li>
+      <li>A class with unimplemented abstract methods cannot be instantiated.</li>
+      <li>Concrete child classes must implement all inherited abstract methods before they can be instantiated.</li>
+      <li>An abstract class can also contain constructors, attributes, and normal methods.</li>
+    </ul>
+
+    <h3>13. Try It Yourself! 💻</h3>
+
+    <h4>Activity 1: Shape Calculator</h4>
+
+    <p>
+      Create an abstract class named <code>Shape</code>.
+    </p>
+
+    <strong>Requirements:</strong>
+    <ul>
+      <li>Import <code>ABC</code> and <code>abstractmethod</code>.</li>
+      <li>Create an abstract method named <code>area()</code>.</li>
+      <li>Create a child class named <code>Rectangle</code>.</li>
+      <li>Create another child class named <code>Circle</code>.</li>
+      <li>Implement <code>area()</code> differently in each child class.</li>
+    </ul>
+
+    <strong>Formulas:</strong>
+    <ul>
+      <li>Rectangle: width × height</li>
+      <li>Circle: 3.14 × radius × radius</li>
+    </ul>
+
+    <strong>Expected Output:</strong>
+    <div class="code-block">
+Rectangle Area: 20
+Circle Area: 78.5
+    </div>
+
+    <h4>Activity 2: Transportation System</h4>
+
+    <p>
+      Create an abstract class named <code>Vehicle</code>.
+    </p>
+
+    <strong>Requirements:</strong>
+    <ul>
+      <li>Create an abstract method named <code>start()</code>.</li>
+      <li>Create a child class named <code>Car</code>.</li>
+      <li>Create another child class named <code>Motorcycle</code>.</li>
+      <li>Implement <code>start()</code> differently in each child class.</li>
+      <li>Create objects and call their <code>start()</code> methods.</li>
+    </ul>
+
+    <strong>Expected Output:</strong>
+    <div class="code-block">
+The car engine is starting.
+The motorcycle engine is starting.
+    </div>
+
+    <h4>Activity 3: Employee Salary System</h4>
+
+    <p>
+      Create an abstract class named <code>Employee</code>.
+    </p>
+
+    <strong>Requirements:</strong>
+    <ul>
+      <li>Create an attribute named <code>name</code>.</li>
+      <li>Create a normal method named <code>display_name()</code>.</li>
+      <li>Create an abstract method named <code>calculate_salary()</code>.</li>
+      <li>Create <code>FullTimeEmployee</code> and <code>PartTimeEmployee</code> child classes.</li>
+      <li>Implement the salary calculation differently in each child class.</li>
+    </ul>
+
+    <h3>14. Quick Knowledge Check 🧠</h3>
+
+    <p><strong>1. What is abstraction?</strong></p>
+    <ul>
+      <li>A. Repeating code</li>
+      <li>B. Hiding implementation details and showing essential features</li>
+      <li>C. Creating multiple objects</li>
+      <li>D. Changing variable names</li>
+    </ul>
+
+    <p><strong>2. Which Python module supports abstract classes?</strong></p>
+    <ul>
+      <li>A. math</li>
+      <li>B. random</li>
+      <li>C. abc</li>
+      <li>D. os</li>
+    </ul>
+
+    <p><strong>3. What does ABC stand for?</strong></p>
+    <ul>
+      <li>A. Abstract Base Classes</li>
+      <li>B. Automatic Basic Code</li>
+      <li>C. Advanced Binary Class</li>
+      <li>D. Abstract Boolean Code</li>
+    </ul>
+
+    <p><strong>4. Which decorator declares an abstract method?</strong></p>
+    <ul>
+      <li>A. <code>@staticmethod</code></li>
+      <li>B. <code>@property</code></li>
+      <li>C. <code>@abstractmethod</code></li>
+      <li>D. <code>@classmethod</code></li>
+    </ul>
+
+    <p><strong>5. Can we create an object from an abstract class that still has unimplemented abstract methods?</strong></p>
+    <ul>
+      <li>A. Yes, always</li>
+      <li>B. No</li>
+      <li>C. Only with <code>self</code></li>
+      <li>D. Only with <code>super()</code></li>
+    </ul>
+
+    <p><strong>6. Can an abstract class contain normal methods?</strong></p>
+    <ul>
+      <li>A. Yes</li>
+      <li>B. No</li>
+      <li>C. Only one method</li>
+      <li>D. Only static methods</li>
+    </ul>
+
+    <h3>15. Summary</h3>
+
+    <p>
+      Abstraction is an OOP concept that hides unnecessary implementation details
+      and exposes the essential features needed to use a class.
+    </p>
+
+    <ul>
+      <li><strong>Abstraction:</strong> Hides internal complexity and shows essential features.</li>
+      <li><strong>ABC:</strong> A base class used to create abstract classes.</li>
+      <li><strong>@abstractmethod:</strong> Declares a method that concrete child classes must implement.</li>
+      <li><strong>Abstract class:</strong> A blueprint that can contain abstract and normal methods.</li>
+      <li><strong>Concrete child class:</strong> Implements all inherited abstract methods so its objects can be created.</li>
+    </ul>
+
+    <p>
+      <strong>Remember:</strong> Abstraction focuses on what an object should do,
+      while hiding unnecessary details about how it does it.
+    </p>
+  `
+},
     
      
   ];
