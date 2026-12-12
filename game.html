@@ -3,72 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hsu Academic Boost</title>
-<link rel="icon" type="image/png" href="LogoHAB-removebg-preview.png">
+  <title>Hsu Academic Boost · Game Hub</title>
+  <link rel="icon" type="image/png" href="LogoHAB-removebg-preview.png">
   <!-- Tailwind via CDN + Lucide icons -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    /* smooth transitions for meter + pro glow */
-    .energy-bar-fill {
-      transition: width 0.25s ease-in-out;
+    /* subtle hover lift for cards */
+    .game-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
-    .pro-badge {
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.5);
-      animation: softPulse 2s infinite;
+    .game-card:hover {
+      transform: translateY(-4px);
     }
-    @keyframes softPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.8; }
+    /* optional: a soft glow for featured cards */
+    .featured-glow {
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.15);
     }
+
+   body {
+  background-color: #020617; /* or #020618 in Tailwind v4 */
+}
   </style>
 </head>
-<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen p-6 md:p-8 flex items-center justify-center">
 
-  <div class="max-w-6xl w-full mx-auto">
-    <!-- header with energy status & pro toggle -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 bg-slate-900/80 border border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
-      <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center text-2xl">
-        <h1 class="text-lg sm:text-2xl font-bold text-teal-400">
-      🎓
+<body>
+<!-- NAVBAR -->
+<nav class="bg-slate-950 border-b border-slate-800">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center gap-3">
+    <h1 class="text-lg sm:text-2xl font-bold text-teal-400">
+      🎓 Hsu Academic Boost
     </h1>
-        </div>
-        <div>
-          <h1 class="text-2xl font-bold text-white">Hsu Academic Boost · Game Hub</h1>
-          <p class="text-sm text-slate-400">Play, learn, and boost your ICT skills.</p>
-        </div>
-      </div>
 
-      <!-- energy meter + pro upgrade button -->
-      <div class="flex flex-wrap items-center gap-5">
-        <!-- energy display -->
-        <div class="flex items-center gap-3 bg-slate-800/80 rounded-xl px-4 py-2 border border-slate-700">
-          <div class="flex items-center gap-1.5">
-            <span class="text-amber-400 text-lg">⚡</span>
-            <span class="text-sm font-medium text-slate-300">Energy</span>
-          </div>
-          <div class="w-32 h-2.5 bg-slate-700 rounded-full overflow-hidden">
-            <div id="energyBar" class="energy-bar-fill h-full bg-gradient-to-r from-amber-400 to-orange-500 rounded-full" style="width: 100%"></div>
-          </div>
-          <span id="energyCount" class="text-sm font-bold text-white min-w-[36px] text-right">5/5</span>
-        </div>
+        <a href="../index.html#extraLesson"
+class="bg-teal-500 text-white px-5 py-2 rounded-lg hover:bg-teal-600">
 
-        <!-- pro toggle / upgrade -->
-        <button id="proToggleBtn"
-                class="group flex items-center gap-2 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-900 font-bold px-5 py-2.5 rounded-xl transition-all duration-200 shadow-lg shadow-amber-500/20 hover:shadow-amber-500/30 border border-amber-300/50">
-          <i data-lucide="crown" class="w-5 h-5"></i>
-          <span>Go Pro</span>
-          <span class="text-xs bg-slate-900/30 px-2 py-0.5 rounded-full">unlimited</span>
-        </button>
+← Back to Blog
+
+</a>
+  </div>
+</nav>
+ <!-- optional: a small support / share button instead of pro -->
+      <div class="flex justify-end p-1 m-2 gap-3">
+        <a href="#support" 
+           class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 transition">
+          <i data-lucide="heart" class="w-4 h-4 text-rose-400"></i>
+          Support us
+        </a>
       </div>
     </div>
+<main class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen p-6 md:p-8 flex items-center justify-center">
 
-    <!-- pro status message -->
-    <div id="proMessage" class="hidden mb-5 bg-emerald-900/40 border border-emerald-500/50 text-emerald-200 px-5 py-3 rounded-xl flex items-center gap-3">
-      <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
-      <span class="text-sm font-medium">Pro account active — unlimited energy! All games are unlocked.</span>
-    </div>
+     
 
     <!-- game cards grid -->
     <div id="gameGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -76,7 +62,7 @@
       <a href="QuizzesCollection.html"
          class="game-card group rounded-2xl bg-slate-900 border border-slate-800 border-[3px]
                 p-6 transition-all duration-300
-                hover:border-purple-400/60 hover:bg-slate-800 hover:-translate-y-1">
+                hover:border-purple-400/60 hover:bg-slate-800">
         <div class="flex justify-between items-start">
           <div class="w-12 h-12 rounded-xl bg-purple-400/10 flex items-center justify-center text-2xl">🧩</div>
           <span class="text-slate-500 group-hover:text-purple-400 transition">↗</span>
@@ -90,7 +76,7 @@
       <a href="memory-match 2.html"
          class="game-card group rounded-2xl bg-slate-900 border border-slate-800 border-[3px]
                 p-6 transition-all duration-300
-                hover:border-pink-400/60 hover:bg-slate-800 hover:-translate-y-1">
+                hover:border-pink-400/60 hover:bg-slate-800">
         <div class="flex justify-between items-start">
           <div class="w-12 h-12 rounded-xl bg-pink-400/10 flex items-center justify-center text-2xl">🃏</div>
           <span class="text-slate-500 group-hover:text-pink-400 transition">↗</span>
@@ -104,7 +90,7 @@
       <a href="IT_Coding_Brain_Teaser_HAB.html"
          class="game-card group rounded-2xl bg-slate-900 border border-slate-800 border-[3px]
                 p-6 transition-all duration-300
-                hover:border-yellow-400/60 hover:bg-slate-800 hover:-translate-y-1">
+                hover:border-yellow-400/60 hover:bg-slate-800">
         <div class="flex justify-between items-start">
           <div class="w-12 h-12 rounded-xl bg-yellow-400/10 flex items-center justify-center text-2xl">🧠</div>
           <span class="text-slate-500 group-hover:text-yellow-400 transition">↗</span>
@@ -118,7 +104,7 @@
       <a href="funactivities.html"
          class="game-card group rounded-2xl bg-slate-900 border border-slate-800 border-[3px]
                 p-6 transition-all duration-300
-                hover:border-cyan-400/60 hover:bg-slate-800 hover:-translate-y-1">
+                hover:border-cyan-400/60 hover:bg-slate-800">
         <div class="flex justify-between items-start">
           <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center text-2xl">🔍</div>
           <span class="text-slate-500 group-hover:text-cyan-400 transition">↗</span>
@@ -132,7 +118,7 @@
       <a href="networkbuild.html"
          class="game-card group rounded-2xl bg-slate-900 border border-slate-800 border-[3px]
                 p-6 transition-all duration-300
-                hover:border-cyan-400/60 hover:bg-slate-800 hover:-translate-y-1">
+                hover:border-cyan-400/60 hover:bg-slate-800">
         <div class="flex justify-between items-start">
           <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center text-2xl text-cyan-400">
             <i data-lucide="network" class="w-7 h-7"></i>
@@ -148,11 +134,9 @@
       <a href="everyday-algorithm-100.html"
          class="game-card group rounded-2xl bg-slate-900 border border-slate-800 border-[3px]
                 p-6 transition-all duration-300
-                hover:border-cyan-400/60 hover:bg-slate-800 hover:-translate-y-1">
+                hover:border-cyan-400/60 hover:bg-slate-800">
         <div class="flex justify-between items-start">
-          <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center text-2xl text-cyan-400">
-            <div class="w-12 h-12 rounded-xl bg-pink-400/10 flex items-center justify-center text-2xl">🔢</div>
-          </div>
+          <div class="w-12 h-12 rounded-xl bg-pink-400/10 flex items-center justify-center text-2xl">🔢</div>
           <span class="text-slate-500 group-hover:text-cyan-400 transition">↗</span>
         </div>
         <h3 class="text-lg font-bold text-white mt-5">Algorithm Builder Activities</h3>
@@ -160,327 +144,32 @@
         <p class="text-sm text-cyan-400 mt-5 font-semibold">Start Building →</p>
       </a>
 
-        <!-- Algorithm Builder -->
+      <!-- If This, Then That -->
       <a href="decision.html"
          class="game-card group rounded-2xl bg-slate-900 border border-slate-800 border-[3px]
                 p-6 transition-all duration-300
-                hover:border-cyan-400/60 hover:bg-slate-800 hover:-translate-y-1">
+                hover:border-lime-400/60 hover:bg-slate-800">
         <div class="flex justify-between items-start">
-          <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center text-2xl text-cyan-400">
-                       <div class="w-12 h-12 rounded-xl bg-pink-400/10 flex items-center justify-center text-2xl">🤔</div>
-
-          </div>
-          <span class="text-slate-500 group-hover:text-cyan-400 transition">↗</span>
+          <div class="w-12 h-12 rounded-xl bg-lime-400/10 flex items-center justify-center text-2xl">🤔</div>
+          <span class="text-slate-500 group-hover:text-lime-400 transition">↗</span>
         </div>
-        <h3 class="text-lg font-bold text-white mt-5"> If This, Then That</h3>
-        <p class="text-sm text-slate-400 mt-2">  Learn conditional statements through everyday decisions.</p>
-        <p class="text-sm text-cyan-400 mt-5 font-semibold">Make decisions →</p>
+        <h3 class="text-lg font-bold text-white mt-5">If This, Then That</h3>
+        <p class="text-sm text-slate-400 mt-2">Learn conditional statements through everyday decisions.</p>
+        <p class="text-sm text-lime-400 mt-5 font-semibold">Make decisions →</p>
       </a>
     </div>
 
-
-    <!-- footer note: reset timer (only visible when energy <5) -->
-    <div id="resetNotice" class="mt-6 text-center text-sm text-slate-500 hidden">
-      ⏳ Energy recharges in <span id="resetTimer" class="font-mono font-semibold text-amber-300">05:00:00</span> — or go Pro for unlimited plays.
+  </main>
+ <!-- footer note -->
+    <div class="m-8 text-center text-xs text-slate-600">
+      Made with ❤️ for ICT learners. All games are free to play.
     </div>
-  </div>
+
 
   <script>
-    (function() {
-      // ---------- CONFIG ----------
-      const MAX_ENERGY = 5;
-      const RESET_HOURS = 5;            // 5 hours wait
-      const RESET_MS = RESET_HOURS * 60 * 60 * 1000;
-
-      // ---------- STATE ----------
-      // Load from localStorage or default
-      let energy = MAX_ENERGY;
-      let lastReset = Date.now();        // when energy was last full/reset
-      let isPro = false;
-
-      // DOM refs
-      const energyBar = document.getElementById('energyBar');
-      const energyCount = document.getElementById('energyCount');
-      const proToggleBtn = document.getElementById('proToggleBtn');
-      const proMessage = document.getElementById('proMessage');
-      const resetNotice = document.getElementById('resetNotice');
-      const resetTimerSpan = document.getElementById('resetTimer');
-      const gameCards = document.querySelectorAll('.game-card');
-
-      // ---------- LOAD FROM STORAGE ----------
-      function loadState() {
-        const saved = localStorage.getItem('hsuGameState');
-        if (saved) {
-          try {
-            const state = JSON.parse(saved);
-            energy = (typeof state.energy === 'number') ? Math.min(state.energy, MAX_ENERGY) : MAX_ENERGY;
-            lastReset = state.lastReset || Date.now();
-            isPro = state.isPro || false;
-            // if pro, energy is always full, ignore stored energy
-            if (isPro) energy = MAX_ENERGY;
-          } catch (e) {
-            console.warn('Failed to parse game state', e);
-          }
-        } else {
-          // first run
-          energy = MAX_ENERGY;
-          lastReset = Date.now();
-          isPro = false;
-        }
-
-        // if energy is not full and more than RESET_MS has passed, refill
-        const now = Date.now();
-        if (!isPro && energy < MAX_ENERGY && (now - lastReset) >= RESET_MS) {
-          energy = MAX_ENERGY;
-          lastReset = now;
-        }
-      }
-
-      // ---------- SAVE ----------
-      function saveState() {
-        localStorage.setItem('hsuGameState', JSON.stringify({
-          energy,
-          lastReset,
-          isPro
-        }));
-      }
-
-      // ---------- UI UPDATES ----------
-      function updateEnergyUI() {
-        if (isPro) {
-          // Pro users see full energy, but display as ∞ or 5/5
-          energyBar.style.width = '100%';
-          energyBar.classList.remove('bg-amber-400', 'bg-orange-500');
-          energyBar.classList.add('bg-gradient-to-r', 'from-amber-400', 'to-yellow-400'); // keep gold-ish
-          energyCount.textContent = '∞';
-        } else {
-          const percent = (energy / MAX_ENERGY) * 100;
-          energyBar.style.width = percent + '%';
-          energyCount.textContent = `${energy}/${MAX_ENERGY}`;
-
-          // color feedback
-          if (energy === 0) {
-            energyBar.classList.remove('from-amber-400', 'to-orange-500', 'from-red-400', 'to-rose-500');
-            energyBar.classList.add('from-red-400', 'to-rose-500');
-          } else if (energy <= 2) {
-            energyBar.classList.remove('from-red-400', 'to-rose-500', 'from-amber-400', 'to-orange-500');
-            energyBar.classList.add('from-orange-400', 'to-amber-500');
-          } else {
-            energyBar.classList.remove('from-red-400', 'to-rose-500', 'from-orange-400', 'to-amber-500');
-            energyBar.classList.add('from-amber-400', 'to-orange-500');
-          }
-        }
-
-        // show/hide reset notice
-        if (!isPro && energy < MAX_ENERGY) {
-          resetNotice.classList.remove('hidden');
-          updateResetTimerDisplay();
-        } else {
-          resetNotice.classList.add('hidden');
-        }
-
-        // update card disabled state (no energy -> block clicks)
-        if (!isPro && energy <= 0) {
-          gameCards.forEach(card => {
-            card.classList.add('opacity-50', 'pointer-events-none', 'grayscale-[0.3]');
-            card.setAttribute('aria-disabled', 'true');
-          });
-        } else {
-          gameCards.forEach(card => {
-            card.classList.remove('opacity-50', 'pointer-events-none', 'grayscale-[0.3]');
-            card.removeAttribute('aria-disabled');
-          });
-        }
-
-        // pro message and button style
-        if (isPro) {
-          proMessage.classList.remove('hidden');
-          proToggleBtn.innerHTML = `<i data-lucide="check-circle" class="w-5 h-5"></i><span>Pro Active</span>`;
-          proToggleBtn.classList.remove('from-amber-500', 'to-yellow-500', 'hover:from-amber-400', 'hover:to-yellow-400');
-          proToggleBtn.classList.add('from-emerald-500', 'to-teal-500', 'hover:from-emerald-400', 'hover:to-teal-400', 'text-white');
-          proToggleBtn.classList.add('pro-badge');
-        } else {
-          proMessage.classList.add('hidden');
-          proToggleBtn.innerHTML = `<i data-lucide="crown" class="w-5 h-5"></i><span>Go Pro</span><span class="text-xs bg-slate-900/30 px-2 py-0.5 rounded-full">unlimited</span>`;
-          proToggleBtn.classList.remove('from-emerald-500', 'to-teal-500', 'hover:from-emerald-400', 'hover:to-teal-400', 'text-white');
-          proToggleBtn.classList.add('from-amber-500', 'to-yellow-500', 'hover:from-amber-400', 'hover:to-yellow-400', 'text-slate-900');
-          proToggleBtn.classList.remove('pro-badge');
-        }
-        lucide.createIcons(); // refresh icons
-      }
-
-      // ---------- RESET TIMER DISPLAY ----------
-      let timerInterval = null;
-
-      function updateResetTimerDisplay() {
-        if (isPro || energy >= MAX_ENERGY) return;
-
-        const now = Date.now();
-        const elapsed = now - lastReset;
-        let remaining = RESET_MS - elapsed;
-        if (remaining < 0) remaining = 0;
-
-        const hours = Math.floor(remaining / (60 * 60 * 1000));
-        const minutes = Math.floor((remaining % (60 * 60 * 1000)) / (60 * 1000));
-        const seconds = Math.floor((remaining % (60 * 1000)) / 1000);
-
-        resetTimerSpan.textContent = 
-          `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-
-        // if remaining <= 0, refill energy
-        if (remaining <= 0) {
-          energy = MAX_ENERGY;
-          lastReset = now;
-          saveState();
-          updateEnergyUI();
-          if (timerInterval) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-          }
-        }
-      }
-
-      function startResetTimer() {
-        if (timerInterval) clearInterval(timerInterval);
-        if (!isPro && energy < MAX_ENERGY) {
-          updateResetTimerDisplay(); // immediate
-          timerInterval = setInterval(() => {
-            if (isPro) {
-              clearInterval(timerInterval);
-              timerInterval = null;
-              return;
-            }
-            const now = Date.now();
-            const elapsed = now - lastReset;
-            if (elapsed >= RESET_MS) {
-              energy = MAX_ENERGY;
-              lastReset = now;
-              saveState();
-              updateEnergyUI();
-              clearInterval(timerInterval);
-              timerInterval = null;
-            } else {
-              updateResetTimerDisplay();
-            }
-          }, 1000);
-        } else {
-          if (timerInterval) clearInterval(timerInterval);
-          timerInterval = null;
-        }
-      }
-
-      // ---------- CONSUME ENERGY (on game click) ----------
-      function consumeEnergy(e) {
-        // if pro: no energy consumption, just allow navigation
-        if (isPro) {
-          // let the link work normally
-          return true;
-        }
-
-        // if energy is 0, prevent navigation
-        if (energy <= 0) {
-          e.preventDefault();
-          // subtle feedback
-          const card = e.currentTarget;
-          card.classList.add('animate-shake');
-          setTimeout(() => card.classList.remove('animate-shake'), 300);
-          return false;
-        }
-
-        // consume 1 energy
-        energy -= 1;
-        // if energy becomes full? no, but if after decrement, if we just ran out
-        // update lastReset if energy is now less than max and previously was max?
-        // Actually we set lastReset to now when energy goes from max to max-1?
-        // We want reset timer to start when energy first drops below max.
-        // If energy was MAX before decrement and now is MAX-1, set lastReset = now.
-        if (energy === MAX_ENERGY - 1) {
-          lastReset = Date.now();
-        }
-        // if energy reaches 0, also ensure lastReset is set (already set when first drop)
-        // if energy becomes 0 and was not max-1? no.
-
-        saveState();
-        updateEnergyUI();
-        startResetTimer(); // start or refresh timer if needed
-
-        // allow navigation
-        return true;
-      }
-
-      // ---------- ADD CLICK LISTENERS ----------
-      function attachCardListeners() {
-        gameCards.forEach(card => {
-          // remove any existing listener to avoid duplicates
-          card.removeEventListener('click', consumeEnergy);
-          card.addEventListener('click', consumeEnergy);
-        });
-      }
-
-      // ---------- PRO TOGGLE ----------
-      proToggleBtn.addEventListener('click', () => {
-        if (isPro) {
-          // Already pro — maybe "manage" but we just show a message
-          alert('You already have a Pro account. Unlimited energy is active!');
-          return;
-        }
-        // Simulate purchase (in real app you'd call payment)
-        // For demo: toggle pro on
-        isPro = true;
-        energy = MAX_ENERGY; // unlimited
-        lastReset = Date.now(); // irrelevant
-        saveState();
-        updateEnergyUI();
-        if (timerInterval) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-        }
-        alert('✨ Pro account activated! Unlimited energy — play as much as you want.');
-        lucide.createIcons();
-      });
-
-      // ---------- INIT ----------
-      function init() {
-        loadState();
-        updateEnergyUI();
-        attachCardListeners();
-        startResetTimer();
-        lucide.createIcons();
-
-        // also update timer display every second if needed
-        // (handled inside startResetTimer)
-      }
-
-      // re-run update if energy changes externally? not needed.
-
-      // Add shake animation style (tiny)
-      const style = document.createElement('style');
-      style.innerHTML = `
-        @keyframes shake {
-          0%, 100% { transform: translateX(0); }
-          20% { transform: translateX(-4px); }
-          40% { transform: translateX(4px); }
-          60% { transform: translateX(-3px); }
-          80% { transform: translateX(3px); }
-        }
-        .animate-shake {
-          animation: shake 0.3s ease-in-out;
-        }
-      `;
-      document.head.appendChild(style);
-
-      // listen for storage changes from other tabs (optional)
-      window.addEventListener('storage', (e) => {
-        if (e.key === 'hsuGameState') {
-          loadState();
-          updateEnergyUI();
-          startResetTimer();
-        }
-      });
-
-      // start
-      init();
-    })();
+    // Simple initialization for Lucide icons
+    lucide.createIcons();
   </script>
+
 </body>
 </html>
