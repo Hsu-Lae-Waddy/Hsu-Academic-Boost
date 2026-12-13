@@ -1,534 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Python Quiz | Hsu Academic Boost</title>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title> Hsu Academic Boost</title>
 <link rel="icon" type="image/png" href="LogoHAB-removebg-preview.png">
-
-<style>
-
-/* =========================
-   RESET
-========================= */
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
-}
-
-/* =========================
-   BODY
-========================= */
-
-body{
-    min-height:100vh;
-    background:
-        radial-gradient(circle at top left,#dbeafe,transparent 35%),
-        radial-gradient(circle at bottom right,#fef3c7,transparent 35%),
-        linear-gradient(135deg,#eef2ff,#f0fdf4);
-
-    color:#1e293b;
-}
-
-/* =========================
-   NAVBAR
-========================= */
-
-.navbar{
-    background:#020617;
-    border-bottom:1px solid #1e293b;
-    position:sticky;
-    top:0;
-    z-index:100;
-}
-
-.navbar-container{
-    max-width:1100px;
-    margin:auto;
-    padding:15px 22px;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-}
-
-.logo{
-    color:#14b8a6;
-    font-size:22px;
-    font-weight:bold;
-}
-
-.home-btn{
-    background:#14b8a6;
-    color:white;
-    text-decoration:none;
-
-    padding:10px 18px;
-    border-radius:10px;
-
-    font-weight:bold;
-
-    transition:0.25s;
-}
-
-.home-btn:hover{
-    background:#0d9488;
-    transform:translateY(-2px);
-}
-
-/* =========================
-   MAIN
-========================= */
-
-.wrapper{
-    max-width:900px;
-    margin:35px auto;
-    padding:0 18px;
-}
-
-/* =========================
-   HEADER
-========================= */
-
-.quiz-header{
-    text-align:center;
-
-    background:rgba(255,255,255,0.9);
-
-    border-radius:28px;
-    padding:35px 20px;
-
-    box-shadow:
-        0 15px 40px rgba(15,23,42,0.12);
-
-    margin-bottom:25px;
-}
-
-.python-icon{
-    font-size:70px;
-    margin-bottom:10px;
-}
-
-.quiz-header h1{
-    font-size:40px;
-    color:#2563eb;
-    margin-bottom:10px;
-}
-
-.quiz-header p{
-    color:#64748b;
-    font-size:18px;
-}
-
-/* =========================
-   PROGRESS
-========================= */
-
-.progress-area{
-    margin-top:25px;
-}
-
-.progress-info{
-    display:flex;
-    justify-content:space-between;
-    margin-bottom:8px;
-
-    font-weight:bold;
-    color:#475569;
-}
-
-.progress-bar{
-    width:100%;
-    height:14px;
-
-    background:#e2e8f0;
-    border-radius:20px;
-
-    overflow:hidden;
-}
-
-.progress-fill{
-    height:100%;
-    width:0%;
-
-    background:linear-gradient(90deg,#2563eb,#14b8a6);
-
-    border-radius:20px;
-
-    transition:width 0.4s ease;
-}
-
-/* =========================
-   SCORE
-========================= */
-
-.score-box{
-    margin-top:18px;
-
-    display:inline-block;
-
-    background:#eff6ff;
-    color:#1d4ed8;
-
-    padding:10px 22px;
-
-    border-radius:50px;
-
-    font-weight:bold;
-    font-size:17px;
-}
-
-/* =========================
-   QUESTION CARD
-========================= */
-
-.question-card{
-
-    background:white;
-
-    border-radius:24px;
-
-    padding:26px;
-
-    margin-bottom:22px;
-
-    box-shadow:
-        0 8px 25px rgba(15,23,42,0.08);
-
-    border:2px solid transparent;
-
-    transition:0.25s;
-}
-
-.question-card:hover{
-
-    transform:translateY(-3px);
-
-    box-shadow:
-        0 15px 35px rgba(15,23,42,0.13);
-
-    border-color:#bfdbfe;
-}
-
-.question-number{
-
-    display:inline-block;
-
-    background:#dbeafe;
-    color:#1d4ed8;
-
-    padding:6px 12px;
-
-    border-radius:50px;
-
-    font-size:13px;
-
-    font-weight:bold;
-
-    margin-bottom:12px;
-}
-
-.question-title{
-
-    font-size:21px;
-
-    font-weight:bold;
-
-    line-height:1.5;
-
-    margin-bottom:17px;
-
-    color:#1e293b;
-}
-
-/* =========================
-   CODE BOX
-========================= */
-
-.code-box{
-
-    background:#0f172a;
-
-    color:#e2e8f0;
-
-    padding:17px;
-
-    border-radius:14px;
-
-    margin:12px 0 18px;
-
-    font-family:monospace;
-
-    font-size:16px;
-
-    overflow-x:auto;
-
-    text-align:left;
-
-    border-left:5px solid #14b8a6;
-}
-
-/* =========================
-   ANSWERS
-========================= */
-
-.answers{
-
-    display:grid;
-
-    gap:11px;
-}
-
-.answer{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:12px;
-
-    background:#f8fafc;
-
-    border:2px solid #e2e8f0;
-
-    border-radius:14px;
-
-    padding:13px 15px;
-
-    cursor:pointer;
-
-    transition:0.2s;
-
-    font-size:16px;
-
-    font-weight:600;
-}
-
-.answer:hover{
-
-    background:#eff6ff;
-
-    border-color:#60a5fa;
-
-    transform:translateX(4px);
-}
-
-.answer input{
-
-    width:18px;
-    height:18px;
-
-    accent-color:#2563eb;
-
-    cursor:pointer;
-}
-
-/* =========================
-   SUBMIT
-========================= */
-
-.submit-area{
-
-    text-align:center;
-
-    margin:35px 0;
-}
-
-.submit-btn{
-
-    border:none;
-
-    background:linear-gradient(135deg,#2563eb,#14b8a6);
-
-    color:white;
-
-    font-size:20px;
-
-    font-weight:bold;
-
-    padding:16px 42px;
-
-    border-radius:16px;
-
-    cursor:pointer;
-
-    box-shadow:
-        0 10px 25px rgba(37,99,235,0.25);
-
-    transition:0.25s;
-}
-
-.submit-btn:hover{
-
-    transform:translateY(-3px) scale(1.02);
-
-    box-shadow:
-        0 15px 30px rgba(37,99,235,0.35);
-}
-
-/* =========================
-   RESULT
-========================= */
-
-.result{
-
-    display:none;
-
-    background:white;
-
-    border-radius:28px;
-
-    padding:40px 25px;
-
-    text-align:center;
-
-    margin:30px 0 50px;
-
-    box-shadow:
-        0 15px 45px rgba(15,23,42,0.15);
-
-    animation:pop 0.5s ease;
-}
-
-@keyframes pop{
-
-    0%{
-        transform:scale(0.85);
-        opacity:0;
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .fade-in { animation: fadeIn 0.3s ease-in-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
-    100%{
-        transform:scale(1);
-        opacity:1;
+    .shake { animation: shake 0.35s ease-in-out; }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
     }
-
-}
-
-.result-emoji{
-
-    font-size:75px;
-    margin-bottom:10px;
-}
-
-.result h2{
-
-    font-size:32px;
-    color:#2563eb;
-    margin-bottom:12px;
-}
-
-.final-score{
-
-    font-size:35px;
-    font-weight:bold;
-
-    color:#14b8a6;
-
-    margin:15px 0;
-}
-
-.final-message{
-
-    font-size:18px;
-
-    color:#64748b;
-
-    line-height:1.6;
-}
-
-.restart-btn{
-
-    margin-top:25px;
-
-    border:none;
-
-    background:#f59e0b;
-
-    color:white;
-
-    font-weight:bold;
-
-    font-size:17px;
-
-    padding:13px 25px;
-
-    border-radius:13px;
-
-    cursor:pointer;
-
-    transition:0.2s;
-}
-
-.restart-btn:hover{
-
-    background:#d97706;
-
-    transform:translateY(-2px);
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media(max-width:600px){
-
-    .logo{
-        font-size:17px;
-    }
-
-    .home-btn{
-        padding:8px 12px;
-        font-size:14px;
-    }
-
-    .quiz-header h1{
-        font-size:30px;
-    }
-
-    .python-icon{
-        font-size:55px;
-    }
-
-    .question-card{
-        padding:20px;
-    }
-
-    .question-title{
-        font-size:18px;
-    }
-
-    .answer{
-        font-size:15px;
-    }
-
-}
-
-</style>
+    .option-btn:disabled { cursor: not-allowed; }
+  </style>
 </head>
+<div>
 
-<body>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen flex items-center justify-center p-4">
+  <nav class="bg-slate-950 border-b border-slate-800 p-1">
 
+    <div class="mx-auto px-6 py-4 flex justify-between items-center">
 
-<!-- =========================
-     NAVBAR
-========================= -->
+        <div>
+            <h1 class="text-2xl font-bold text-emerald-400">
+                🎓 Hsu Academic Boost
+            </h1>
 
-<nav class="navbar">
-
-    <div class="navbar-container">
-
-        <div class="logo">
-            🎓 Hsu Academic Boost
+            <p class="text-slate-400 text-sm">
+                Python Quiz
+            </p>
         </div>
 
-           <button
+          <button
             onclick="history.back()"
             class="bg-teal-500 hover:bg-teal-600 text-white px-5 py-2 rounded-lg transition">
             Back Home
@@ -537,1114 +49,444 @@ body{
     </div>
 
 </nav>
+  <div class="w-full max-w-3xl m-1">
+  
+    <!-- Header -->
+    <div class="text-center mb-6">
+      <h1 class="text-3xl font-bold text-white">🧩 ICT Quiz</h1>
+      <p class="text-sm text-slate-400 mt-1">Answer all 80 questions. See instant feedback with explanations.</p>
+    </div>
+    
 
-
-<div class="wrapper">
-
-
-<!-- =========================
-     HEADER
-========================= -->
-
-<section class="quiz-header">
-
-    <div class="python-icon">
-        🐍
+    <!-- Progress bar -->
+    <div class="mb-4">
+      <div class="flex justify-between text-xs text-slate-400 mb-1">
+        <span id="progressText">Question 1 of 80</span>
+        <span id="scoreText">Score: 0 / 0</span>
+      </div>
+      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-teal-400 to-cyan-400 transition-all duration-300" style="width:0%"></div>
+      </div>
     </div>
 
-    <h1>Python Quiz</h1>
+    <!-- Question card -->
+    <div id="quizCard" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl">
+      <p id="questionText" class="text-lg md:text-xl font-semibold text-white leading-relaxed mb-6">
+        Loading…
+      </p>
 
-    <p>
-        Test your Python programming knowledge!
-    </p>
+      <!-- Options -->
+      <div id="optionsContainer" class="space-y-3"></div>
 
-    <div class="score-box">
-        🎯 Score: <span id="liveScore">0</span> / 20
+      <!-- Feedback -->
+      <div id="feedbackBox" class="mt-5 hidden rounded-xl p-4 text-sm leading-relaxed"></div>
+
+      <!-- Next button -->
+      <div class="mt-6 flex justify-end">
+        <button id="nextBtn" class="hidden bg-teal-500 hover:bg-teal-400 text-slate-900 font-bold px-6 py-2.5 rounded-xl transition">
+          Next →
+        </button>
+      </div>
     </div>
 
-
-    <div class="progress-area">
-
-        <div class="progress-info">
-
-            <span>Quiz Progress</span>
-
-            <span id="progressText">
-                0 / 20 answered
-            </span>
-
-        </div>
-
-        <div class="progress-bar">
-
-            <div
-                id="progressFill"
-                class="progress-fill">
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<form id="quizForm">
-
-
-<!-- =========================
-     QUESTION 1
-========================= -->
-
-<div class="question-card">
-
-<span class="question-number">
-QUESTION 1
-</span>
-
-<h3 class="question-title">
-🐍 What is Python?
-</h3>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q1" value="a">
-A programming language
-</label>
-
-<label class="answer">
-<input type="radio" name="q1" value="b">
-A web browser
-</label>
-
-<label class="answer">
-<input type="radio" name="q1" value="c">
-A computer game
-</label>
-
-<label class="answer">
-<input type="radio" name="q1" value="d">
-An operating system
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 2 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 2</span>
-
-<h3 class="question-title">
-🖥️ Which function displays output on the screen?
-</h3>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q2" value="a">
-input()
-</label>
-
-<label class="answer">
-<input type="radio" name="q2" value="b">
-print()
-</label>
-
-<label class="answer">
-<input type="radio" name="q2" value="c">
-display()
-</label>
-
-<label class="answer">
-<input type="radio" name="q2" value="d">
-show()
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 3 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 3</span>
-
-<h3 class="question-title">
-📦 Which one creates a variable?
-</h3>
-
-<div class="code-box">
-name = "Alex"
-</div>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q3" value="a">
-name
-</label>
-
-<label class="answer">
-<input type="radio" name="q3" value="b">
-"Alex"
-</label>
-
-<label class="answer">
-<input type="radio" name="q3" value="c">
-The whole statement
-</label>
-
-<label class="answer">
-<input type="radio" name="q3" value="d">
-Only the = sign
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 4 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 4</span>
-
-<h3 class="question-title">
-🔤 Which is a String?
-</h3>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q4" value="a">
-100
-</label>
-
-<label class="answer">
-<input type="radio" name="q4" value="b">
-True
-</label>
-
-<label class="answer">
-<input type="radio" name="q4" value="c">
-"Hello"
-</label>
-
-<label class="answer">
-<input type="radio" name="q4" value="d">
-3.14
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 5 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 5</span>
-
-<h3 class="question-title">
-➕ What is the result of this code?
-</h3>
-
-<div class="code-box">
-print(5 + 3)
-</div>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q5" value="a">
-53
-</label>
-
-<label class="answer">
-<input type="radio" name="q5" value="b">
-8
-</label>
-
-<label class="answer">
-<input type="radio" name="q5" value="c">
-2
-</label>
-
-<label class="answer">
-<input type="radio" name="q5" value="d">
-Error
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 6 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 6</span>
-
-<h3 class="question-title">
-🔀 Which keyword is used for decision making?
-</h3>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q6" value="a">
-if
-</label>
-
-<label class="answer">
-<input type="radio" name="q6" value="b">
-loop
-</label>
-
-<label class="answer">
-<input type="radio" name="q6" value="c">
-print
-</label>
-
-<label class="answer">
-<input type="radio" name="q6" value="d">
-input
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 7 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 7</span>
-
-<h3 class="question-title">
-🧠 What will this code print?
-</h3>
-
-<div class="code-box">
-x = 10<br>
-if x &gt; 5:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;print("Yes")
-</div>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q7" value="a">
-No
-</label>
-
-<label class="answer">
-<input type="radio" name="q7" value="b">
-Yes
-</label>
-
-<label class="answer">
-<input type="radio" name="q7" value="c">
-10
-</label>
-
-<label class="answer">
-<input type="radio" name="q7" value="d">
-Error
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 8 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 8</span>
-
-<h3 class="question-title">
-📚 What is a nested if?
-</h3>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q8" value="a">
-An if statement inside another if statement
-</label>
-
-<label class="answer">
-<input type="radio" name="q8" value="b">
-A for loop
-</label>
-
-<label class="answer">
-<input type="radio" name="q8" value="c">
-A variable
-</label>
-
-<label class="answer">
-<input type="radio" name="q8" value="d">
-A function
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 9 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 9</span>
-
-<h3 class="question-title">
-🔁 Which loop is commonly used when you know how many times to repeat?
-</h3>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q9" value="a">
-if
-</label>
-
-<label class="answer">
-<input type="radio" name="q9" value="b">
-for
-</label>
-
-<label class="answer">
-<input type="radio" name="q9" value="c">
-def
-</label>
-
-<label class="answer">
-<input type="radio" name="q9" value="d">
-else
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 10 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 10</span>
-
-<h3 class="question-title">
-🔄 What will this code print?
-</h3>
-
-<div class="code-box">
-for i in range(3):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;print(i)
-</div>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q10" value="a">
-1 2 3
-</label>
-
-<label class="answer">
-<input type="radio" name="q10" value="b">
-0 1 2
-</label>
-
-<label class="answer">
-<input type="radio" name="q10" value="c">
-0 1 2 3
-</label>
-
-<label class="answer">
-<input type="radio" name="q10" value="d">
-3
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 11 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 11</span>
-
-<h3 class="question-title">
-🔁 Which loop continues while a condition is True?
-</h3>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q11" value="a">
-for
-</label>
-
-<label class="answer">
-<input type="radio" name="q11" value="b">
-if
-</label>
-
-<label class="answer">
-<input type="radio" name="q11" value="c">
-while
-</label>
-
-<label class="answer">
-<input type="radio" name="q11" value="d">
-def
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 12 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 12</span>
-
-<h3 class="question-title">
-🔤 Which keyword creates a function?
-</h3>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q12" value="a">
-function
-</label>
-
-<label class="answer">
-<input type="radio" name="q12" value="b">
-create
-</label>
-
-<label class="answer">
-<input type="radio" name="q12" value="c">
-def
-</label>
-
-<label class="answer">
-<input type="radio" name="q12" value="d">
-fun
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 13 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 13</span>
-
-<h3 class="question-title">
-⚙️ What is a function?
-</h3>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q13" value="a">
-A reusable block of code
-</label>
-
-<label class="answer">
-<input type="radio" name="q13" value="b">
-A number
-</label>
-
-<label class="answer">
-<input type="radio" name="q13" value="c">
-A loop
-</label>
-
-<label class="answer">
-<input type="radio" name="q13" value="d">
-A computer
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 14 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 14</span>
-
-<h3 class="question-title">
-📥 Which function gets input from the user?
-</h3>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q14" value="a">
-print()
-</label>
-
-<label class="answer">
-<input type="radio" name="q14" value="b">
-input()
-</label>
-
-<label class="answer">
-<input type="radio" name="q14" value="c">
-get()
-</label>
-
-<label class="answer">
-<input type="radio" name="q14" value="d">
-read()
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 15 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 15</span>
-
-<h3 class="question-title">
-🔢 What is the data type of 25?
-</h3>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q15" value="a">
-String
-</label>
-
-<label class="answer">
-<input type="radio" name="q15" value="b">
-Boolean
-</label>
-
-<label class="answer">
-<input type="radio" name="q15" value="c">
-Integer
-</label>
-
-<label class="answer">
-<input type="radio" name="q15" value="d">
-List
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 16 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 16</span>
-
-<h3 class="question-title">
-🧮 What is the result?
-</h3>
-
-<div class="code-box">
-10 // 3
-</div>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q16" value="a">
-3
-</label>
-
-<label class="answer">
-<input type="radio" name="q16" value="b">
-3.33
-</label>
-
-<label class="answer">
-<input type="radio" name="q16" value="c">
-1
-</label>
-
-<label class="answer">
-<input type="radio" name="q16" value="d">
-10
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 17 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 17</span>
-
-<h3 class="question-title">
-📋 Which one is a Python list?
-</h3>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q17" value="a">
-(1, 2, 3)
-</label>
-
-<label class="answer">
-<input type="radio" name="q17" value="b">
-[1, 2, 3]
-</label>
-
-<label class="answer">
-<input type="radio" name="q17" value="c">
-{1, 2, 3}
-</label>
-
-<label class="answer">
-<input type="radio" name="q17" value="d">
-"1, 2, 3"
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 18 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 18</span>
-
-<h3 class="question-title">
-🔐 Which Boolean value is correct in Python?
-</h3>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q18" value="a">
-Yes
-</label>
-
-<label class="answer">
-<input type="radio" name="q18" value="b">
-Maybe
-</label>
-
-<label class="answer">
-<input type="radio" name="q18" value="c">
-True
-</label>
-
-<label class="answer">
-<input type="radio" name="q18" value="d">
-TRUE
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 19 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 19</span>
-
-<h3 class="question-title">
-🧹 Which keyword stops the current loop?
-</h3>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q19" value="a">
-stop
-</label>
-
-<label class="answer">
-<input type="radio" name="q19" value="b">
-exit
-</label>
-
-<label class="answer">
-<input type="radio" name="q19" value="c">
-break
-</label>
-
-<label class="answer">
-<input type="radio" name="q19" value="d">
-end
-</label>
-
-</div>
-</div>
-
-
-<!-- QUESTION 20 -->
-
-<div class="question-card">
-
-<span class="question-number">QUESTION 20</span>
-
-<h3 class="question-title">
-🏆 What will this code print?
-</h3>
-
-<div class="code-box">
-name = "Python"<br>
-print("Hello", name)
-</div>
-
-<div class="answers">
-
-<label class="answer">
-<input type="radio" name="q20" value="a">
-Hello Python
-</label>
-
-<label class="answer">
-<input type="radio" name="q20" value="b">
-Python Hello
-</label>
-
-<label class="answer">
-<input type="radio" name="q20" value="c">
-Hello
-</label>
-
-<label class="answer">
-<input type="radio" name="q20" value="d">
-Error
-</label>
-
-</div>
-</div>
-
-
-<!-- =========================
-     SUBMIT
-========================= -->
-
-<div class="submit-area">
-
-<button
-    type="button"
-    class="submit-btn"
-    onclick="checkQuiz()">
-
-    🚀 Submit Quiz
-
-</button>
-
-</div>
-
-</form>
-
-
-<!-- =========================
-     RESULT
-========================= -->
-
-<div id="result" class="result">
-
-    <div id="resultEmoji" class="result-emoji">
-        🏆
-    </div>
-
-    <h2>
-        Quiz Complete!
-    </h2>
-
-    <div
-        id="finalScore"
-        class="final-score">
-    </div>
-
-    <p
-        id="finalMessage"
-        class="final-message">
-    </p>
-
-    <button
-        onclick="resetQuiz()"
-        class="restart-btn">
-
-        🔄 Try Again
-
-    </button>
-
-</div>
-
-
-</div>
-
-
-<script>
-
-/* =========================
-   ANSWERS
-========================= */
-
-const answers = {
-
-    q1:"a",
-    q2:"b",
-    q3:"a",
-    q4:"c",
-    q5:"b",
-    q6:"a",
-    q7:"b",
-    q8:"a",
-    q9:"b",
-    q10:"b",
-    q11:"c",
-    q12:"c",
-    q13:"a",
-    q14:"b",
-    q15:"c",
-    q16:"a",
-    q17:"b",
-    q18:"c",
-    q19:"c",
-    q20:"a"
-
-};
-
-
-/* =========================
-   LIVE PROGRESS
-========================= */
-
-const totalQuestions = 20;
-
-document
-    .querySelectorAll('input[type="radio"]')
-    .forEach(input => {
-
-        input.addEventListener("change", updateProgress);
-
-    });
-
-
-function updateProgress(){
-
-    let answered = 0;
-
-    for(let i = 1; i <= totalQuestions; i++){
-
-        const selected =
-            document.querySelector(
-                `input[name="q${i}"]:checked`
-            );
-
-        if(selected){
-            answered++;
-        }
-
-    }
-
-    document.getElementById("progressText")
-        .textContent =
-        `${answered} / ${totalQuestions} answered`;
-
-    document.getElementById("progressFill")
-        .style.width =
-        `${(answered / totalQuestions) * 100}%`;
-
-}
-
-
-/* =========================
-   CHECK QUIZ
-========================= */
-
-function checkQuiz(){
-
+    <!-- Footer -->
+    <p class="text-center text-xs text-slate-600 mt-6">Hsu Academic Boost · Learn by Creating, Grow by Exploring.</p>
+  </div>
+
+  <script>
+    // ------------------------------------------------------------------
+    // 80 QUESTIONS
+    // ------------------------------------------------------------------
+    const questions = [
+      // 1
+      { q: "What does ICT stand for?", options: ["Information and Communication Technology", "Internet and Computer Technology", "Integrated Computing Tools", "International Computer Training"], correct: 0,
+        explain: "ICT = Information and Communication Technology. It covers all technologies used to handle information and communication." },
+      // 2
+      { q: "Which of these is an input device?", options: ["Monitor", "Printer", "Keyboard", "Speaker"], correct: 2,
+        explain: "A keyboard is an input device because it sends data INTO the computer. Monitor, printer, and speaker are output devices." },
+      // 3
+      { q: "What is the brain of the computer?", options: ["RAM", "CPU", "Hard Drive", "GPU"], correct: 1,
+        explain: "The CPU (Central Processing Unit) processes instructions and is often called the 'brain' of the computer." },
+      // 4
+      { q: "Which one is an operating system?", options: ["Microsoft Word", "Google Chrome", "Windows", "Photoshop"], correct: 2,
+        explain: "Windows is an operating system. Word, Chrome, and Photoshop are application software." },
+      // 5
+      { q: "What does RAM stand for?", options: ["Read Access Memory", "Random Access Memory", "Rapid Access Module", "Run All Memory"], correct: 1,
+        explain: "RAM = Random Access Memory. It is temporary memory that stores data while the computer is running." },
+      // 6
+      { q: "Which of these stores data permanently?", options: ["RAM", "Cache", "Hard Drive", "Registers"], correct: 2,
+        explain: "A hard drive (HDD/SSD) stores data permanently. RAM and cache are temporary (volatile)." },
+      // 7
+      { q: "What is 1 byte equal to?", options: ["4 bits", "8 bits", "16 bits", "1024 bits"], correct: 1,
+        explain: "1 byte = 8 bits. This is a fundamental unit in computing." },
+      // 8
+      { q: "Which language is used for web page structure?", options: ["Python", "HTML", "C++", "Java"], correct: 1,
+        explain: "HTML (HyperText Markup Language) defines the structure of web pages." },
+      // 9
+      { q: "What does 'www' stand for?", options: ["World Web Wide", "Wide World Web", "World Wide Web", "Web World Wide"], correct: 2,
+        explain: "WWW = World Wide Web, invented by Tim Berners-Lee." },
+      // 10
+      { q: "Which of these is a programming language?", options: ["HTML", "CSS", "Python", "HTTP"], correct: 2,
+        explain: "Python is a programming language. HTML and CSS are markup/style languages, and HTTP is a protocol." },
+      // 11
+      { q: "What is the binary number for 5?", options: ["100", "101", "110", "111"], correct: 1,
+        explain: "5 in binary = 101 (4 + 0 + 1). Binary uses powers of 2." },
+      // 12
+      { q: "Which device connects a computer to the internet?", options: ["Router", "Scanner", "Printer", "Monitor"], correct: 0,
+        explain: "A router directs data between your computer and the internet." },
+      // 13
+      { q: "What is phishing?", options: ["A type of computer game", "A cyberattack that tricks people into giving personal info", "A method of speeding up Wi-Fi", "A programming error"], correct: 1,
+        explain: "Phishing is a cyberattack where attackers pretend to be trustworthy to steal passwords or personal data." },
+      // 14
+      { q: "Which of these is a strong password?", options: ["123456", "password", "MyDog2024!", "abcdef"], correct: 2,
+        explain: "'MyDog2024!' is stronger because it mixes uppercase, lowercase, numbers, and symbols." },
+      // 15
+      { q: "What does URL stand for?", options: ["Uniform Resource Locator", "Universal Reference Link", "Unified Routing Layer", "User Registration Log"], correct: 0,
+        explain: "URL = Uniform Resource Locator. It is the address of a resource on the web." },
+      // 16
+      { q: "Which one is a search engine?", options: ["Facebook", "Google", "WhatsApp", "Netflix"], correct: 1,
+        explain: "Google is a search engine. Facebook, WhatsApp, and Netflix are not search engines." },
+      // 17
+      { q: "What is a pixel?", options: ["A type of cable", "The smallest dot of color on a screen", "A computer virus", "A software program"], correct: 1,
+        explain: "A pixel is the smallest unit of a digital image. More pixels = sharper image." },
+      // 18
+      { q: "What does 'AI' stand for?", options: ["Automatic Internet", "Artificial Intelligence", "Advanced Input", "Applied Interface"], correct: 1,
+        explain: "AI = Artificial Intelligence. It is the simulation of human intelligence by machines." },
+      // 19
+      { q: "Which of these is an example of cloud storage?", options: ["USB drive", "Google Drive", "DVD", "Floppy disk"], correct: 1,
+        explain: "Google Drive is cloud storage — files are stored on remote servers accessed via the internet." },
+      // 20
+      { q: "What does the 'S' in HTTPS stand for?", options: ["Standard", "Secure", "Simple", "System"], correct: 1,
+        explain: "HTTPS = HyperText Transfer Protocol Secure. The 'S' means the connection is encrypted." },
+      // 21
+      { q: "Which is NOT a type of computer?", options: ["Desktop", "Laptop", "Tablet", "Television"], correct: 3,
+        explain: "A television is not a computer (though smart TVs contain small computers). Desktop, laptop, and tablet are computers." },
+      // 22
+      { q: "What is an algorithm?", options: ["A type of monitor", "A step-by-step set of instructions to solve a problem", "A computer virus", "A web browser"], correct: 1,
+        explain: "An algorithm is a clear, step-by-step procedure for solving a problem or completing a task." },
+      // 23
+      { q: "What is a loop in programming?", options: ["A type of error", "A repeating set of instructions", "A network cable", "A screen resolution"], correct: 1,
+        explain: "A loop repeats instructions until a condition is met. Common loops: for, while." },
+      // 24
+      { q: "Which of these is a conditional statement?", options: ["print('hi')", "if x > 5: print('big')", "x = 10", "import math"], correct: 1,
+        explain: "An 'if' statement is a conditional. It runs code only when a condition is true." },
+      // 25
+      { q: "What is a variable in programming?", options: ["A fixed number that never changes", "A named storage location for data", "A type of loop", "A syntax error"], correct: 1,
+        explain: "A variable is a named container that stores data, and its value can change during the program." },
+      // 26
+      { q: "What does 'bug' mean in programming?", options: ["A helpful feature", "An error in the code", "A type of keyboard", "A fast computer"], correct: 1,
+        explain: "A bug is an error or flaw in a program that causes incorrect behavior." },
+      // 27
+      { q: "Which of these is a valid file extension for an image?", options: [".mp3", ".png", ".docx", ".exe"], correct: 1,
+        explain: ".png is an image format. .mp3 is audio, .docx is a document, .exe is an executable program." },
+      // 28
+      { q: "What does a firewall do?", options: ["Cools the computer", "Blocks unauthorized network access", "Speeds up the CPU", "Increases screen brightness"], correct: 1,
+        explain: "A firewall monitors and blocks unauthorized network traffic to protect your computer." },
+      // 29
+      { q: "What is the binary system based on?", options: ["Powers of 8", "Digits 0 and 1", "Digits 1 to 9", "Letters A–Z"], correct: 1,
+        explain: "Binary uses only two digits: 0 and 1. Computers use binary because transistors have two states (on/off)." },
+      // 30
+      { q: "Which of these is a spreadsheet program?", options: ["Word", "Excel", "PowerPoint", "Paint"], correct: 1,
+        explain: "Microsoft Excel is a spreadsheet program used for calculations and data analysis." },
+      // 31
+      { q: "What does CPU stand for?", options: ["Computer Personal Unit", "Central Processing Unit", "Central Program Utility", "Control Processing Unit"], correct: 1,
+        explain: "CPU = Central Processing Unit, the main processor of a computer." },
+      // 32
+      { q: "Which one is a web browser?", options: ["Windows", "Chrome", "Excel", "Photoshop"], correct: 1,
+        explain: "Google Chrome is a web browser. Windows is an OS, Excel is a spreadsheet, Photoshop is image editing." },
+      // 33
+      { q: "What is a server?", options: ["A computer that provides services to other computers", "A type of printer", "A computer virus", "A game console"], correct: 0,
+        explain: "A server is a computer that provides data or services to other computers (clients) over a network." },
+      // 34
+      { q: "What is a LAN?", options: ["Large Area Network", "Local Area Network", "Long Access Node", "Linked Area Network"], correct: 1,
+        explain: "LAN = Local Area Network. It covers a small area like a home, school, or office." },
+      // 35
+      { q: "What does Wi-Fi use to transmit data?", options: ["Water pipes", "Radio waves", "Sunlight", "Sound waves"], correct: 1,
+        explain: "Wi-Fi uses radio waves to transmit data wirelessly between devices and routers." },
+      // 36
+      { q: "What is an IP address?", options: ["A unique number identifying a device on a network", "A type of computer screen", "A software license", "A password"], correct: 0,
+        explain: "An IP address is a unique numerical label assigned to each device on a network." },
+      // 37
+      { q: "What does 'PDF' stand for?", options: ["Personal Data File", "Portable Document Format", "Program Design File", "Printed Document Form"], correct: 1,
+        explain: "PDF = Portable Document Format. It preserves the layout of a document on any device." },
+      // 38
+      { q: "What is a shortcut to copy text?", options: ["Ctrl + V", "Ctrl + C", "Ctrl + X", "Ctrl + Z"], correct: 1,
+        explain: "Ctrl + C copies. Ctrl + V pastes, Ctrl + X cuts, Ctrl + Z undoes." },
+      // 39
+      { q: "What does 'undo' usually do?", options: ["Saves the file", "Reverses the last action", "Deletes the file", "Prints the page"], correct: 1,
+        explain: "Undo (Ctrl + Z) reverses your most recent action." },
+      // 40
+      { q: "Which of these is a programming language for beginners?", options: ["Scratch", "HTML", "CSS", "SQL"], correct: 0,
+        explain: "Scratch is a block-based visual programming language designed for beginners, especially children." },
+      // 41
+      { q: "What is an array?", options: ["A single value", "A collection of values stored in one variable", "A type of loop", "A syntax error"], correct: 1,
+        explain: "An array stores multiple values in a single variable, accessed by index (e.g., arr[0])." },
+      // 42
+      { q: "What is the output of 2 + 3 * 4?", options: ["20", "14", "24", "10"], correct: 1,
+        explain: "Multiplication comes before addition: 3 × 4 = 12, then 2 + 12 = 14." },
+      // 43
+      { q: "Which of these is a cybersecurity threat?", options: ["Antivirus", "Malware", "Firewall", "Password manager"], correct: 1,
+        explain: "Malware is malicious software (viruses, worms, trojans) designed to harm or exploit systems." },
+      // 44
+      { q: "What is 'the cloud' in computing?", options: ["A weather system", "Remote servers accessed over the internet", "A type of cable", "A screen technology"], correct: 1,
+        explain: "The cloud refers to remote servers on the internet that store and process data." },
+      // 45
+      { q: "What does a GPU mainly do?", options: ["Process graphics and images", "Store files", "Connect to Wi-Fi", "Cool the computer"], correct: 0,
+        explain: "A GPU (Graphics Processing Unit) handles rendering images, video, and graphics-heavy tasks." },
+      // 46
+      { q: "Which key deletes the character to the left of the cursor?", options: ["Delete", "Backspace", "Enter", "Shift"], correct: 1,
+        explain: "Backspace deletes to the left. Delete removes to the right." },
+      // 47
+      { q: "What is a database?", options: ["A collection of organized data", "A web browser", "A type of cable", "A screen"], correct: 0,
+        explain: "A database is an organized collection of data that can be easily accessed and managed." },
+      // 48
+      { q: "What does 'Ctrl + S' usually do?", options: ["Select all", "Save", "Cut", "Bold"], correct: 1,
+        explain: "Ctrl + S saves the current file. It is one of the most important shortcuts." },
+      // 49
+      { q: "What is a network protocol?", options: ["A set of rules for communication", "A type of cable", "A computer game", "A file format"], correct: 0,
+        explain: "A protocol is a set of rules that devices follow to communicate (e.g., HTTP, TCP/IP)." },
+      // 50
+      { q: "What is a 'bit'?", options: ["A binary digit (0 or 1)", "A type of file", "A computer screen", "A web page"], correct: 0,
+        explain: "A bit is a single binary digit — either 0 or 1. It is the smallest unit of data." },
+      // 51
+      { q: "What is the function of an operating system?", options: ["Manage hardware and software resources", "Browse the internet only", "Print documents only", "Play games only"], correct: 0,
+        explain: "An OS manages hardware, runs applications, and provides a user interface." },
+      // 52
+      { q: "Which of these is a programming error?", options: ["Syntax error", "Printer error", "Monitor error", "Keyboard error"], correct: 0,
+        explain: "A syntax error happens when code breaks the language's rules (e.g., missing colon or bracket)." },
+      // 53
+      { q: "What does 'HTML' define?", options: ["The structure of a webpage", "The colors of a webpage", "The database of a website", "The server of a website"], correct: 0,
+        explain: "HTML defines the structure of a web page using elements like headings, paragraphs, and links." },
+      // 54
+      { q: "What is CSS used for?", options: ["Styling and layout of web pages", "Storing data", "Sending emails", "Running servers"], correct: 0,
+        explain: "CSS (Cascading Style Sheets) controls the look and layout of web pages." },
+      // 55
+      { q: "What is JavaScript mainly used for?", options: ["Adding interactivity to web pages", "Styling web pages", "Storing images", "Connecting to the internet"], correct: 0,
+        explain: "JavaScript adds interactivity and dynamic behavior to web pages (e.g., buttons, forms, animations)." },
+      // 56
+      { q: "Which of these is an output device?", options: ["Mouse", "Keyboard", "Monitor", "Scanner"], correct: 2,
+        explain: "A monitor is an output device — it displays information from the computer." },
+      // 57
+      { q: "What is a 'login' used for?", options: ["To verify your identity", "To turn off the computer", "To delete files", "To install software"], correct: 0,
+        explain: "A login verifies your identity using a username and password (or other credentials)." },
+      // 58
+      { q: "What does 'Wi-Fi' allow?", options: ["Wireless internet connection", "Faster printing", "Better graphics", "More storage"], correct: 0,
+        explain: "Wi-Fi allows devices to connect to a network and internet wirelessly." },
+      // 59
+      { q: "What is a 'backup'?", options: ["A copy of data stored safely", "A computer virus", "A type of screen", "A network cable"], correct: 0,
+        explain: "A backup is a copy of data kept in case the original is lost or damaged." },
+      // 60
+      { q: "What is the main purpose of a password?", options: ["To protect your account", "To make the computer faster", "To store files", "To connect to Wi-Fi"], correct: 0,
+        explain: "A password protects your account by verifying your identity." },
+      // 61
+      { q: "Which of these is a good cybersecurity habit?", options: ["Sharing passwords with friends", "Using the same password everywhere", "Enabling two-factor authentication", "Clicking unknown links"], correct: 2,
+        explain: "Two-factor authentication (2FA) adds an extra layer of security beyond a password." },
+      // 62
+      { q: "What is a 'cookie' in web browsing?", options: ["A small file that stores website data", "A type of virus", "A web browser", "A network protocol"], correct: 0,
+        explain: "A cookie is a small text file stored by websites to remember your preferences or login state." },
+      // 63
+      { q: "What does 'Ctrl + P' usually do?", options: ["Print", "Paste", "Copy", "Undo"], correct: 0,
+        explain: "Ctrl + P opens the print dialog. Ctrl + V pastes, Ctrl + C copies, Ctrl + Z undoes." },
+      // 64
+      { q: "What is 'debugging'?", options: ["Finding and fixing errors in code", "Deleting files", "Adding new hardware", "Installing a program"], correct: 0,
+        explain: "Debugging is the process of finding and fixing bugs (errors) in code." },
+      // 65
+      { q: "What is a 'loop' used for in programming?", options: ["Repeating instructions", "Stopping a program", "Printing once", "Saving a file"], correct: 0,
+        explain: "Loops repeat a block of code until a condition is met or a number of times." },
+      // 66
+      { q: "What is the result of 10 / 2?", options: ["5", "20", "8", "12"], correct: 0,
+        explain: "10 divided by 2 equals 5." },
+      // 67
+      { q: "What is a 'function' in programming?", options: ["A reusable block of code", "A type of variable", "A loop", "A syntax error"], correct: 0,
+        explain: "A function is a reusable block of code that performs a specific task and can be called multiple times." },
+      // 68
+      { q: "What does 'RAM' do?", options: ["Stores data temporarily while the computer runs", "Stores data permanently", "Connects to Wi-Fi", "Cools the computer"], correct: 0,
+        explain: "RAM is volatile memory that temporarily holds data and programs while the computer is running." },
+      // 69
+      { q: "Which of these is a type of network?", options: ["LAN", "CPU", "RAM", "GPU"], correct: 0,
+        explain: "LAN (Local Area Network) is a network. CPU, RAM, and GPU are hardware components." },
+      // 70
+      { q: "What is a 'router' used for?", options: ["Directing data between networks", "Printing documents", "Storing files", "Displaying images"], correct: 0,
+        explain: "A router directs data packets between your local network and the internet." },
+      // 71
+      { q: "What is the purpose of 'Ctrl + Z'?", options: ["Undo the last action", "Redo the last action", "Save the file", "Copy text"], correct: 0,
+        explain: "Ctrl + Z undoes the last action. Ctrl + Y redoes it." },
+      // 72
+      { q: "What is an 'extension' in a file name?", options: ["The part after the dot that shows the file type", "The size of the file", "The date of the file", "The location of the file"], correct: 0,
+        explain: "The extension (e.g., .jpg, .docx, .mp3) tells the computer what type of file it is." },
+      // 73
+      { q: "What is 'spam'?", options: ["Unwanted or junk email", "A type of food", "A computer game", "A type of monitor"], correct: 0,
+        explain: "Spam is unwanted, often advertising or malicious email sent in bulk." },
+      // 74
+      { q: "What does 'online safety' mean?", options: ["Protecting yourself and your data on the internet", "Playing games online", "Downloading music", "Using social media"], correct: 0,
+        explain: "Online safety means protecting your personal information and avoiding cyber threats while using the internet." },
+      // 75
+      { q: "What is a 'search engine' used for?", options: ["Finding information on the web", "Sending emails", "Storing files", "Editing photos"], correct: 0,
+        explain: "Search engines (like Google, Bing) help you find information on the internet." },
+      // 76
+      { q: "What does 'download' mean?", options: ["Copying files from the internet to your device", "Copying files from your device to the internet", "Deleting files", "Printing files"], correct: 0,
+        explain: "Downloading means transferring files from a remote server to your local device." },
+      // 77
+      { q: "What does 'upload' mean?", options: ["Copying files from your device to the internet", "Copying files from the internet to your device", "Deleting files", "Printing files"], correct: 0,
+        explain: "Uploading means transferring files from your device to a remote server." },
+      // 78
+      { q: "What is a 'browser cache'?", options: ["Temporary storage of web data for faster loading", "A type of virus", "A network cable", "A type of monitor"], correct: 0,
+        explain: "A browser cache stores web files temporarily so pages load faster on repeat visits." },
+      // 79
+      { q: "Which of these is a 'hardware' component?", options: ["Microsoft Word", "Google Chrome", "Keyboard", "Windows"], correct: 2,
+        explain: "A keyboard is hardware (physical part). Software includes Word, Chrome, and Windows." },
+      // 80
+      { q: "What does 'ICT' help students develop?", options: ["Digital literacy and technology skills", "Only typing speed", "Only gaming skills", "Only drawing skills"], correct: 0,
+        explain: "ICT education builds digital literacy, problem-solving, and technology skills for the modern world." }
+    ];
+
+    // ------------------------------------------------------------------
+    // STATE
+    // ------------------------------------------------------------------
+    let currentIndex = 0;
     let score = 0;
+    let answered = false;
+    let totalAnswered = 0;
 
-    let answered = 0;
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const progressBar = document.getElementById("progressBar");
+    const progressText = document.getElementById("progressText");
+    const scoreText = document.getElementById("scoreText");
+    const quizCard = document.getElementById("quizCard");
 
-    for(let i = 1; i <= totalQuestions; i++){
+    // ------------------------------------------------------------------
+    // RENDER QUESTION
+    // ------------------------------------------------------------------
+    function renderQuestion() {
+      answered = false;
+      feedbackBox.classList.add("hidden");
+      feedbackBox.innerHTML = "";
+      nextBtn.classList.add("hidden");
+      optionsContainer.innerHTML = "";
 
-        const selected =
-            document.querySelector(
-                `input[name="q${i}"]:checked`
-            );
+      const q = questions[currentIndex];
+      questionText.textContent = q.q;
 
-        if(selected){
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn w-full text-left px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-teal-400/50 transition text-sm md:text-base font-medium text-slate-200";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => handleAnswer(i, btn));
+        optionsContainer.appendChild(btn);
+      });
 
-            answered++;
+      updateProgress();
+      quizCard.classList.remove("fade-in");
+      void quizCard.offsetWidth;
+      quizCard.classList.add("fade-in");
+    }
 
-            if(selected.value === answers[`q${i}`]){
+    // ------------------------------------------------------------------
+    // HANDLE ANSWER
+    // ------------------------------------------------------------------
+    function handleAnswer(selectedIndex, selectedBtn) {
+      if (answered) return;
+      answered = true;
+      totalAnswered++;
 
-                score++;
+      const q = questions[currentIndex];
+      const isCorrect = selectedIndex === q.correct;
+      const allBtns = optionsContainer.querySelectorAll("button");
 
-            }
-
+      // Disable all buttons
+      allBtns.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.correct) {
+          btn.classList.remove("bg-slate-800", "border-slate-700", "hover:bg-slate-700", "hover:border-teal-400/50");
+          btn.classList.add("bg-emerald-500/20", "border-emerald-500", "text-emerald-200");
+        } else if (i === selectedIndex) {
+          btn.classList.remove("bg-slate-800", "border-slate-700", "hover:bg-slate-700", "hover:border-teal-400/50");
+          btn.classList.add("bg-rose-500/20", "border-rose-500", "text-rose-200");
         }
+      });
 
+      // Feedback
+      feedbackBox.classList.remove("hidden");
+      if (isCorrect) {
+        score++;
+        feedbackBox.className = "mt-5 rounded-xl p-4 text-sm leading-relaxed bg-emerald-900/40 border border-emerald-500/50 text-emerald-200";
+        feedbackBox.innerHTML = `
+          <p class="font-bold mb-1">✅ Correct!</p>
+          <p>${q.explain}</p>
+        `;
+      } else {
+        feedbackBox.className = "mt-5 rounded-xl p-4 text-sm leading-relaxed bg-rose-900/40 border border-rose-500/50 text-rose-200";
+        feedbackBox.innerHTML = `
+          <p class="font-bold mb-1">❌ Not quite.</p>
+          <p class="mb-1"><span class="text-rose-300">Your answer:</span> ${q.options[selectedIndex]}</p>
+          <p class="mb-1"><span class="text-emerald-300">Correct answer:</span> ${q.options[q.correct]}</p>
+          <p class="mt-2 text-rose-200/90">${q.explain}</p>
+        `;
+        selectedBtn.classList.add("shake");
+        setTimeout(() => selectedBtn.classList.remove("shake"), 400);
+      }
+
+      updateProgress();
+      nextBtn.classList.remove("hidden");
     }
 
-
-    /* LIVE SCORE */
-
-    document.getElementById("liveScore")
-        .textContent = score;
-
-
-    /* RESULT */
-
-    const result =
-        document.getElementById("result");
-
-    const finalScore =
-        document.getElementById("finalScore");
-
-    const finalMessage =
-        document.getElementById("finalMessage");
-
-    const resultEmoji =
-        document.getElementById("resultEmoji");
-
-
-    finalScore.textContent =
-        `⭐ Your Score: ${score} / ${totalQuestions}`;
-
-
-    let percentage =
-        (score / totalQuestions) * 100;
-
-
-    if(score === 20){
-
-        resultEmoji.textContent = "🏆🌟";
-
-        finalMessage.textContent =
-            "Perfect score! Amazing Python knowledge! You are ready for more coding challenges!";
-
-    }
-
-    else if(percentage >= 80){
-
-        resultEmoji.textContent = "🎉👏";
-
-        finalMessage.textContent =
-            "Excellent work! You have a strong understanding of Python.";
-
-    }
-
-    else if(percentage >= 60){
-
-        resultEmoji.textContent = "😊👍";
-
-        finalMessage.textContent =
-            "Good job! Keep practising Python and you will become even better.";
-
-    }
-
-    else if(percentage >= 40){
-
-        resultEmoji.textContent = "💪📚";
-
-        finalMessage.textContent =
-            "Nice effort! Review variables, conditions, loops and functions, then try again.";
-
-    }
-
-    else{
-
-        resultEmoji.textContent = "🐍💻";
-
-        finalMessage.textContent =
-            "Keep learning! Practise the basics and try the quiz again.";
-
-    }
-
-
-    if(answered < totalQuestions){
-
-        finalMessage.textContent +=
-            ` You answered ${answered} out of ${totalQuestions} questions.`;
-
-    }
-
-
-    result.style.display = "block";
-
-
-    setTimeout(() => {
-
-        result.scrollIntoView({
-            behavior:"smooth",
-            block:"center"
-        });
-
-    },100);
-
-}
-
-
-/* =========================
-   RESET QUIZ
-========================= */
-
-function resetQuiz(){
-
-    document
-        .getElementById("quizForm")
-        .reset();
-
-
-    document.getElementById("liveScore")
-        .textContent = "0";
-
-
-    document.getElementById("progressText")
-        .textContent = "0 / 20 answered";
-
-
-    document.getElementById("progressFill")
-        .style.width = "0%";
-
-
-    document.getElementById("result")
-        .style.display = "none";
-
-
-    window.scrollTo({
-
-        top:0,
-
-        behavior:"smooth"
-
+    // ------------------------------------------------------------------
+    // NEXT
+    // ------------------------------------------------------------------
+    nextBtn.addEventListener("click", () => {
+      currentIndex++;
+      if (currentIndex >= questions.length) {
+        showResults();
+      } else {
+        renderQuestion();
+      }
     });
 
-}
+    // ------------------------------------------------------------------
+    // PROGRESS
+    // ------------------------------------------------------------------
+    function updateProgress() {
+      const percent = (currentIndex / questions.length) * 100;
+      progressBar.style.width = percent + "%";
+      progressText.textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+      scoreText.textContent = `Score: ${score} / ${totalAnswered}`;
+    }
 
-</script>
+    // ------------------------------------------------------------------
+    // RESULTS
+    // ------------------------------------------------------------------
+    function showResults() {
+      progressBar.style.width = "100%";
+      progressText.textContent = "Quiz complete!";
+      scoreText.textContent = `Final: ${score} / ${questions.length}`;
 
+      quizCard.innerHTML = `
+        <div class="text-center py-6">
+          <div class="text-6xl mb-4">${score >= 70 ? "🎉" : score >= 40 ? "👍" : "📚"}</div>
+          <h2 class="text-2xl font-bold text-white mb-2">Quiz Complete!</h2>
+          <p class="text-slate-400 mb-1">You scored</p>
+          <p class="text-5xl font-bold text-teal-400 mb-2">${score} / ${questions.length}</p>
+          <p class="text-sm text-slate-500 mb-6">
+            ${score === questions.length ? "Perfect score! Amazing!" :
+              score >= 60 ? "Great job! Keep learning!" :
+              score >= 30 ? "Good effort! Review and try again." :
+              "Keep practicing — you'll improve!"}
+          </p>
+          <button onclick="location.reload()"
+                  class="bg-teal-500 hover:bg-teal-400 text-slate-900 font-bold px-8 py-3 rounded-xl transition">
+            🔄 Restart Quiz
+          </button>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------------------------------
+    // START
+    // ------------------------------------------------------------------
+    renderQuestion();
+  </script>
 </body>
 </html>
