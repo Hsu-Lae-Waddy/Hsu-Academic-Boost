@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hsu Academic Boost</title>
+<link rel="icon" type="image/png" href="LogoHAB-removebg-preview.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .fade-in { animation: fadeIn 0.3s ease-in-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .shake { animation: shake 0.35s ease-in-out; }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+    .timer-ring {
+      transition: stroke-dashoffset 1s linear;
+    }
+    .option-btn:disabled { cursor: not-allowed; }
+    .pulse-red {
+      animation: pulseRed 0.6s ease-in-out infinite;
+    }
+    @keyframes pulseRed {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+  </style>
+  
+</head>
+<body>
+            <!-- NAVBAR -->
+  <!-- Navbar -->
+    <nav class="bg-slate-950 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-teal-500">
+                🎓 Hsu Academic Boost
+            </h1>
+
+              <button  onclick="history.back()"
+               class="bg-teal-500 hover:bg-teal-600 px-5 py-2 rounded-lg transition">
+                Back Home
+            </button >
+        </div>
+    </nav>
+
+<main class="bg-gradient-to-r from-teal-200 to-teal-500 text-slate-200 font-sans antialiased min-h-screen flex items-start justify-center p-4">
+
+  <div class="w-full max-w-3xl mx-auto py-6">
+
+   
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+
+    </div>
+
+    <!-- Top stats bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-5">
+          <h1 class="text-3xl md:text-4xl font-bold text-white">🧠 ICT Vocabulary Match</h1>
+      <p class="text-sm text-slate-400 mt-1">Choose the correct definition. You have 30 seconds per question.</p>
+
+      <div class="flex items-center gap-5 text-sm">
+        <div class="flex items-center gap-2">
+          <span class="text-teal-400">📋</span>
+          <span class="text-slate-400">Q:</span>
+          <span id="questionCounter" class="font-bold text-white">1 / 100</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-emerald-400">✅</span>
+          <span class="text-slate-400">Correct:</span>
+          <span id="correctCount" class="font-bold text-emerald-400">0</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-rose-400">❌</span>
+          <span class="text-slate-400">Wrong:</span>
+          <span id="wrongCount" class="font-bold text-rose-400">0</span>
+        </div>
+      </div>
+
+      <!-- Timer -->
+      <div class="flex items-center gap-3">
+        <div class="relative w-12 h-12">
+          <svg class="w-12 h-12 transform -rotate-90" viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="#1e293b" stroke-width="4"/>
+            <circle id="timerRing" cx="24" cy="24" r="20" fill="none" stroke="#14b8a6" stroke-width="4"
+                    stroke-dasharray="125.6" stroke-dashoffset="0" class="timer-ring"/>
+          </svg>
+          <span id="timerText" class="absolute inset-0 flex items-center justify-center text-sm font-bold text-white">30</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="mb-5">
+      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-teal-400 to-cyan-400 transition-all duration-300" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Question card -->
+    <div id="quizCard" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl fade-in">
+      <p id="questionLabel" class="text-xs font-semibold text-teal-400 uppercase tracking-wider mb-2">What does this mean?</p>
+      <p id="questionText" class="text-2xl md:text-3xl font-bold text-white mb-6">Loading…</p>
+
+      <!-- Options -->
+      <div id="optionsContainer" class="space-y-3"></div>
+
+      <!-- Feedback -->
+      <div id="feedbackBox" class="mt-5 hidden rounded-xl p-4 text-sm leading-relaxed"></div>
+
+      <!-- Next button -->
+      <div class="mt-6 flex justify-end">
+        <button id="nextBtn" class="hidden bg-teal-500 hover:bg-teal-400 text-slate-900 font-bold px-6 py-2.5 rounded-xl transition">
+          Next →
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <p class="text-center text-xs text-slate-900 mt-6">Hsu Academic Boost · Learn by Creating, Grow by Exploring.</p>
+  </div>
+
+  <script>
+    // ==================================================================
+    // 100 QUESTIONS — each: term, correct definition, 3 wrong definitions
+    // ==================================================================
+    const QUESTIONS = [
+      { term: "CPU", correct: "The brain of the computer that processes instructions", wrong: ["A type of monitor", "A wireless network", "A programming language"] },
+      { term: "RAM", correct: "Temporary memory that stores data while the computer runs", wrong: ["Permanent storage for files", "A type of printer", "A security protocol"] },
+      { term: "HTML", correct: "The language used to structure web pages", wrong: ["A programming language for games", "A database system", "An image file format"] },
+      { term: "CSS", correct: "The language used to style and design web pages", wrong: ["A spreadsheet program", "A type of computer virus", "A network cable"] },
+      { term: "JavaScript", correct: "A programming language that adds interactivity to web pages", wrong: ["A type of computer hardware", "A web browser", "An operating system"] },
+      { term: "Algorithm", correct: "A step-by-step set of instructions to solve a problem", wrong: ["A type of computer screen", "A wireless router", "A file extension"] },
+      { term: "Wi-Fi", correct: "A wireless technology that connects devices to a network", wrong: ["A type of computer virus", "A programming language", "An image editing tool"] },
+      { term: "URL", correct: "The address of a web page on the internet", wrong: ["A type of computer memory", "A security firewall", "A programming loop"] },
+      { term: "Phishing", correct: "A cyberattack that tricks people into sharing personal information", wrong: ["A method of speeding up Wi-Fi", "A type of computer game", "A programming error"] },
+      { term: "Firewall", correct: "A security system that blocks unauthorized network access", wrong: ["A type of computer screen", "A programming language", "A cloud storage service"] },
+      { term: "Binary", correct: "A number system using only 0 and 1", wrong: ["A type of computer monitor", "A programming language", "A network protocol"] },
+      { term: "Cloud", correct: "Remote servers accessed over the internet", wrong: ["A type of computer virus", "A hardware component", "A programming loop"] },
+      { term: "GPU", correct: "A processor that handles graphics and images", wrong: ["A type of keyboard", "A web browser", "A network cable"] },
+      { term: "OS", correct: "Software that manages hardware and runs applications", wrong: ["A type of monitor", "A programming language", "An internet browser"] },
+      { term: "RAM", correct: "Volatile memory that loses data when power is off", wrong: ["Permanent storage for files", "A type of printer", "A wireless protocol"] },
+      { term: "Hard Drive", correct: "A device that stores data permanently", wrong: ["A type of monitor", "A wireless network", "A programming language"] },
+      { term: "Pixel", correct: "The smallest dot of color on a screen", wrong: ["A type of computer virus", "A programming loop", "A network cable"] },
+      { term: "AI", correct: "The simulation of human intelligence by machines", wrong: ["A type of computer screen", "A web browser", "A file format"] },
+      { term: "LAN", correct: "A network that covers a small area like a home or school", wrong: ["A type of computer virus", "A programming language", "A cloud storage service"] },
+      { term: "IP Address", correct: "A unique number identifying a device on a network", wrong: ["A type of computer monitor", "A programming loop", "An image file format"] },
+      { term: "Server", correct: "A computer that provides services to other computers", wrong: ["A type of keyboard", "A web browser", "A programming language"] },
+      { term: "Browser", correct: "Software used to access and view websites", wrong: ["A type of computer virus", "A hardware component", "A network cable"] },
+      { term: "Cookie", correct: "A small file that stores website data on your computer", wrong: ["A type of computer virus", "A programming language", "A network protocol"] },
+      { term: "Cache", correct: "Temporary storage for faster access to data", wrong: ["Permanent storage for files", "A type of monitor", "A security firewall"] },
+      { term: "Malware", correct: "Malicious software designed to harm or exploit systems", wrong: ["A type of computer screen", "A programming language", "A cloud storage service"] },
+      { term: "VPN", correct: "A service that creates a secure, encrypted connection over the internet", wrong: ["A type of computer virus", "A programming language", "An image file format"] },
+      { term: "DNS", correct: "A system that translates domain names into IP addresses", wrong: ["A type of monitor", "A programming loop", "A security firewall"] },
+      { term: "HTTP", correct: "A protocol used for transferring web pages", wrong: ["A type of computer virus", "A hardware component", "A programming language"] },
+      { term: "HTTPS", correct: "A secure version of HTTP with encryption", wrong: ["A type of computer screen", "A network cable", "A file format"] },
+      { term: "FTP", correct: "A protocol used for transferring files between computers", wrong: ["A type of monitor", "A programming loop", "A security firewall"] },
+      { term: "SMTP", correct: "A protocol used for sending email", wrong: ["A type of computer virus", "A hardware component", "An image file format"] },
+      { term: "TCP/IP", correct: "The foundational protocol suite of the internet", wrong: ["A type of monitor", "A programming language", "A cloud storage service"] },
+      { term: "Router", correct: "A device that directs data between networks", wrong: ["A type of keyboard", "A programming loop", "An image file format"] },
+      { term: "Switch", correct: "A device that connects devices within a local network", wrong: ["A type of monitor", "A programming language", "A security firewall"] },
+      { term: "Modem", correct: "A device that converts signals for internet access", wrong: ["A type of computer virus", "A programming loop", "An image file format"] },
+      { term: "Bandwidth", correct: "The maximum amount of data that can be transmitted over a network", wrong: ["A type of computer screen", "A programming language", "A cloud storage service"] },
+      { term: "Latency", correct: "The delay before data begins to transfer after an instruction", wrong: ["A type of monitor", "A hardware component", "A file format"] },
+      { term: "Byte", correct: "A unit of data equal to 8 bits", wrong: ["A type of computer virus", "A programming loop", "A network cable"] },
+      { term: "Bit", correct: "A single binary digit (0 or 1)", wrong: ["A type of monitor", "A programming language", "A security firewall"] },
+      { term: "Kilobyte", correct: "1,024 bytes", wrong: ["1,000 bits", "1,024 megabytes", "8 bits"] },
+      { term: "Megabyte", correct: "1,024 kilobytes", wrong: ["1,000 bytes", "1,024 gigabytes", "8 bits"] },
+      { term: "Gigabyte", correct: "1,024 megabytes", wrong: ["1,000 kilobytes", "1,024 terabytes", "8 bits"] },
+      { term: "Terabyte", correct: "1,024 gigabytes", wrong: ["1,000 megabytes", "1,024 petabytes", "8 bits"] },
+      { term: "Compiler", correct: "A program that translates source code into machine code", wrong: ["A type of monitor", "A wireless router", "A security firewall"] },
+      { term: "Interpreter", correct: "A program that executes code line by line", wrong: ["A type of computer virus", "A programming loop", "An image file format"] },
+      { term: "Variable", correct: "A named storage location for data", wrong: ["A type of monitor", "A network cable", "A security firewall"] },
+      { term: "Loop", correct: "A repeating set of instructions", wrong: ["A type of computer screen", "A programming error", "A cloud storage service"] },
+      { term: "Function", correct: "A reusable block of code that performs a task", wrong: ["A type of monitor", "A hardware component", "A network protocol"] },
+      { term: "Array", correct: "A collection of values stored in one variable", wrong: ["A type of computer virus", "A programming loop", "An image file format"] },
+      { term: "Syntax Error", correct: "An error caused by breaking the rules of a programming language", wrong: ["A type of monitor", "A network cable", "A security firewall"] },
+      { term: "Debugging", correct: "The process of finding and fixing errors in code", wrong: ["A type of computer screen", "A programming language", "A cloud storage service"] },
+      { term: "IDE", correct: "A software application for writing and testing code", wrong: ["A type of monitor", "A hardware component", "A network protocol"] },
+      { term: "Open Source", correct: "Software whose source code is freely available to the public", wrong: ["A type of computer virus", "A programming loop", "An image file format"] },
+      { term: "Git", correct: "A version control system for tracking code changes", wrong: ["A type of monitor", "A network cable", "A security firewall"] },
+      { term: "Repository", correct: "A storage location for software code and files", wrong: ["A type of computer screen", "A programming language", "A cloud storage service"] },
+      { term: "API", correct: "A set of rules allowing different software to communicate", wrong: ["A type of computer virus", "A programming loop", "An image file format"] },
+      { term: "JSON", correct: "A lightweight data format used for exchanging data", wrong: ["A type of monitor", "A hardware component", "A network protocol"] },
+      { term: "SQL", correct: "A language used for managing and querying databases", wrong: ["A type of computer screen", "A programming loop", "A security firewall"] },
+      { term: "Database", correct: "An organized collection of data that can be easily accessed", wrong: ["A type of monitor", "A network cable", "A cloud storage service"] },
+      { term: "Table", correct: "A collection of related data organized in rows and columns", wrong: ["A type of computer virus", "A programming language", "An image file format"] },
+      { term: "Primary Key", correct: "A unique identifier for a record in a database table", wrong: ["A type of monitor", "A hardware component", "A network protocol"] },
+      { term: "Foreign Key", correct: "A field that links to the primary key of another table", wrong: ["A type of computer screen", "A programming loop", "A security firewall"] },
+      { term: "Query", correct: "A request for data from a database", wrong: ["A type of computer virus", "A network cable", "A cloud storage service"] },
+      { term: "Backup", correct: "A copy of data stored safely in case the original is lost", wrong: ["A type of monitor", "A programming language", "An image file format"] },
+      { term: "Encryption", correct: "The process of converting data into a secure code", wrong: ["A type of computer screen", "A hardware component", "A network protocol"] },
+      { term: "Decryption", correct: "The process of converting encrypted data back to its original form", wrong: ["A type of monitor", "A programming loop", "A security firewall"] },
+      { term: "Two-Factor Authentication", correct: "A security process requiring two forms of identification", wrong: ["A type of computer virus", "A network cable", "A cloud storage service"] },
+      { term: "Password", correct: "A secret string of characters used to verify identity", wrong: ["A type of monitor", "A programming language", "An image file format"] },
+      { term: "Username", correct: "A name that identifies a user on a system", wrong: ["A type of computer screen", "A hardware component", "A network protocol"] },
+      { term: "Spam", correct: "Unwanted or junk email sent in bulk", wrong: ["A type of computer virus", "A programming loop", "A security firewall"] },
+      { term: "Adware", correct: "Software that displays unwanted advertisements", wrong: ["A type of monitor", "A network cable", "A cloud storage service"] },
+      { term: "Ransomware", correct: "Malware that locks files and demands payment to unlock them", wrong: ["A type of computer screen", "A programming language", "An image file format"] },
+      { term: "Trojan", correct: "Malware disguised as legitimate software", wrong: ["A type of computer virus", "A hardware component", "A network protocol"] },
+      { term: "Worm", correct: "Malware that spreads itself across networks", wrong: ["A type of monitor", "A programming loop", "A security firewall"] },
+      { term: "Virus", correct: "Malware that attaches itself to files and spreads", wrong: ["A type of computer screen", "A network cable", "A cloud storage service"] },
+      { term: "Antivirus", correct: "Software designed to detect and remove malware", wrong: ["A type of monitor", "A programming language", "An image file format"] },
+      { term: "Patch", correct: "A software update that fixes security or bugs", wrong: ["A type of computer virus", "A hardware component", "A network protocol"] },
+      { term: "Bug", correct: "An error or flaw in a program", wrong: ["A type of monitor", "A programming loop", "A security firewall"] },
+      { term: "Feature", correct: "A distinct capability or function of a software", wrong: ["A type of computer screen", "A network cable", "A cloud storage service"] },
+      { term: "User Interface", correct: "The part of software that users interact with", wrong: ["A type of monitor", "A programming language", "An image file format"] },
+      { term: "GUI", correct: "A visual way to interact with a computer using icons and windows", wrong: ["A type of computer virus", "A hardware component", "A network protocol"] },
+      { term: "CLI", correct: "A text-based way to interact with a computer by typing commands", wrong: ["A type of monitor", "A programming loop", "A security firewall"] },
+      { term: "Command", correct: "An instruction given to a computer to perform a task", wrong: ["A type of computer screen", "A network cable", "A cloud storage service"] },
+      { term: "Terminal", correct: "A text-based interface for entering commands", wrong: ["A type of computer virus", "A programming language", "An image file format"] },
+      { term: "Shell", correct: "A program that interprets commands and runs them", wrong: ["A type of monitor", "A hardware component", "A network protocol"] },
+      { term: "Kernel", correct: "The core part of an operating system", wrong: ["A type of computer screen", "A programming loop", "A security firewall"] },
+      { term: "Driver", correct: "Software that allows the OS to communicate with hardware", wrong: ["A type of computer virus", "A network cable", "A cloud storage service"] },
+      { term: "BIOS", correct: "Firmware that initializes hardware during startup", wrong: ["A type of monitor", "A programming language", "An image file format"] },
+      { term: "Firmware", correct: "Software embedded in hardware devices", wrong: ["A type of computer screen", "A hardware component", "A network protocol"] },
+      { term: "SSD", correct: "A fast storage device with no moving parts", wrong: ["A type of computer virus", "A programming loop", "A security firewall"] },
+      { term: "HDD", correct: "A storage device that uses spinning magnetic disks", wrong: ["A type of monitor", "A network cable", "A cloud storage service"] },
+      { term: "USB", correct: "A standard for connecting devices and transferring data", wrong: ["A type of computer screen", "A programming language", "An image file format"] },
+      { term: "Bluetooth", correct: "A short-range wireless technology for connecting devices", wrong: ["A type of computer virus", "A hardware component", "A network protocol"] },
+      { term: "Ethernet", correct: "A wired networking technology using cables", wrong: ["A type of monitor", "A programming loop", "A security firewall"] },
+      { term: "Motherboard", correct: "The main circuit board that connects all computer components", wrong: ["A type of computer screen", "A network cable", "A cloud storage service"] },
+      { term: "Power Supply", correct: "A component that provides electricity to the computer", wrong: ["A type of computer virus", "A programming language", "An image file format"] },
+      { term: "Cooling Fan", correct: "A component that keeps the computer from overheating", wrong: ["A type of monitor", "A hardware component", "A network protocol"] },
+      { term: "Resolution", correct: "The number of pixels displayed on a screen", wrong: ["A type of computer virus", "A programming loop", "A security firewall"] },
+      { term: "Refresh Rate", correct: "How many times per second a screen updates its image", wrong: ["A type of monitor", "A network cable", "A cloud storage service"] },
+      { term: "Pixel Density", correct: "The number of pixels per inch on a display", wrong: ["A type of computer screen", "A programming language", "An image file format"] },
+      { term: "Image Format", correct: "A file type that stores digital images (e.g., PNG, JPEG)", wrong: ["A type of computer virus", "A hardware component", "A network protocol"] },
+      { term: "Compression", correct: "The process of reducing file size", wrong: ["A type of monitor", "A programming loop", "A security firewall"] },
+      { term: "File Extension", correct: "The part of a filename that shows the file type", wrong: ["A type of computer screen", "A network cable", "A cloud storage service"] },
+      { term: "Folder", correct: "A container used to organize files", wrong: ["A type of computer virus", "A programming language", "An image file format"] },
+      { term: "Shortcut", correct: "A quick way to open a file or program", wrong: ["A type of monitor", "A hardware component", "A network protocol"] }
+    ];
+
+    // ==================================================================
+    // STATE
+    // ==================================================================
+    let currentIndex = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let answered = false;
+    let timerInterval = null;
+    let timeLeft = 30;
+    const TOTAL_TIME = 30;
+
+    // DOM refs
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const questionCounter = document.getElementById("questionCounter");
+    const correctCountEl = document.getElementById("correctCount");
+    const wrongCountEl = document.getElementById("wrongCount");
+    const progressBar = document.getElementById("progressBar");
+    const timerText = document.getElementById("timerText");
+    const timerRing = document.getElementById("timerRing");
+    const quizCard = document.getElementById("quizCard");
+
+    const CIRCUMFERENCE = 2 * Math.PI * 20; // r=20
+
+    // ==================================================================
+    // SHUFFLE helper
+    // ==================================================================
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // ==================================================================
+    // RENDER QUESTION
+    // ==================================================================
+    function renderQuestion() {
+      answered = false;
+      feedbackBox.classList.add("hidden");
+      feedbackBox.innerHTML = "";
+      nextBtn.classList.add("hidden");
+
+      const q = QUESTIONS[currentIndex];
+      questionText.textContent = q.term;
+
+      // Build 4 options: correct + 3 wrong, shuffled
+      const options = shuffle([q.correct, ...q.wrong]);
+      const correctIndex = options.indexOf(q.correct);
+
+      optionsContainer.innerHTML = "";
+      options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn w-full text-left px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-teal-400/50 transition text-sm md:text-base font-medium text-slate-200";
+        btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        btn.addEventListener("click", () => handleAnswer(i, correctIndex, btn));
+        optionsContainer.appendChild(btn);
+      });
+
+      // Reset timer
+      startTimer();
+
+      // Progress
+      const percent = (currentIndex / QUESTIONS.length) * 100;
+      progressBar.style.width = percent + "%";
+      questionCounter.textContent = `${currentIndex + 1} / ${QUESTIONS.length}`;
+
+      // Fade in
+      quizCard.classList.remove("fade-in");
+      void quizCard.offsetWidth;
+      quizCard.classList.add("fade-in");
+    }
+
+    // ==================================================================
+    // TIMER
+    // ==================================================================
+    function startTimer() {
+      stopTimer();
+      timeLeft = TOTAL_TIME;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerUI();
+
+        if (timeLeft <= 0) {
+          stopTimer();
+          if (!answered) {
+            handleTimeout();
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      timerText.textContent = timeLeft;
+      const offset = CIRCUMFERENCE - (timeLeft / TOTAL_TIME) * CIRCUMFERENCE;
+      timerRing.style.strokeDashoffset = offset;
+
+      // Color change
+      if (timeLeft <= 5) {
+        timerRing.setAttribute("stroke", "#ef4444");
+        timerText.classList.add("pulse-red");
+      } else if (timeLeft <= 10) {
+        timerRing.setAttribute("stroke", "#f59e0b");
+        timerText.classList.remove("pulse-red");
+      } else {
+        timerRing.setAttribute("stroke", "#14b8a6");
+        timerText.classList.remove("pulse-red");
+      }
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    // ==================================================================
+    // HANDLE TIMEOUT
+    // ==================================================================
+    function handleTimeout() {
+      answered = true;
+      wrongCount++;
+      wrongCountEl.textContent = wrongCount;
+
+      const q = QUESTIONS[currentIndex];
+      const allBtns = optionsContainer.querySelectorAll("button");
+      allBtns.forEach((btn) => {
+        btn.disabled = true;
+        const text = btn.textContent.replace(/^[A-D]\.\s*/, "");
+        if (text === q.correct) {
+          btn.classList.remove("bg-slate-800", "border-slate-700", "hover:bg-slate-700", "hover:border-teal-400/50");
+          btn.classList.add("bg-emerald-500/20", "border-emerald-500", "text-emerald-200");
+        }
+      });
+
+      feedbackBox.classList.remove("hidden");
+      feedbackBox.className = "mt-5 rounded-xl p-4 text-sm leading-relaxed bg-amber-900/40 border border-amber-500/50 text-amber-200";
+      feedbackBox.innerHTML = `
+        <p class="font-bold mb-1">⏰ Time's up!</p>
+        <p class="mb-1"><span class="text-emerald-300">Correct answer:</span> ${q.correct}</p>
+        <p class="mt-2">${q.term} means: ${q.correct}.</p>
+      `;
+      nextBtn.classList.remove("hidden");
+    }
+
+    // ==================================================================
+    // HANDLE ANSWER
+    // ==================================================================
+    function handleAnswer(selectedIndex, correctIndex, selectedBtn) {
+      if (answered) return;
+      answered = true;
+      stopTimer();
+
+      const q = QUESTIONS[currentIndex];
+      const allBtns = optionsContainer.querySelectorAll("button");
+
+      // Disable all and highlight
+      allBtns.forEach((btn, i) => {
+        btn.disabled = true;
+        btn.classList.remove("hover:bg-slate-700", "hover:border-teal-400/50");
+        if (i === correctIndex) {
+          btn.classList.remove("bg-slate-800", "border-slate-700");
+          btn.classList.add("bg-emerald-500/20", "border-emerald-500", "text-emerald-200");
+        } else if (i === selectedIndex) {
+          btn.classList.remove("bg-slate-800", "border-slate-700");
+          btn.classList.add("bg-rose-500/20", "border-rose-500", "text-rose-200");
+        }
+      });
+
+      const isCorrect = selectedIndex === correctIndex;
+
+      if (isCorrect) {
+        correctCount++;
+        correctCountEl.textContent = correctCount;
+        feedbackBox.className = "mt-5 rounded-xl p-4 text-sm leading-relaxed bg-emerald-900/40 border border-emerald-500/50 text-emerald-200";
+        feedbackBox.innerHTML = `
+          <p class="font-bold mb-1">✅ Correct!</p>
+          <p>${q.term} means: ${q.correct}.</p>
+        `;
+      } else {
+        wrongCount++;
+        wrongCountEl.textContent = wrongCount;
+        selectedBtn.classList.add("shake");
+        setTimeout(() => selectedBtn.classList.remove("shake"), 400);
+        feedbackBox.className = "mt-5 rounded-xl p-4 text-sm leading-relaxed bg-rose-900/40 border border-rose-500/50 text-rose-200";
+        feedbackBox.innerHTML = `
+          <p class="font-bold mb-1">❌ Not quite.</p>
+          <p class="mb-1"><span class="text-rose-300">Your answer:</span> ${allBtns[selectedIndex].textContent.replace(/^[A-D]\.\s*/, "")}</p>
+          <p class="mb-1"><span class="text-emerald-300">Correct answer:</span> ${q.correct}</p>
+          <p class="mt-2">${q.term} means: ${q.correct}.</p>
+        `;
+      }
+
+      feedbackBox.classList.remove("hidden");
+      nextBtn.classList.remove("hidden");
+    }
+
+    // ==================================================================
+    // NEXT
+    // ==================================================================
+    nextBtn.addEventListener("click", () => {
+      currentIndex++;
+      if (currentIndex >= QUESTIONS.length) {
+        showResults();
+      } else {
+        renderQuestion();
+      }
+    });
+
+    // ==================================================================
+    // RESULTS
+    // ==================================================================
+    function showResults() {
+      stopTimer();
+      progressBar.style.width = "100%";
+      questionCounter.textContent = "Complete!";
+
+      const total = QUESTIONS.length;
+      const percentage = Math.round((correctCount / total) * 100);
+
+      let emoji, message;
+      if (percentage === 100) { emoji = "🏆"; message = "Perfect score! You are an ICT master!"; }
+      else if (percentage >= 80) { emoji = "🎉"; message = "Excellent! You know your ICT vocabulary very well!"; }
+      else if (percentage >= 60) { emoji = "👍"; message = "Good job! Review a few terms and try again."; }
+      else if (percentage >= 40) { emoji = "📚"; message = "Not bad! Keep practicing to improve."; }
+      else { emoji = "💪"; message = "Keep learning! Review the terms and try again."; }
+
+      quizCard.innerHTML = `
+        <div class="text-center py-6">
+          <div class="text-6xl mb-4">${emoji}</div>
+          <h2 class="text-2xl font-bold text-white mb-2">Quiz Complete!</h2>
+          <p class="text-slate-400 mb-4">${message}</p>
+
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+            <div class="bg-slate-800 rounded-xl p-3">
+              <p class="text-2xl font-bold text-teal-400">${total}</p>
+              <p class="text-xs text-slate-400">Total</p>
+            </div>
+            <div class="bg-slate-800 rounded-xl p-3">
+              <p class="text-2xl font-bold text-emerald-400">${correctCount}</p>
+              <p class="text-xs text-slate-400">Correct</p>
+            </div>
+            <div class="bg-slate-800 rounded-xl p-3">
+              <p class="text-2xl font-bold text-rose-400">${wrongCount}</p>
+              <p class="text-xs text-slate-400">Wrong</p>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <p class="text-4xl font-bold text-white">${percentage}%</p>
+            <p class="text-sm text-slate-400">Accuracy</p>
+          </div>
+
+          <button onclick="location.reload()"
+                  class="bg-teal-500 hover:bg-teal-400 text-slate-900 font-bold px-8 py-3 rounded-xl transition">
+            🔄 Restart Quiz
+          </button>
+        </div>
+      `;
+    }
+
+    // ==================================================================
+    // INIT
+    // ==================================================================
+    renderQuestion();
+  </script>
+</main></body>
+</html
