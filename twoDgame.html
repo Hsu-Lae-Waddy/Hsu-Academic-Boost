@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hsu Academic Boost · Virtual School</title>
+  <link rel="icon" type="image/png" href="LogoHAB-removebg-preview.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+    .pixel-font { font-family: 'Press Start 2P', monospace; }
+    .room-card:hover { transform: translateY(-3px); }
+    .room-card { transition: transform 0.2s, border-color 0.2s; }
+    .book-page { line-height: 1.8; }
+    .fade-in { animation: fadeIn 0.3s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .avatar-preview { image-rendering: pixelated; }
+    .hidden-screen { display: none; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen">
+
+  <!-- ========== SCREEN 1: CHARACTER CREATION ========== -->
+  <div id="screen-create" class="min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8">
+      <div class="text-center mb-6">
+        <h1 class="text-3xl font-bold text-white">🎓 Hsu Academic Boost</h1>
+        <p class="text-sm text-slate-400 mt-1">Virtual School · Character Creation</p>
+      </div>
+
+      <!-- Avatar Preview -->
+      <div class="flex justify-center mb-6">
+        <div id="avatarPreview" class="w-32 h-32 rounded-2xl bg-gradient-to-br from-teal-500/20 to-purple-500/20 border-2 border-teal-400/50 flex items-center justify-center text-6xl">
+          👩🏻‍🎓
+        </div>
+      </div>
+
+      <!-- Name -->
+      <div class="mb-4">
+        <label class="block text-xs font-medium text-slate-400 mb-2">သင့်နာမည်</label>
+        <input type="text" id="playerName" placeholder="ဥပမာ: Hsu Lae Waddy" maxlength="20"
+               class="w-full bg-slate-800 border border-slate-700 focus:border-teal-400 rounded-xl px-4 py-3 text-white outline-none transition">
+      </div>
+
+      <!-- Hair color -->
+      <div class="mb-4">
+        <label class="block text-xs font-medium text-slate-400 mb-2">ဆံပင်အရောင်</label>
+        <div class="flex gap-2">
+          <button onclick="setHair('black')" class="hair-btn w-10 h-10 rounded-full bg-black border-2 border-slate-600 hover:border-teal-400 transition" data-hair="black"></button>
+          <button onclick="setHair('brown')" class="hair-btn w-10 h-10 rounded-full bg-amber-800 border-2 border-slate-600 hover:border-teal-400 transition" data-hair="brown"></button>
+          <button onclick="setHair('blonde')" class="hair-btn w-10 h-10 rounded-full bg-yellow-400 border-2 border-slate-600 hover:border-teal-400 transition" data-hair="blonde"></button>
+          <button onclick="setHair('red')" class="hair-btn w-10 h-10 rounded-full bg-red-700 border-2 border-slate-600 hover:border-teal-400 transition" data-hair="red"></button>
+        </div>
+      </div>
+
+      <!-- Glasses toggle -->
+      <div class="mb-6">
+        <label class="flex items-center gap-3 cursor-pointer">
+          <input type="checkbox" id="glassesToggle" checked class="w-5 h-5 accent-teal-400">
+          <span class="text-sm text-slate-300">👓 မျက်မှန် တပ်မလား?</span>
+        </label>
+      </div>
+
+      <!-- Create button -->
+      <button onclick="createCharacter()"
+              class="w-full bg-teal-500 hover:bg-teal-400 text-slate-900 font-bold py-3 rounded-xl transition">
+        🚀 စတင်မယ်
+      </button>
+
+      <p class="text-xs text-slate-500 text-center mt-4">
+        💡 ဒါက prototype ပါ။ သင့်အချက်အလက်တွေကို သင့်ဘရောက်ဇာမှာပဲ သိမ်းထားပါတယ်။
+      </p>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 2: SCHOOL MAP ========== -->
+  <div id="screen-school" class="hidden-screen min-h-screen p-4">
+    <div class="max-w-5xl mx-auto">
+
+      <!-- Top bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-6">
+        <div class="flex items-center gap-3">
+          <div id="miniAvatar" class="w-12 h-12 rounded-xl bg-teal-500/20 flex items-center justify-center text-2xl">👩🏻‍🎓</div>
+          <div>
+            <p id="displayName" class="font-bold text-white">Player</p>
+            <p id="roomDisplay" class="text-xs text-slate-400">Room: —</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 text-sm">
+          <span id="certCount" class="text-amber-400 font-semibold">🏆 0 certificates</span>
+          <button onclick="logout()" class="text-slate-400 hover:text-rose-400 transition text-xs">🚪 Logout</button>
+        </div>
+      </div>
+
+      <!-- Room selection (if not chosen yet) -->
+      <div id="roomSelection" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 mb-6">
+        <h2 class="text-xl font-bold text-white mb-2">🏠 သင့်အခန်း ရွေးပါ</h2>
+        <p class="text-sm text-slate-400 mb-4">အခန်း ၁ မှ ၁၀၀ အထိ။ ယူထားပြီးသား အခန်းတွေကို မရွေးနိုင်ပါ။</p>
+        <div id="roomGrid" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2"></div>
+      </div>
+
+      <!-- School buildings -->
+      <div id="schoolBuildings" class="hidden-screen">
+        <h2 class="text-xl font-bold text-white mb-4">🏫 ကျောင်းအဆောက်အအုံ</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+
+          <!-- Python Class -->
+          <a href="#" onclick="enterClass('python')" class="room-card bg-slate-900 border border-slate-800 hover:border-yellow-400/60 rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-12 h-12 rounded-xl bg-yellow-400/10 flex items-center justify-center text-2xl">🐍</div>
+              <div>
+                <h3 class="font-bold text-white">Python Class</h3>
+                <p class="text-xs text-slate-400">Room 101</p>
+              </div>
+            </div>
+            <p id="pythonStatus" class="text-xs text-slate-500">Not started</p>
+          </a>
+
+          <!-- Java Class -->
+          <a href="#" onclick="enterClass('java')" class="room-card bg-slate-900 border border-slate-800 hover:border-orange-400/60 rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-12 h-12 rounded-xl bg-orange-400/10 flex items-center justify-center text-2xl">☕</div>
+              <div>
+                <h3 class="font-bold text-white">Java Class</h3>
+                <p class="text-xs text-slate-400">Room 102</p>
+              </div>
+            </div>
+            <p id="javaStatus" class="text-xs text-slate-500">Not started</p>
+          </a>
+
+          <!-- CS Class -->
+          <a href="#" onclick="enterClass('cs')" class="room-card bg-slate-900 border border-slate-800 hover:border-purple-400/60 rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-12 h-12 rounded-xl bg-purple-400/10 flex items-center justify-center text-2xl">👩🏻‍💻</div>
+              <div>
+                <h3 class="font-bold text-white">Computer Science</h3>
+                <p class="text-xs text-slate-400">Room 103</p>
+              </div>
+            </div>
+            <p id="csStatus" class="text-xs text-slate-500">Not started</p>
+          </a>
+
+          <!-- Web Class -->
+          <a href="#" onclick="enterClass('web')" class="room-card bg-slate-900 border border-slate-800 hover:border-cyan-400/60 rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center text-2xl">🌐</div>
+              <div>
+                <h3 class="font-bold text-white">Web Class</h3>
+                <p class="text-xs text-slate-400">Room 104</p>
+              </div>
+            </div>
+            <p id="webStatus" class="text-xs text-slate-500">Not started</p>
+          </a>
+
+          <!-- Basic Class -->
+          <a href="#" onclick="enterClass('basic')" class="room-card bg-slate-900 border border-slate-800 hover:border-emerald-400/60 rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-12 h-12 rounded-xl bg-emerald-400/10 flex items-center justify-center text-2xl">📚</div>
+              <div>
+                <h3 class="font-bold text-white">Basic ICT</h3>
+                <p class="text-xs text-slate-400">Room 105</p>
+              </div>
+            </div>
+            <p id="basicStatus" class="text-xs text-slate-500">Not started</p>
+          </a>
+
+          <!-- Cafe -->
+          <a href="#" onclick="enterCafe()" class="room-card bg-slate-900 border border-slate-800 hover:border-pink-400/60 rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-12 h-12 rounded-xl bg-pink-400/10 flex items-center justify-center text-2xl">☕</div>
+              <div>
+                <h3 class="font-bold text-white">Cafe</h3>
+                <p class="text-xs text-slate-400">Chat area</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500">Talk with friends</p>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 3: CLASSROOM (Book Reading + Exam) ========== -->
+  <div id="screen-classroom" class="hidden-screen min-h-screen p-4">
+    <div class="max-w-3xl mx-auto">
+
+      <!-- Top bar -->
+      <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-6">
+        <button onclick="backToSchool()" class="text-slate-400 hover:text-teal-400 transition text-sm">← Back to School</button>
+        <h2 id="className" class="font-bold text-white">Class</h2>
+        <span id="classProgress" class="text-xs text-slate-400">0%</span>
+      </div>
+
+      <!-- Book reader -->
+      <div id="bookView" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8">
+        <div class="flex items-center justify-between mb-4">
+          <h3 id="bookTitle" class="text-lg font-bold text-white">Textbook</h3>
+          <span id="pageCounter" class="text-xs text-slate-400">Page 1 / 50</span>
+        </div>
+
+        <!-- Book content -->
+        <div class="bg-slate-800/50 rounded-xl p-6 min-h-[300px] mb-4">
+          <p id="bookContent" class="book-page text-sm text-slate-300"></p>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-4">
+          <div id="readProgressBar" class="h-full bg-gradient-to-r from-teal-400 to-cyan-400 transition-all" style="width:0%"></div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex items-center justify-between">
+          <button id="prevPageBtn" onclick="prevPage()" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-xl transition disabled:opacity-30 disabled:cursor-not-allowed">
+            ← Prev
+          </button>
+          <span id="readStatus" class="text-xs text-slate-500">0 / 50 pages read</span>
+          <button id="nextPageBtn" onclick="nextPage()" class="bg-teal-500 hover:bg-teal-400 text-slate-900 font-bold px-4 py-2 rounded-xl transition">
+            Next →
+          </button>
+        </div>
+
+        <!-- Exam button (appears after reading all) -->
+        <div id="examButtonArea" class="hidden mt-6 text-center">
+          <p class="text-emerald-400 text-sm mb-3">✅ စာအုပ်တစ်ခုလုံး ဖတ်ပြီးပါပြီ! စာမေးပွဲ ဖြေနိုင်ပါပြီ။</p>
+          <button onclick="startExam()" class="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-8 py-3 rounded-xl transition">
+            📝 စာမေးပွဲ ဖြေမယ်
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam view -->
+      <div id="examView" class="hidden-screen bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-white">📝 Exam</h3>
+          <span id="examProgress" class="text-xs text-slate-400">Q 1 / 10</span>
+        </div>
+
+        <p id="examQuestion" class="text-white font-semibold mb-4">Question?</p>
+        <div id="examOptions" class="space-y-2 mb-4"></div>
+        <div id="examFeedback" class="hidden rounded-xl p-3 text-sm mb-4"></div>
+        <button id="examNextBtn" onclick="nextExamQuestion()" class="hidden bg-teal-500 hover:bg-teal-400 text-slate-900 font-bold px-6 py-2 rounded-xl transition">
+          Next →
+        </button>
+      </div>
+
+      <!-- Result view -->
+      <div id="resultView" class="hidden-screen bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 text-center">
+        <div id="resultEmoji" class="text-6xl mb-4">🎉</div>
+        <h3 id="resultTitle" class="text-2xl font-bold text-white mb-2">Result</h3>
+        <p id="resultScore" class="text-4xl font-bold text-teal-400 mb-4">0 / 100</p>
+        <p id="resultMessage" class="text-sm text-slate-400 mb-6"></p>
+        <div id="certificateArea" class="hidden mb-6">
+          <div class="bg-gradient-to-br from-amber-500/20 to-yellow-500/20 border-2 border-amber-400/50 rounded-xl p-6">
+            <p class="text-amber-300 text-sm mb-2">🏆 Certificate of Completion</p>
+            <p id="certName" class="text-white font-bold text-xl">Student Name</p>
+            <p id="certClass" class="text-amber-200 text-sm mt-1">Class Name</p>
+            <p class="text-xs text-slate-400 mt-3">Hsu Academic Boost</p>
+          </div>
+        </div>
+        <button onclick="backToSchool()" class="bg-teal-500 hover:bg-teal-400 text-slate-900 font-bold px-6 py-2.5 rounded-xl transition">
+          ← Back to School
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 4: CAFE ========== -->
+  <div id="screen-cafe" class="hidden-screen min-h-screen p-4">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-6">
+        <button onclick="backToSchool()" class="text-slate-400 hover:text-teal-400 transition text-sm">← Back to School</button>
+        <h2 class="font-bold text-white">☕ Cafe</h2>
+        <span class="text-xs text-slate-400">Online: 1</span>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <div class="text-center mb-6">
+          <div class="text-6xl mb-3">☕</div>
+          <h3 class="text-xl font-bold text-white mb-2">Welcome to the Cafe!</h3>
+          <p class="text-sm text-slate-400">
+            ဒါက prototype ဖြစ်တဲ့အတွက် အခုအချိန်မှာ သင် တစ်ယောက်တည်း ရှိပါတယ်။<br>
+            နောက်ပိုင်း multiplayer ထည့်တဲ့အခါ ဒီမှာ သူငယ်ချင်းတွေနဲ့ စကားပြောနိုင်ပါလိမ့်မယ်။
+          </p>
+        </div>
+
+        <!-- Chat area (placeholder) -->
+        <div class="bg-slate-800/50 rounded-xl p-4 h-64 overflow-y-auto mb-4">
+          <div class="text-center text-slate-500 text-sm py-20">
+            💬 မက်ဆေ့ချ်များ ဒီမှာ ပေါ်လာပါမယ်
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <input type="text" placeholder="မက်ဆေ့ချ် ရိုက်ပါ..." disabled
+                 class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-slate-500 outline-none cursor-not-allowed">
+          <button disabled class="bg-slate-700 text-slate-500 px-6 py-3 rounded-xl cursor-not-allowed">
+            Send
+          </button>
+        </div>
+        <p class="text-xs text-slate-500 mt-2 text-center">🔒 Multiplayer မပါသေးပါ</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== JavaScript ========== -->
+  <script>
+    // ================================================================
+    // GAME DATA
+    // ================================================================
+    const CLASSES = {
+      python: {
+        name: "Python Class",
+        bookTitle: "Python Basics",
+        pages: 10, // Prototype: 10 pages (real: 50)
+        examQuestions: [
+          { q: "Python မှာ print() က ဘာလုပ်သလဲ?", options: ["Variable ဖန်တီး", "စာသား ပြသ", "Loop လုပ်", "File ဖွင့်"], correct: 1 },
+          { q: "Python မှာ comment ရေးဖို့ ဘာသုံးသလဲ?", options: ["//", "#", "/* */", "--"], correct: 1 },
+          { q: "Variable ကြေညာဖို့ ဘယ်လို ရေးသလဲ?", options: ["var x = 5", "int x = 5", "x = 5", "let x = 5"], correct: 2 },
+          { q: "List ကို ဘယ်လို ရေးသလဲ?", options: ["{1,2,3}", "[1,2,3]", "(1,2,3)", "<1,2,3>"], correct: 1 },
+          { q: "for loop က ဘာအတွက်လဲ?", options: ["Condition စစ်", "ထပ်ခါ လုပ်", "Function ခေါ်", "File ဖတ်"], correct: 1 },
+          { q: "def က ဘာအတွက်လဲ?", options: ["Variable", "Function ကြေညာ", "Class", "Import"], correct: 1 },
+          { q: "Python မှာ string ကို ဘယ်လို ရေးသလဲ?", options: ["'hello'", "\"hello\"", "နှစ်မျိုးလုံး", "hello"], correct: 2 },
+          { q: "len() က ဘာပြန်ပေးသလဲ?", options: ["အရှည်", "အကျယ်", "အမြင့်", "အလေးချိန်"], correct: 0 },
+          { q: "if x > 5: က ဘာလဲ?", options: ["Loop", "Condition", "Function", "Variable"], correct: 1 },
+          { q: "Python ကို ဘယ်သူ ဖန်တီးသလဲ?", options: ["Guido van Rossum", "James Gosling", "Dennis Ritchie", "Brendan Eich"], correct: 0 }
+        ]
+      },
+      java: {
+        name: "Java Class",
+        bookTitle: "Java Fundamentals",
+        pages: 10,
+        examQuestions: [
+          { q: "Java မှာ main method က ဘယ်လို ရေးသလဲ?", options: ["void main()", "public static void main(String[] args)", "static main()", "main()"], correct: 1 },
+          { q: "Java ကို ဘယ်သူ ဖန်တီးသလဲ?", options: ["Guido van Rossum", "James Gosling", "Dennis Ritchie", "Brendan Eich"], correct: 1 },
+          { q: "Java မှာ print ဖို့ ဘာသုံးသလဲ?", options: ["print()", "System.out.println()", "console.log()", "echo"], correct: 1 },
+          { q: "Java က ဘယ်လို language လဲ?", options: ["Interpreted", "Compiled + Interpreted", "Markup", "Query"], correct: 1 },
+          { q: "int က ဘာလဲ?", options: ["String", "Integer", "Boolean", "Float"], correct: 1 },
+          { q: "Java မှာ comment ရေးဖို့ ဘာသုံးသလဲ?", options: ["//", "#", "--", "%%"], correct: 0 },
+          { q: "Class ကြေညာဖို့ ဘာသုံးသလဲ?", options: ["class", "def", "function", "struct"], correct: 0 },
+          { q: "Java ကို ဘယ်မှာ သုံးသလဲ?", options: ["Android apps", "Web backend", "Enterprise software", "အားလုံး"], correct: 3 },
+          { q: "String ကို ဘယ်လို ကြေညာသလဲ?", options: ["String name = \"A\"", "string name = 'A'", "str name = \"A\"", "name = \"A\""], correct: 0 },
+          { q: "Java မှာ OOP ပါဝင်သလား?", options: ["ပါဝင်တယ်", "မပါဝင်ဘူး", "တစ်ဝက်ပါ", "မသိ"], correct: 0 }
+        ]
+      },
+      cs: {
+        name: "Computer Science",
+        bookTitle: "CS Fundamentals",
+        pages: 10,
+        examQuestions: [
+          { q: "CPU က ဘာလုပ်သလဲ?", options: ["သိမ်းဆည်း", "ပရိုဆက်ဆာ", "ပြသ", "ချိတ်ဆက်"], correct: 1 },
+          { q: "1 byte = ?", options: ["4 bits", "8 bits", "16 bits", "32 bits"], correct: 1 },
+          { q: "Binary က ဘယ်ဂဏန်းတွေလဲ?", options: ["0-9", "0 နဲ့ 1", "1-10", "A-Z"], correct: 1 },
+          { q: "RAM က ဘယ်လို memory လဲ?", options: ["Permanent", "Temporary", "External", "Cloud"], correct: 1 },
+          { q: "Algorithm က ဘာလဲ?", options: ["Hardware", "Step-by-step instructions", "Software", "Network"], correct: 1 },
+          { q: "OS ဆိုတာ ဘာလဲ?", options: ["Application", "Operating System", "Network", "Database"], correct: 1 },
+          { q: "Internet ကို ဘယ်သူ ဖန်တီးသလဲ?", options: ["Bill Gates", "Tim Berners-Lee", "Steve Jobs", "Mark Zuckerberg"], correct: 1 },
+          { q: "HTML က ဘာအတွက်လဲ?", options: ["Style", "Structure", "Logic", "Database"], correct: 1 },
+          { q: "GPU က ဘာလုပ်သလဲ?", options: ["Graphics", "Storage", "Network", "Sound"], correct: 0 },
+          { q: "IP address က ဘာလဲ?", options: ["Name", "Number", "Password", "Email"], correct: 1 }
+        ]
+      },
+      web: {
+        name: "Web Class",
+        bookTitle: "HTML/CSS/JS Basics",
+        pages: 10,
+        examQuestions: [
+          { q: "HTML က ဘာအတွက်လဲ?", options: ["Structure", "Style", "Logic", "Data"], correct: 0 },
+          { q: "CSS က ဘာအတွက်လဲ?", options: ["Structure", "Style", "Logic", "Data"], correct: 1 },
+          { q: "JavaScript က ဘာအတွက်လဲ?", options: ["Structure", "Style", "Logic", "Data"], correct: 2 },
+          { q: "Heading tag က ဘာလဲ?", options: ["<p>", "<h1>", "<div>", "<span>"], correct: 1 },
+          { q: "Link tag က ဘာလဲ?", options: ["<link>", "<a>", "<url>", "<href>"], correct: 1 },
+          { q: "CSS မှာ color ပြောင်းဖို့ ဘာသုံးသလဲ?", options: ["color:", "text-color:", "font-color:", "style:"], correct: 0 },
+          { q: "JS မှာ variable ကြေညာဖို့ ဘာသုံးသလဲ?", options: ["var", "let", "const", "အားလုံး"], correct: 3 },
+          { q: "Image tag က ဘာလဲ?", options: ["<img>", "<image>", "<pic>", "<photo>"], correct: 0 },
+          { q: "Responsive design က ဘာလဲ?", options: ["Device အလိုက် ပြောင်း", "အမြဲတူ", "Mobile only", "Desktop only"], correct: 0 },
+          { q: "HTML မှာ comment ရေးဖို့ ဘာသုံးသလဲ?", options: ["//", "#", "<!-- -->", "/* */"], correct: 2 }
+        ]
+      },
+      basic: {
+        name: "Basic ICT",
+        bookTitle: "ICT Basics",
+        pages: 10,
+        examQuestions: [
+          { q: "ICT ဆိုတာ ဘာလဲ?", options: ["Information and Communication Technology", "Internet Computer Tool", "Integrated Code Tool", "Internal Control Test"], correct: 0 },
+          { q: "Input device က ဘာလဲ?", options: ["Monitor", "Keyboard", "Printer", "Speaker"], correct: 1 },
+          { q: "Output device က ဘာလဲ?", options: ["Mouse", "Monitor", "Keyboard", "Scanner"], correct: 1 },
+          { q: "Computer ရဲ့ ဦးနှောက်က ဘာလဲ?", options: ["RAM", "CPU", "Hard Disk", "GPU"], correct: 1 },
+          { q: "File extension က ဘာလဲ?", options: [".txt", ".doc", ".jpg", "အားလုံး"], correct: 3 },
+          { q: "Wi-Fi က ဘာလဲ?", options: ["Cable", "Wireless network", "Bluetooth", "USB"], correct: 1 },
+          { q: "Password ကို ဘယ်လို ထားသင့်လဲ?", options: ["123456", "ခက်ခဲတဲ့ စကားလုံး", "နာမည်", "အခြားသူ သိတဲ့ စကားလုံး"], correct: 1 },
+          { q: "Email ကို ဘယ်လို သုံးသလဲ?", options: ["စာပို့", "ဓာတ်ပုံ ရိုက်", "သီချင်း နားထောင်", "ဂိမ်း ကစား"], correct: 0 },
+          { q: "Internet က ဘာလဲ?", options: ["Game", "Global network", "Software", "Hardware"], correct: 1 },
+          { q: "Phishing က ဘာလဲ?", options: ["Scam", "Game", "Tool", "Protocol"], correct: 0 }
+        ]
+      }
+    };
+
+    // Sample book pages (reused for all classes in prototype)
+    const SAMPLE_PAGES = [
+      "Welcome to this class! In this textbook, you will learn the fundamentals step by step. Each page contains important concepts that will help you pass the final exam.",
+      "Chapter 1: Introduction. Before we begin, let's understand what this subject is about. It is an essential skill in the modern world.",
+      "Chapter 2: Basic Concepts. Everything starts with the basics. Learn the terminology and core ideas first.",
+      "Chapter 3: Practical Examples. Theory alone is not enough. You must see how concepts apply in real situations.",
+      "Chapter 4: Common Mistakes. Many beginners make these mistakes. Learn to avoid them.",
+      "Chapter 5: Advanced Topics. Once you master the basics, you can explore more complex ideas.",
+      "Chapter 6: Practice Exercises. Try these exercises to test your understanding.",
+      "Chapter 7: Real-World Applications. See how this knowledge is used in the industry.",
+      "Chapter 8: Summary. Review the key points from all chapters.",
+      "Chapter 9: Final Review. Prepare for the exam by reviewing everything you have learned. Good luck!"
+    ];
+
+    // ================================================================
+    // STATE
+    // ================================================================
+    let state = {
+      playerName: "",
+      hair: "black",
+      glasses: true,
+      room: null,
+      classes: {}, // { python: { pagesRead: 0, examScore: null, passed: false } }
+      certificates: []
+    };
+
+    let currentClass = null;
+    let currentPage = 0;
+    let examState = null;
+
+    // ================================================================
+    // CHARACTER CREATION
+    // ================================================================
+    function setHair(color) {
+      state.hair = color;
+      document.querySelectorAll('.hair-btn').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-teal-400');
+        if (btn.dataset.hair === color) {
+          btn.classList.add('ring-2', 'ring-teal-400');
+        }
+      });
+    }
+
+    function createCharacter() {
+      const name = document.getElementById('playerName').value.trim();
+      if (!name) {
+        alert('နာမည် ထည့်ပါ');
+        return;
+      }
+      state.playerName = name;
+      state.glasses = document.getElementById('glassesToggle').checked;
+
+      // Save to localStorage
+      localStorage.setItem('hsuSchoolPlayer', JSON.stringify(state));
+
+      // Go to school
+      showScreen('school');
+      updateSchoolUI();
+    }
+
+    // ================================================================
+    // SCREEN MANAGEMENT
+    // ================================================================
+    function showScreen(screenId) {
+      ['create', 'school', 'classroom', 'cafe'].forEach(id => {
+        document.getElementById(`screen-${id}`).classList.add('hidden-screen');
+      });
+      document.getElementById(`screen-${screenId}`).classList.remove('hidden-screen');
+    }
+
+    function logout() {
+      if (confirm('Logout လုပ်မှာ သေချာလား? သင့်အချက်အလက်တွေ သိမ်းထားပါလိမ့်မယ်။')) {
+        showScreen('create');
+      }
+    }
+
+    // ================================================================
+    // SCHOOL UI
+    // ================================================================
+    function updateSchoolUI() {
+      document.getElementById('displayName').textContent = state.playerName;
+      document.getElementById('miniAvatar').textContent = state.glasses ? '👩🏻‍🎓' : '👩🏻';
+
+      if (state.room) {
+        document.getElementById('roomDisplay').textContent = `Room: ${state.room}`;
+        document.getElementById('roomSelection').classList.add('hidden-screen');
+        document.getElementById('schoolBuildings').classList.remove('hidden-screen');
+      } else {
+        document.getElementById('roomSelection').classList.remove('hidden-screen');
+        document.getElementById('schoolBuildings').classList.add('hidden-screen');
+        renderRoomGrid();
+      }
+
+      // Update class statuses
+      Object.keys(CLASSES).forEach(key => {
+        const el = document.getElementById(`${key}Status`);
+        if (el) {
+          const cls = state.classes[key];
+          if (cls && cls.passed) {
+            el.textContent = `✅ Passed (${cls.examScore}/100)`;
+            el.className = 'text-xs text-emerald-400 font-semibold';
+          } else if (cls && cls.pagesRead >= CLASSES[key].pages) {
+            el.textContent = '📖 Ready for exam';
+            el.className = 'text-xs text-amber-400 font-semibold';
+          } else if (cls && cls.pagesRead > 0) {
+            el.textContent = `📖 Reading (${cls.pagesRead}/${CLASSES[key].pages})`;
+            el.className = 'text-xs text-slate-400';
+          } else {
+            el.textContent = 'Not started';
+            el.className = 'text-xs text-slate-500';
+          }
+        }
+      });
+
+      // Certificate count
+      document.getElementById('certCount').textContent = `🏆 ${state.certificates.length} certificates`;
+    }
+
+    function renderRoomGrid() {
+      const grid = document.getElementById('roomGrid');
+      grid.innerHTML = '';
+      // Taken rooms (simulated - in real version, from server)
+      const takenRooms = JSON.parse(localStorage.getItem('hsuTakenRooms') || '[]');
+
+      for (let i = 1; i <= 100; i++) {
+        const isTaken = takenRooms.includes(i);
+        const isMine = state.room === i;
+        const btn = document.createElement('button');
+        btn.className = `aspect-square rounded-lg font-bold text-xs transition ${
+          isMine ? 'bg-emerald-500 text-white' :
+          isTaken ? 'bg-slate-800 text-slate-600 cursor-not-allowed' :
+          'bg-slate-800 hover:bg-teal-500/20 border border-slate-700 hover:border-teal-400 text-slate-300'
+        }`;
+        btn.textContent = i;
+        btn.disabled = isTaken && !isMine;
+        if (!isTaken && !isMine) {
+          btn.onclick = () => selectRoom(i);
+        }
+        grid.appendChild(btn);
+      }
+    }
+
+    function selectRoom(num) {
+      if (confirm(`Room ${num} ကို ရွေးမှာ သေချာလား?`)) {
+        state.room = num;
+        const takenRooms = JSON.parse(localStorage.getItem('hsuTakenRooms') || '[]');
+        takenRooms.push(num);
+        localStorage.setItem('hsuTakenRooms', JSON.stringify(takenRooms));
+        localStorage.setItem('hsuSchoolPlayer', JSON.stringify(state));
+        updateSchoolUI();
+      }
+    }
+
+    // ================================================================
+    // CLASSROOM
+    // ================================================================
+    function enterClass(classKey) {
+      currentClass = classKey;
+      const cls = CLASSES[classKey];
+      const classState = state.classes[classKey] || { pagesRead: 0, examScore: null, passed: false };
+      state.classes[classKey] = classState;
+
+      currentPage = classState.pagesRead > 0 ? classState.pagesRead - 1 : 0;
+
+      // Update UI
+      document.getElementById('className').textContent = cls.name;
+      document.getElementById('bookTitle').textContent = cls.bookTitle;
+      document.getElementById('pageCounter').textContent = `Page ${currentPage + 1} / ${cls.pages}`;
+      document.getElementById('readStatus').textContent = `${classState.pagesRead} / ${cls.pages} pages read`;
+
+      // If already passed, show certificate
+      if (classState.passed) {
+        showResultScreen(classState.examScore, cls.name, true);
+        showScreen('classroom');
+        return;
+      }
+
+      // Show book or exam ready
+      showBookView();
+      showScreen('classroom');
+      renderPage();
+    }
+
+    function showBookView() {
+      document.getElementById('bookView').classList.remove('hidden-screen');
+      document.getElementById('examView').classList.add('hidden-screen');
+      document.getElementById('resultView').classList.add('hidden-screen');
+    }
+
+    function renderPage() {
+      const cls = CLASSES[currentClass];
+      const classState = state.classes[currentClass];
+      const pageText = SAMPLE_PAGES[currentPage % SAMPLE_PAGES.length];
+      document.getElementById('bookContent').textContent = pageText;
+      document.getElementById('pageCounter').textContent = `Page ${currentPage + 1} / ${cls.pages}`;
+
+      const progress = ((currentPage + 1) / cls.pages) * 100;
+      document.getElementById('readProgressBar').style.width = progress + '%';
+
+      document.getElementById('prevPageBtn').disabled = currentPage === 0;
+      document.getElementById('nextPageBtn').disabled = currentPage >= cls.pages - 1;
+
+      // Update read count
+      if (currentPage + 1 > classState.pagesRead) {
+        classState.pagesRead = currentPage + 1;
+        state.classes[currentClass] = classState;
+        localStorage.setItem('hsuSchoolPlayer', JSON.stringify(state));
+      }
+
+      document.getElementById('readStatus').textContent = `${classState.pagesRead} / ${cls.pages} pages read`;
+
+      // Show exam button if all pages read
+      if (classState.pagesRead >= cls.pages) {
+        document.getElementById('examButtonArea').classList.remove('hidden');
+      } else {
+        document.getElementById('examButtonArea').classList.add('hidden');
+      }
+    }
+
+    function nextPage() {
+      const cls = CLASSES[currentClass];
+      if (currentPage < cls.pages - 1) {
+        currentPage++;
+        renderPage();
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 0) {
+        currentPage--;
+        renderPage();
+      }
+    }
+
+    // ================================================================
+    // EXAM
+    // ================================================================
+    function startExam() {
+      const cls = CLASSES[currentClass];
+      const classState = state.classes[currentClass];
+
+      if (classState.pagesRead < cls.pages) {
+        alert('စာအုပ်အားလုံး ဖတ်ပြီးမှ စာမေးပွဲ ဖြေနိုင်ပါတယ်');
+        return;
+      }
+
+      // Shuffle questions
+      const shuffled = [...cls.examQuestions].sort(() => Math.random() - 0.5);
+
+      examState = {
+        questions: shuffled,
+        currentQ: 0,
+        correct: 0,
+        answered: false
+      };
+
+      document.getElementById('bookView').classList.add('hidden-screen');
+      document.getElementById('examView').classList.remove('hidden-screen');
+      document.getElementById('resultView').classList.add('hidden-screen');
+
+      renderExamQuestion();
+    }
+
+    function renderExamQuestion() {
+      const q = examState.questions[examState.currentQ];
+      document.getElementById('examQuestion').textContent = q.q;
+      document.getElementById('examProgress').textContent = `Q ${examState.currentQ + 1} / ${examState.questions.length}`;
+
+      const optionsDiv = document.getElementById('examOptions');
+      optionsDiv.innerHTML = '';
+
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 transition text-sm text-slate-200';
+        btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        btn.onclick = () => answerExam(i, btn);
+        optionsDiv.appendChild(btn);
+      });
+
+      document.getElementById('examFeedback').classList.add('hidden');
+      document.getElementById('examNextBtn').classList.add('hidden');
+      examState.answered = false;
+    }
+
+    function answerExam(selectedIndex, selectedBtn) {
+      if (examState.answered) return;
+      examState.answered = true;
+
+      const q = examState.questions[examState.currentQ];
+      const isCorrect = selectedIndex === q.correct;
+
+      const allBtns = document.querySelectorAll('#examOptions button');
+      allBtns.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.correct) {
+          btn.classList.add('bg-emerald-500/20', 'border-emerald-500');
+        } else if (i === selectedIndex) {
+          btn.classList.add('bg-rose-500/20', 'border-rose-500');
+        }
+      });
+
+      if (isCorrect) examState.correct++;
+
+      const feedback = document.getElementById('examFeedback');
+      feedback.classList.remove('hidden');
+      feedback.className = `rounded-xl p-3 text-sm mb-4 ${isCorrect ? 'bg-emerald-900/40 text-emerald-200' : 'bg-rose-900/40 text-rose-200'}`;
+      feedback.textContent = isCorrect ? '✅ မှန်ပါတယ်' : `❌ မှားပါတယ်။ အဖြေမှန်: ${q.options[q.correct]}`;
+
+      document.getElementById('examNextBtn').classList.remove('hidden');
+    }
+
+    function nextExamQuestion() {
+      examState.currentQ++;
+      if (examState.currentQ >= examState.questions.length) {
+        finishExam();
+      } else {
+        renderExamQuestion();
+      }
+    }
+
+    function finishExam() {
+      const totalQ = examState.questions.length;
+      const score = Math.round((examState.correct / totalQ) * 100);
+      const cls = CLASSES[currentClass];
+      const classState = state.classes[currentClass];
+
+      classState.examScore = score;
+
+      if (score >= 90) {
+        classState.passed = true;
+
+        // Add certificate
+        if (!state.certificates.find(c => c.class === currentClass)) {
+          state.certificates.push({
+            class: currentClass,
+            className: cls.name,
+            score: score,
+            date: new Date().toISOString()
+          });
+        }
+      }
+
+      state.classes[currentClass] = classState;
+      localStorage.setItem('hsuSchoolPlayer', JSON.stringify(state));
+
+      document.getElementById('examView').classList.add('hidden-screen');
+      showResultScreen(score, cls.name, score >= 90);
+    }
+
+    function showResultScreen(score, className, passed) {
+      document.getElementById('bookView').classList.add('hidden-screen');
+      document.getElementById('examView').classList.add('hidden-screen');
+      document.getElementById('resultView').classList.remove('hidden-screen');
+
+      document.getElementById('resultEmoji').textContent = passed ? '🎉' : '📚';
+      document.getElementById('resultTitle').textContent = passed ? 'Congratulations!' : 'Not quite...';
+      document.getElementById('resultScore').textContent = `${score} / 100`;
+
+      if (passed) {
+        document.getElementById('resultMessage').textContent = `သင် ${className} ကို အောင်မြင်ပါပြီ! Certificate ရရှိပါပြီ။`;
+        document.getElementById('certificateArea').classList.remove('hidden');
+        document.getElementById('certName').textContent = state.playerName;
+        document.getElementById('certClass').textContent = className;
+      } else {
+        document.getElementById('resultMessage').textContent = '၉၀ မှ အောင်မြင်ပါတယ်။ ထပ်ကြိုးစားပါ!';
+        document.getElementById('certificateArea').classList.add('hidden');
+      }
+    }
+
+    // ================================================================
+    // CAFE
+    // ================================================================
+    function enterCafe() {
+      showScreen('cafe');
+    }
+
+    // ================================================================
+    // NAVIGATION
+    // ================================================================
+    function backToSchool() {
+      showScreen('school');
+      updateSchoolUI();
+    }
+
+    // ================================================================
+    // LOAD SAVED STATE
+    // ================================================================
+    function loadSavedState() {
+      const saved = localStorage.getItem('hsuSchoolPlayer');
+      if (saved) {
+        try {
+          state = JSON.parse(saved);
+          if (state.playerName) {
+            document.getElementById('playerName').value = state.playerName;
+            showScreen('school');
+            updateSchoolUI();
+            return;
+          }
+        } catch (e) {
+          console.warn('Failed to load state', e);
+        }
+      }
+      // Default: show create screen
+      showScreen('create');
+    }
+
+    // ================================================================
+    // INIT
+    // ================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSavedState();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

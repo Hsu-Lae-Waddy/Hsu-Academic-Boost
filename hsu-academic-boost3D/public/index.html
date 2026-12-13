@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hsu Academic Boost University</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #000; font-family: "Padauk", "Noto Sans Myanmar", sans-serif; }
+    #hud { position: fixed; top: 10px; left: 10px; color: #fff; background: rgba(0,0,0,.5); padding: 8px 12px; border-radius: 8px; z-index: 10; }
+    #chat { position: fixed; bottom: 10px; left: 10px; width: 340px; z-index: 10; }
+    #log { height: 150px; overflow-y: auto; background: rgba(0,0,0,.5); color: #fff; padding: 6px; border-radius: 8px; font-size: 14px; }
+    #chatInput { width: 100%; box-sizing: border-box; padding: 8px; border-radius: 8px; border: none; }
+    #prompt { position: fixed; top: 60%; left: 50%; transform: translateX(-50%); color: #fff; background: rgba(0,0,0,.7); padding: 8px 16px; border-radius: 8px; display: none; z-index: 10; font-size: 16px; }
+    #info { position: fixed; top: 15%; left: 50%; transform: translateX(-50%); width: min(560px, 90vw); background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 14px; display: none; line-height: 1.7; z-index: 20; }
+    #info.open { display: block; }
+    #info .my { color: #5eead4; }
+    #info h2 { margin-top: 0; color: #14b8a6; }
+    #info button { margin-top: 12px; padding: 8px 16px; border: none; border-radius: 8px; background: #14b8a6; color: #0f172a; font-weight: bold; cursor: pointer; }
+    #info button:hover { background: #5eead4; }
+    #buildingLabels { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+    .building-label { position: absolute; color: #fff; font-size: 14px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.9); background: rgba(0,0,0,0.6); padding: 2px 8px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, -50%); }
+    #interiorOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0f172a; display: none; z-index: 30; overflow-y: auto; }
+    #interiorOverlay.open { display: block; }
+    .interior-content { max-width: 800px; margin: 0 auto; padding: 40px 20px; color: #e2e8f0; }
+    .book-page { background: #1e293b; border-radius: 12px; padding: 24px; margin-bottom: 16px; line-height: 1.8; }
+    .book-page h3 { color: #14b8a6; margin-top: 0; }
+    .book-page .en { color: #cbd5e1; margin-bottom: 12px; }
+    .book-page .mm { color: #fbbf24; margin-bottom: 12px; }
+    .book-page .example { background: #0f172a; border-left: 3px solid #14b8a6; padding: 12px; margin: 12px 0; border-radius: 4px; }
+    .book-page .example code { color: #5eead4; font-family: monospace; }
+    .book-page img { max-width: 100%; border-radius: 8px; margin: 12px 0; }
+    .interior-nav { display: flex; gap: 12px; justify-content: center; margin-top: 20px; }
+    .interior-nav button { padding: 10px 20px; border: none; border-radius: 8px; background: #334155; color: #fff; font-weight: bold; cursor: pointer; }
+    .interior-nav button:hover { background: #475569; }
+    .interior-nav button.primary { background: #14b8a6; color: #0f172a; }
+    .interior-nav button.primary:hover { background: #5eead4; }
+    .interior-nav button:disabled { opacity: 0.3; cursor: not-allowed; }
+    .interior-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .interior-header h1 { margin: 0; color: #14b8a6; }
+    .interior-header button { padding: 8px 16px; border: none; border-radius: 8px; background: #334155; color: #fff; cursor: pointer; }
+    .exam-question { background: #1e293b; border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+    .exam-option { display: block; width: 100%; text-align: left; padding: 12px 16px; margin: 8px 0; border: 1px solid #334155; border-radius: 8px; background: #0f172a; color: #e2e8f0; cursor: pointer; transition: all 0.2s; }
+    .exam-option:hover { border-color: #14b8a6; }
+    .exam-option.correct { background: #064e3b; border-color: #10b981; }
+    .exam-option.wrong { background: #7f1d1d; border-color: #ef4444; }
+    .certificate { background: linear-gradient(135deg, #78350f, #a16207); border: 2px solid #fbbf24; border-radius: 16px; padding: 40px; text-align: center; margin: 20px 0; }
+    .certificate h2 { color: #fbbf24; margin: 0 0 16px 0; }
+    .certificate .name { color: #fff; font-size: 28px; font-weight: bold; margin: 16px 0; }
+    .certificate .class-name { color: #fde68a; font-size: 18px; }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <!-- ========== LOGIN SCREEN ========== -->
+<div id="loginScreen" style="position: fixed; inset: 0; background: linear-gradient(135deg, #0f172a, #1e293b); display: flex; align-items: center; justify-content: center; z-index: 100; font-family: 'Padauk', sans-serif;">
+  <div style="background: #1e293b; border: 1px solid #334155; border-radius: 20px; padding: 40px; max-width: 400px; width: 90%; text-align: center;">
+    <div style="font-size: 64px; margin-bottom: 16px;">🎓</div>
+    <h1 style="color: #14b8a6; font-size: 24px; margin: 0 0 8px 0;">Hsu Academic Boost</h1>
+    <p style="color: #94a3b8; font-size: 14px; margin: 0 0 24px 0;">University · Virtual Campus</p>
+    
+    <label style="display: block; color: #cbd5e1; font-size: 14px; text-align: left; margin-bottom: 8px;">သင့်နာမည်</label>
+    <input type="text" id="loginName" placeholder="ဥပမာ: Hsu Lae Waddy" maxlength="20"
+           style="width: 100%; padding: 14px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 16px; box-sizing: border-box; margin-bottom: 16px;">
+    
+    <button onclick="startGame()" 
+            style="width: 100%; padding: 14px; border: none; border-radius: 10px; background: #14b8a6; color: #0f172a; font-size: 16px; font-weight: bold; cursor: pointer;">
+      🚀 စတင်မယ်
+    </button>
+    
+    <p style="color: #64748b; font-size: 12px; margin-top: 16px;">နာမည်ထည့်ပြီး ကျောင်းဝင်းထဲ ဝင်ပါ</p>
+  </div>
+</div>
+  <div id="hud">HAB University · <span id="status">connecting…</span></div>
+  <div id="prompt"></div>
+  <div id="info"></div>
+  <div id="buildingLabels"></div>
+  <div id="interiorOverlay"></div>
+  <div id="chat">
+    <div id="log"></div>
+    <input id="chatInput" placeholder="Type a message and press Enter">
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    // ---------- Campus data ----------
+    const BUILDINGS = [
+      { key: 'python', name: 'Python Lab',  x: -20, z: -12, color: 0xf5d76e,
+        info: 'Python Programming Course. Read the textbook page by page, then take the exam. 90 or higher earns a certificate.',
+        my: 'Python Programming Course ဖြစ်ပါတယ်။ စာအုပ်ကို စာမျက်နှာတစ်ခုချင်း ဖတ်ပြီး စာမေးပွဲ ဖြေပါ။ ၉၀ မှ အောင်မြင်ပါမယ်။' },
+      { key: 'java', name: 'Java Hall',   x: -8,  z: -12, color: 0xf0a060,
+        info: 'Java Programming Course. Learn Java fundamentals and take the exam.',
+        my: 'Java Programming Course ဖြစ်ပါတယ်။ Java အခြေခံကို လေ့လာပြီး စာမေးပွဲ ဖြေပါ။' },
+      { key: 'cs', name: 'CS Building', x:  4,  z: -12, color: 0xb9a6f0,
+        info: 'Computer Science Course. Learn how computers and algorithms work.',
+        my: 'Computer Science Course ဖြစ်ပါတယ်။ ကွန်ပျူတာနဲ့ algorithm တွေ ဘယ်လိုအလုပ်လုပ်လဲ လေ့လာပါ။' },
+      { key: 'web', name: 'Web Studio',  x: 16,  z: -12, color: 0x7fd6e8,
+        info: 'Web Development Course. Learn HTML, CSS, JavaScript and take the exam.',
+        my: 'Web Development Course ဖြစ်ပါတယ်။ HTML, CSS, JavaScript တွေ လေ့လာပြီး စာမေးပွဲ ဖြေပါ။' },
+      { key: 'basic', name: 'Basic ICT', x: -20, z:  10, color: 0x8fe0a8,
+        info: 'Basic ICT Course. Learn computer basics and take the exam.',
+        my: 'Basic ICT Course ဖြစ်ပါတယ်။ ကွန်ပျူတာ အခြေခံတွေ လေ့လာပြီး စာမေးပွဲ ဖြေပါ။' },
+      { key: 'cafe', name: 'Cafe',        x:  0,  z:  10, color: 0xf4b6c2,
+        info: 'Cafe. Meet other students and chat with them.',
+        my: 'Cafe ဖြစ်ပါတယ်။ ကျောင်းသားတွေ တွေ့ဆုံပြီး စကားပြောတဲ့ နေရာပါ။' },
+    ];
+    const MAP = 45;
+
+
+
+    // ---------- Scene ----------
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x9fd8ff);
+    scene.fog = new THREE.Fog(0x9fd8ff, 60, 140);
+
+    const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 300);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x556677, 1.4));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.2);
+    sun.position.set(20, 40, 10);
+    scene.add(sun);
+
+    const grass = new THREE.Mesh(
+      new THREE.PlaneGeometry(120, 120),
+      new THREE.MeshStandardMaterial({ color: 0x7cc47c })
+    );
+    grass.rotation.x = -Math.PI / 2;
+    scene.add(grass);
+
+    function box(w, h, d, color, x, y, z) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color }));
+      m.position.set(x, y + h / 2, z);
+      scene.add(m);
+      return m;
+    }
+
+    // Main walkway
+    box(70, 0.05, 6, 0xdcd6c8, 0, 0, 0);
+    box(6, 0.05, 40, 0xdcd6c8, 0, 0, 0);
+
+    // Buildings with a door facing the walkway
+    const buildingLabelEls = [];
+    for (const b of BUILDINGS) {
+      box(7, 5, 6, b.color, b.x, 0, b.z);
+      box(1.6, 2.4, 0.2, 0x8b5a2b, b.x, 0, b.z + 3.1);
+      const label = document.createElement('div');
+      label.className = 'building-label';
+      label.textContent = b.name;
+      buildingLabels.appendChild(label);
+      buildingLabelEls.push({ el: label, building: b });
+    }
+
+    // Simple trees
+    for (let i = -40; i <= 40; i += 10) {
+      for (const z of [-22, 22]) {
+        const trunk = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.25, 0.3, 2, 8),
+          new THREE.MeshStandardMaterial({ color: 0x8b5a2b })
+        );
+        trunk.position.set(i + 5, 1, z);
+        const crown = new THREE.Mesh(
+          new THREE.SphereGeometry(1.4, 16, 16),
+          new THREE.MeshStandardMaterial({ color: 0x2f8f46 })
+        );
+        crown.position.set(i + 5, 2.8, z);
+        scene.add(trunk, crown);
+      }
+    }
+
+    // ---------- Avatars ----------
+    const HAIR = { black: 0x1a1a1a, brown: 0x7b4a24, blonde: 0xf2d16b, red: 0xb3361f };
+
+    function makeNameTag(text) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 64;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = 'rgba(0,0,0,.55)';
+      ctx.fillRect(0, 0, 256, 64);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(text, 128, 42);
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) }));
+      s.scale.set(1.6, 0.4, 1);
+      return s;
+    }
+
+    function makeAvatar(p) {
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.35, 0.4, 1, 16),
+        new THREE.MeshStandardMaterial({ color: 0x2a7f8f })
+      );
+      body.position.y = 0.9;
+      const head = new THREE.Mesh(
+        new THREE.SphereGeometry(0.3, 24, 24),
+        new THREE.MeshStandardMaterial({ color: 0xf1c7a5 })
+      );
+      head.position.y = 1.8;
+      const hair = new THREE.Mesh(
+        new THREE.SphereGeometry(0.33, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.55),
+        new THREE.MeshStandardMaterial({ color: HAIR[p.hair] ?? HAIR.black })
+      );
+      hair.position.y = 1.86;
+      g.add(body, head, hair);
+
+      if (p.glasses) {
+        const frame = new THREE.MeshStandardMaterial({ color: 0x222222 });
+        for (const x of [-0.11, 0.11]) {
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.015, 8, 24), frame);
+          ring.position.set(x, 1.82, 0.29);
+          g.add(ring);
+        }
+      }
+
+      const tag = makeNameTag(p.name);
+      tag.position.y = 2.4;
+      g.add(tag);
+      return g;
+    }
+
+    // ---------- Local player ----------
+    const SPEED = 5;
+    const me = { x: 0, z: 10, ry: 0 };
+    const keys = {};
+    let myMesh = null;
+    const others = new Map();
+
+    function addRemote(p) {
+      const mesh = makeAvatar(p);
+      mesh.position.set(p.x, 0, p.z);
+      scene.add(mesh);
+      others.set(p.id, { mesh, tx: p.x, tz: p.z, tr: p.ry });
+    }
+
+    function removeRemote(id) {
+      const o = others.get(id);
+      if (!o) return;
+      scene.remove(o.mesh);
+      others.delete(id);
+    }
+
+    function clamp(v) { return Math.max(-MAP, Math.min(MAP, v)); }
+
+    function moveLocal(dt) {
+      let dx = 0, dz = 0;
+      if (keys.KeyW || keys.ArrowUp) dz -= 1;
+      if (keys.KeyS || keys.ArrowDown) dz += 1;
+      if (keys.KeyA || keys.ArrowLeft) dx -= 1;
+      if (keys.KeyD || keys.ArrowRight) dx += 1;
+      if (dx || dz) {
+        const len = Math.hypot(dx, dz);
+        me.x = clamp(me.x + (dx / len) * SPEED * dt);
+        me.z = clamp(me.z + (dz / len) * SPEED * dt);
+        me.ry = Math.atan2(dx, dz);
+      }
+      if (myMesh) {
+        myMesh.position.set(me.x, 0, me.z);
+        myMesh.rotation.y = me.ry;
+      }
+    }
+
+    function nearbyBuilding() {
+      return BUILDINGS.find((b) => Math.hypot(me.x - b.x, me.z - (b.z + 4)) < 3.5);
+    }
+
+// ---------- Full Course Data ----------
+const CLASSES = {
+  basic: {
+    name: 'Basic ICT',
+    bookTitle: 'Introduction to Computers',
+    pages: [
+      { title: 'What Is a Computer?', en: 'A computer is an electronic device that processes data. It accepts input, processes it, and produces output.', mm: 'ကွန်ပျူတာဆိုတာ data တွေကို ပရိုဆက်ဆာလုပ်ပေးတဲ့ အီလက်ထရောနစ် ကိရိယာတစ်ခုပါ။ Input ကို လက်ခံပြီး ပရိုဆက်ဆာလုပ်ကာ output ထုတ်ပေးပါတယ်။', example: 'Input → Process → Output', exampleMM: 'ဥပမာ: Keyboard (input) → CPU (process) → Monitor (output)' },
+      { title: 'History and Evolution of Computers', en: 'Computers evolved from mechanical calculators to modern electronic devices. Key milestones include the abacus, analytical engine, and modern microprocessors.', mm: 'ကွန်ပျူတာတွေဟာ စက်ပိုင်းဆိုင်ရာ တွက်ချက်စက်တွေကနေ ခေတ်မီ အီလက်ထရောနစ် ကိရိယာတွေအထိ ဆင့်ကဲပြောင်းလဲလာပါတယ်။', example: 'Abacus → Analytical Engine → ENIAC → Modern PC', exampleMM: 'အစောပိုင်း တွက်ချက်စက်များမှ ခေတ်မီ ကွန်ပျူတာများအထိ' },
+      { title: 'Types of Computers', en: 'Computers come in different types: supercomputers, mainframes, minicomputers, and microcomputers (PCs, laptops, tablets, smartphones).', mm: 'ကွန်ပျူတာ အမျိုးအစားများ: စူပါကွန်ပျူတာ၊ မိန်းဖရိမ်၊ မီနီကွန်ပျူတာ၊ နဲ့ မိုက်ခရိုကွန်ပျူတာ (PC, လက်တော့ပ်၊ တက်ဘလက်၊ စမတ်ဖုန်း)။', example: 'Supercomputer: fastest\nPC: personal use', exampleMM: 'စူပါကွန်ပျူတာ: အမြန်ဆုံး\nPC: ကိုယ်ပိုင်အသုံး' },
+      { title: 'Uses of Computers in Daily Life', en: 'Computers are used in education, business, healthcare, entertainment, communication, and scientific research.', mm: 'ကွန်ပျူတာတွေကို ပညာရေး၊ စီးပွားရေး၊ ကျန်းမာရေး၊ ဖျော်ဖြေရေး၊ ဆက်သွယ်ရေးနဲ့ သိပ္ပံသုတေသနတွေမှာ သုံးပါတယ်။', example: 'Education: online classes\nBusiness: accounting', exampleMM: 'ပညာရေး: အွန်လိုင်း အတန်းများ\nစီးပွားရေး: စာရင်းကိုင်' },
+      { title: 'Characteristics of Computers', en: 'Computers are fast, accurate, reliable, versatile, and can store large amounts of data. However, they cannot think on their own.', mm: 'ကွန်ပျူတာတွေဟာ မြန်ဆန်၊ တိကျ၊ ယုံကြည်စိတ်ချရ၊ စွယ်စုံရပြီး data အများအပြားကို သိမ်းဆည်းနိုင်ပါတယ်။ ဒါပေမယ့် ကိုယ်တိုင် မစဉ်းစားနိုင်ပါဘူး။', example: 'Speed: billions of operations per second', exampleMM: 'အမြန်နှုန်း: တစ်စက္ကန့်ကို သန်းထောင်ချီ လုပ်ဆောင်' },
+      { title: 'Advantages and Disadvantages of Computers', en: 'Advantages: speed, accuracy, storage, automation. Disadvantages: cost, health issues, job displacement, security risks.', mm: 'အားသာချက်များ: အမြန်နှုန်း၊ တိကျမှု၊ သိမ်းဆည်းမှု၊ အလိုအလျောက်လုပ်ဆောင်မှု။ အားနည်းချက်များ: ကုန်ကျစရိတ်၊ ကျန်းမာရေးပြဿနာများ၊ အလုပ်အကိုင်ဆုံးရှုံးမှု၊ လုံခြုံရေးအန္တရာယ်များ။', example: 'Advantage: fast calculation\nDisadvantage: eye strain', exampleMM: 'အားသာချက်: မြန်ဆန်သော တွက်ချက်မှု\nအားနည်းချက်: မျက်စိပင်ပန်းမှု' },
+      { title: 'Parts of a Computer', en: 'Main parts: CPU, monitor, keyboard, mouse, and system unit. These work together to process information.', mm: 'အဓိက အစိတ်အပိုင်းများ: CPU၊ မော်နီတာ၊ ကီးဘုတ်၊ မောက်စ်၊ နဲ့ စနစ်ယူနစ်။ ဒါတွေ ပေါင်းပြီး အချက်အလက်တွေကို ပရိုဆက်ဆာလုပ်ပါတယ်။', example: 'CPU: brain of computer', exampleMM: 'CPU: ကွန်ပျူတာရဲ့ ဦးနှောက်' },
+      { title: 'Hardware and Software', en: 'Hardware is the physical part you can touch. Software is the programs and instructions that run on hardware.', mm: 'ဟာ့ဒ်ဝဲဆိုတာ ကိုင်တွယ်နိုင်တဲ့ ရုပ်ပိုင်းဆိုင်ရာ အစိတ်အပိုင်းပါ။ ဆော့ဖ်ဝဲဆိုတာ ဟာ့ဒ်ဝဲပေါ်မှာ run တဲ့ ပရိုဂရမ်တွေနဲ့ ညွှန်ကြားချက်တွေပါ။', example: 'Hardware: keyboard\nSoftware: Windows, MS Word', exampleMM: 'ဟာ့ဒ်ဝဲ: ကီးဘုတ်\nဆော့ဖ်ဝဲ: Windows, MS Word' },
+      { title: 'Input Devices', en: 'Input devices send data into the computer. Examples: keyboard, mouse, scanner, microphone, webcam.', mm: 'Input device တွေက data တွေကို ကွန်ပျူတာထဲ ပို့ပါတယ်။ ဥပမာ: ကီးဘုတ်၊ မောက်စ်၊ စကင်နာ၊ မိုက်ခရိုဖုန်း၊ ဝက်ဘ်ကမ်။', example: 'Keyboard: type text\nMouse: click and move', exampleMM: 'ကီးဘုတ်: စာရိုက်\nမောက်စ်: နှိပ်ပြီး ရွှေ့' },
+      { title: 'Output Devices', en: 'Output devices display or produce results. Examples: monitor, printer, speaker, projector.', mm: 'Output device တွေက ရလဒ်တွေကို ပြသ သို့မဟုတ် ထုတ်ပေးပါတယ်။ ဥပမာ: မော်နီတာ၊ ပရင်တာ၊ စပီကာ၊ ပရိုဂျက်တာ။', example: 'Monitor: display images\nPrinter: print documents', exampleMM: 'မော်နီတာ: ပုံများ ပြသ\nပရင်တာ: စာရွက်များ ပရင့်' },
+      { title: 'Processing Devices', en: 'The CPU (Central Processing Unit) is the main processing device. It executes instructions and performs calculations.', mm: 'CPU (Central Processing Unit) က အဓိက ပရိုဆက်ဆာ ကိရိယာပါ။ ညွှန်ကြားချက်တွေကို လုပ်ဆောင်ပြီး တွက်ချက်မှုတွေ လုပ်ပါတယ်။', example: 'CPU: Intel Core i5, AMD Ryzen 5', exampleMM: 'CPU: Intel Core i5, AMD Ryzen 5' },
+      { title: 'Storage Devices', en: 'Storage devices keep data permanently. Examples: hard disk drive (HDD), solid-state drive (SSD), USB flash drive, CD/DVD.', mm: 'Storage device တွေက data တွေကို အမြဲတမ်း သိမ်းထားပါတယ်။ ဥပမာ: HDD, SSD, USB, CD/DVD။', example: 'HDD: 1TB storage\nSSD: faster than HDD', exampleMM: 'HDD: 1TB သိမ်းဆည်း\nSSD: HDD ထက် မြန်' },
+      { title: 'How Does a Computer Work?', en: 'The computer follows the IPO cycle: Input → Process → Output. It also stores data for later use.', mm: 'ကွန်ပျူတာက IPO သံသရာကို လိုက်နာပါတယ်: Input → Process → Output။ နောက်ပိုင်း အသုံးပြုဖို့ data တွေကိုလည်း သိမ်းထားပါတယ်။', example: 'IPO: Input, Process, Output', exampleMM: 'IPO: ထည့်သွင်း၊ ပရိုဆက်ဆာ၊ ထုတ်ပေး' },
+      { title: 'Data and Information', en: 'Data is raw facts and figures. Information is processed data that has meaning.', mm: 'Data ဆိုတာ ကုန်ကြမ်း အချက်အလက်တွေပါ။ Information ဆိုတာ အဓိပ္ပာယ်ရှိတဲ့ ပရိုဆက်ဆာလုပ်ပြီး data ပါ။', example: 'Data: 25, 30, 35\nInformation: Average = 30', exampleMM: 'Data: 25, 30, 35\nInformation: ပျမ်းမျှ = 30' },
+      { title: 'Computer Generations', en: '1st: Vacuum tubes. 2nd: Transistors. 3rd: Integrated circuits. 4th: Microprocessors. 5th: AI and parallel processing.', mm: 'ပထမ: လေဟာနယ်ပြွန်များ။ ဒုတိယ: ထရန်စစ္စတာများ။ တတိယ: IC များ။ စတုတ္ထ: မိုက်ခရိုပရိုဆက်ဆာများ။ ပဉ္စမ: AI နဲ့ အပြိုင်ပရိုဆက်ဆာ။', example: '1st Gen: ENIAC (1940s)', exampleMM: 'ပထမမျိုးဆက်: ENIAC (၁၉၄၀ ခုနှစ်များ)' }
+    ],
+    exam: [
+      { q: 'ကွန်ပျူတာဆိုတာ ဘာလဲ?', options: ['အီလက်ထရောနစ် ကိရိယာ', 'စက်ရုပ်', 'ဖုန်း', 'တီဗီ'], correct: 0 },
+      { q: 'ကွန်ပျူတာရဲ့ ဦးနှောက်က ဘာလဲ?', options: ['RAM', 'CPU', 'Hard Disk', 'Monitor'], correct: 1 },
+      { q: 'Input device က ဘာလဲ?', options: ['Monitor', 'Keyboard', 'Printer', 'Speaker'], correct: 1 },
+      { q: 'Output device က ဘာလဲ?', options: ['Mouse', 'Monitor', 'Keyboard', 'Scanner'], correct: 1 },
+      { q: '1 byte = ?', options: ['4 bits', '8 bits', '16 bits', '32 bits'], correct: 1 },
+      { q: 'Data ဆိုတာ ဘာလဲ?', options: ['ပရိုဆက်ဆာလုပ်ပြီး အချက်အလက်', 'ကုန်ကြမ်း အချက်အလက်', 'ပရိုဂရမ်', 'ဟာ့ဒ်ဝဲ'], correct: 1 },
+      { q: 'Information ဆိုတာ ဘာလဲ?', options: ['ကုန်ကြမ်း data', 'ပရိုဆက်ဆာလုပ်ပြီး data', 'ဟာ့ဒ်ဝဲ', 'ဆော့ဖ်ဝဲ'], correct: 1 },
+      { q: 'ပထမမျိုးဆက် ကွန်ပျူတာမှာ ဘာသုံးသလဲ?', options: ['Transistors', 'Vacuum tubes', 'IC', 'Microprocessor'], correct: 1 },
+      { q: 'Hardware ဆိုတာ ဘာလဲ?', options: ['ပရိုဂရမ်', 'ရုပ်ပိုင်းဆိုင်ရာ အစိတ်အပိုင်း', 'ညွှန်ကြားချက်', 'Data'], correct: 1 },
+      { q: 'Software ဆိုတာ ဘာလဲ?', options: ['ကီးဘုတ်', 'မော်နီတာ', 'ပရိုဂရမ်', 'CPU'], correct: 2 }
+    ]
+  },
+
+  web: {
+    name: 'Web Development',
+    bookTitle: 'Introduction to Web Development',
+    pages: [
+      { title: 'What Is Web Development?', en: 'Web development is the process of building and maintaining websites. It includes frontend (what users see) and backend (server-side logic).', mm: 'ဝဘ်ဆိုဒ် ဖန်တီးခြင်းနဲ့ ထိန်းသိမ်းခြင်း လုပ်ငန်းစဉ်ပါ။ Frontend (အသုံးပြုသူ မြင်တဲ့အပိုင်း) နဲ့ Backend (ဆာဗာဘက်ခြမ်း လော့ဂျစ်) ပါဝင်ပါတယ်။', example: 'Frontend: HTML, CSS, JS\nBackend: Node.js, Python', exampleMM: 'Frontend: HTML, CSS, JS\nBackend: Node.js, Python' },
+      { title: 'How Do Websites Work?', en: 'When you type a URL, the browser sends a request to a server. The server responds with HTML, CSS, and JavaScript files, which the browser renders.', mm: 'URL ရိုက်ထည့်တဲ့အခါ ဘရောက်ဇာက ဆာဗာဆီ တောင်းဆိုမှု ပို့ပါတယ်။ ဆာဗာက HTML, CSS, JS ဖိုင်တွေ ပြန်ပို့ပြီး ဘရောက်ဇာက ပြသပါတယ်။', example: 'URL → Server → HTML/CSS/JS → Browser', exampleMM: 'URL → ဆာဗာ → HTML/CSS/JS → ဘရောက်ဇာ' },
+      { title: 'Frontend vs Backend Development', en: 'Frontend is what users see and interact with. Backend handles data, logic, and databases behind the scenes.', mm: 'Frontend က အသုံးပြုသူ မြင်တဲ့အပိုင်းပါ။ Backend က data၊ လော့ဂျစ်၊ ဒေတာဘေ့စ်တွေကို နောက်ကွယ်ကနေ ကိုင်တွယ်ပါတယ်။', example: 'Frontend: buttons, colors\nBackend: login, database', exampleMM: 'Frontend: ခလုတ်များ၊ အရောင်များ\nBackend: လော့ဂ်အင်၊ ဒေတာဘေ့စ်' },
+      { title: 'Understanding Web Browsers', en: 'A web browser is software that retrieves and displays web pages. Examples: Chrome, Firefox, Safari, Edge.', mm: 'ဝဘ်ဘရောက်ဇာဆိုတာ ဝဘ်စာမျက်နှာတွေကို ရယူပြသတဲ့ ဆော့ဖ်ဝဲပါ။ ဥပမာ: Chrome, Firefox, Safari, Edge။', example: 'Chrome: Google\nFirefox: Mozilla', exampleMM: 'Chrome: Google\nFirefox: Mozilla' },
+      { title: 'How the Internet Works', en: 'The internet is a global network of computers. Data is broken into packets and sent through routers to reach its destination.', mm: 'အင်တာနက်ဆိုတာ ကမ္ဘာ့ကွန်ပျူတာ ကွန်ရက်ပါ။ Data တွေကို packet တွေအဖြစ် ခွဲပြီး router တွေကတစ်ဆင့် ပို့ပါတယ်။', example: 'Data → Packets → Routers → Destination', exampleMM: 'Data → Packets → Router → ပန်းတိုင်' },
+      { title: 'Introduction to HTTP and HTTPS', en: 'HTTP is a protocol for transferring web pages. HTTPS is the secure version with encryption.', mm: 'HTTP က ဝဘ်စာမျက်နှာတွေ ပို့ဆောင်ဖို့ ပရိုတိုကော်ပါ။ HTTPS က ကုဒ်ဝှက်ထားတဲ့ လုံခြုံသော ဗားရှင်းပါ။', example: 'HTTP: http://example.com\nHTTPS: https://example.com', exampleMM: 'HTTP: လုံခြုံမှုမရှိ\nHTTPS: လုံခြုံမှုရှိ' },
+      { title: 'Domain Names and Hosting', en: 'A domain name is your website address (e.g., google.com). Hosting is the server space where your website files live.', mm: 'ဒိုမိန်းနာမည်ဆိုတာ သင့်ဝဘ်ဆိုဒ် လိပ်စာပါ။ Hosting ဆိုတာ သင့်ဝဘ်ဆိုဒ် ဖိုင်တွေ သိမ်းထားတဲ့ ဆာဗာနေရာပါ။', example: 'Domain: mywebsite.com\nHosting: Netlify, Vercel', exampleMM: 'ဒိုမိန်း: mywebsite.com\nHosting: Netlify, Vercel' },
+      { title: 'Introduction to Web Servers', en: 'A web server stores website files and delivers them to browsers when requested.', mm: 'ဝဘ်ဆာဗာက ဝဘ်ဆိုဒ် ဖိုင်တွေကို သိမ်းထားပြီး တောင်းဆိုတဲ့အခါ ဘရောက်ဇာတွေဆီ ပို့ပေးပါတယ်။', example: 'Apache, Nginx, IIS', exampleMM: 'Apache, Nginx, IIS' },
+      { title: 'Setting Up a Development Environment', en: 'Install a code editor (VS Code), a browser (Chrome), and Git for version control.', mm: 'ကုဒ် အယ်ဒီတာ (VS Code)၊ ဘရောက်ဇာ (Chrome)၊ Git တို့ကို ထည့်သွင်းပါ။', example: 'VS Code + Chrome + Git', exampleMM: 'VS Code + Chrome + Git' },
+      { title: 'Introduction to Visual Studio Code', en: 'VS Code is a free code editor by Microsoft. It supports extensions, debugging, and built-in terminal.', mm: 'VS Code က Microsoft ရဲ့ အခမဲ့ ကုဒ် အယ်ဒီတာပါ။ Extension တွေ၊ debugging၊ terminal တွေ ပါဝင်ပါတယ်။', example: 'Extensions: Live Server, Prettier', exampleMM: 'Extension: Live Server, Prettier' }
+    ],
+    exam: [
+      { q: 'Web development ဆိုတာ ဘာလဲ?', options: ['ဂိမ်းဖန်တီး', 'ဝဘ်ဆိုဒ် ဖန်တီး', 'ဓာတ်ပုံရိုက်', 'စာရိုက်'], correct: 1 },
+      { q: 'Frontend က ဘာလဲ?', options: ['ဆာဗာ', 'အသုံးပြုသူ မြင်တဲ့အပိုင်း', 'ဒေတာဘေ့စ်', 'နက်ဝပ်ခ်'], correct: 1 },
+      { q: 'Backend က ဘာလဲ?', options: ['အသုံးပြုသူ မြင်တဲ့အပိုင်း', 'ဆာဗာဘက်ခြမ်း လော့ဂျစ်', 'HTML', 'CSS'], correct: 1 },
+      { q: 'HTML က ဘာအတွက်လဲ?', options: ['Style', 'Structure', 'Logic', 'Database'], correct: 1 },
+      { q: 'CSS က ဘာအတွက်လဲ?', options: ['Structure', 'Style', 'Logic', 'Data'], correct: 1 },
+      { q: 'JavaScript က ဘာအတွက်လဲ?', options: ['Structure', 'Style', 'Logic', 'Data'], correct: 2 },
+      { q: 'HTTPS က ဘာလဲ?', options: ['လုံခြုံသော HTTP', 'အမြန်ဆုံး HTTP', 'HTTP အဟောင်း', 'HTTP အသစ်'], correct: 0 },
+      { q: 'ဒိုမိန်းနာမည်ဆိုတာ ဘာလဲ?', options: ['ဆာဗာ', 'ဝဘ်ဆိုဒ် လိပ်စာ', 'ဖိုင်', 'ဘရောက်ဇာ'], correct: 1 },
+      { q: 'VS Code ဆိုတာ ဘာလဲ?', options: ['ဘရောက်ဇာ', 'ကုဒ် အယ်ဒီတာ', 'ဂိမ်း', 'ဒေတာဘေ့စ်'], correct: 1 },
+      { q: 'ဝဘ်ဆာဗာ ဆိုတာ ဘာလဲ?', options: ['ဖိုင်သိမ်းဆည်းပြီး ပို့ပေးတဲ့ ကွန်ပျူတာ', 'မော်နီတာ', 'ကီးဘုတ်', 'မောက်စ်'], correct: 0 }
+    ]
+  },
+
+  python: {
+    name: 'Python Programming',
+    bookTitle: 'Introduction to Python',
+    pages: [
+      { title: 'What Is Python?', en: 'Python is a high-level, interpreted programming language known for its simplicity and readability.', mm: 'Python ဟာ ရိုးရှင်းပြီး ဖတ်ရလွယ်တဲ့ high-level programming language တစ်ခုပါ။', example: 'print("Hello, World!")', exampleMM: 'ဒီ code က "Hello, World!" ပြပါလိမ့်မယ်။' },
+      { title: 'History of Python', en: 'Python was created by Guido van Rossum and released in 1991. It emphasizes code readability.', mm: 'Python ကို Guido van Rossum က ဖန်တီးပြီး ၁၉၉၁ ခုနှစ်မှာ ထုတ်ဝေခဲ့ပါတယ်။', example: 'Created: 1991', exampleMM: 'ဖန်တီးခဲ့: ၁၉၉၁' },
+      { title: 'Why Learn Python?', en: 'Python is beginner-friendly, versatile, and widely used in web development, data science, AI, and automation.', mm: 'Python က စတင်လေ့လာရလွယ်ပြီး ဝဘ်၊ data science၊ AI၊ automation တွေမှာ ကျယ်ကျယ်ပြန့်ပြန့် သုံးပါတယ်။', example: 'Used in: Web, AI, Data Science', exampleMM: 'အသုံးပြု: ဝဘ်၊ AI၊ Data Science' },
+      { title: 'Applications of Python', en: 'Python is used in web development, machine learning, scientific computing, automation, and game development.', mm: 'Python ကို ဝဘ်ဖန်တီးမှု၊ machine learning၊ သိပ္ပံတွက်ချက်မှု၊ automation၊ ဂိမ်းဖန်တီးမှုတွေမှာ သုံးပါတယ်။', example: 'Web: Django, Flask\nAI: TensorFlow', exampleMM: 'ဝဘ်: Django, Flask\nAI: TensorFlow' },
+      { title: 'Installing Python', en: 'Download Python from python.org. Install it and add it to PATH. Verify with `python --version`.', mm: 'python.org ကနေ Python ကို download လုပ်ပါ။ Install လုပ်ပြီး PATH ထဲ ထည့်ပါ။ `python --version` နဲ့ စစ်ပါ။', example: 'python --version', exampleMM: 'Python ဗားရှင်း စစ်ဆေး' },
+      { title: 'Installing Visual Studio Code', en: 'VS Code is a free code editor. Install it and add the Python extension for better coding.', mm: 'VS Code က အခမဲ့ ကုဒ် အယ်ဒီတာပါ။ Install လုပ်ပြီး Python extension ထည့်ပါ။', example: 'Extension: Python by Microsoft', exampleMM: 'Extension: Python (Microsoft)' },
+      { title: 'Running Your First Python Program', en: 'Create a file `hello.py` and write `print("Hello")`. Run it with `python hello.py`.', mm: '`hello.py` ဖိုင် ဖန်တီးပြီး `print("Hello")` ရေးပါ။ `python hello.py` နဲ့ run ပါ။', example: 'print("Hello")', exampleMM: '"Hello" ပြပါမယ်' },
+      { title: 'Understanding Python Syntax', en: 'Python uses indentation for blocks. No semicolons needed. Comments start with `#`.', mm: 'Python က block တွေအတွက် indentation သုံးပါတယ်။ Semicolon မလိုပါ။ Comment တွေ `#` နဲ့ စပါတယ်။', example: 'if True:\n    print("Yes")', exampleMM: 'if True: (indent) print("Yes")' },
+      { title: 'Python Comments', en: 'Comments explain code. Use `#` for single-line and triple quotes for multi-line.', mm: 'Comment တွေက ကုဒ်ကို ရှင်းပြပါတယ်။ တစ်လိုင်းအတွက် `#`၊ များလိုင်းအတွက် triple quotes သုံးပါ။', example: '# This is a comment', exampleMM: '# ဒါက comment ပါ' },
+      { title: 'The print() Function', en: 'The print() function displays text or values on the screen.', mm: 'print() function က စာသား သို့မဟုတ် တန်ဖိုးတွေကို မျက်နှာပြင်ပေါ် ပြပါတယ်။', example: 'print("Hello")\nprint(123)', exampleMM: '"Hello" နဲ့ 123 ကို ပြပါမယ်။' }
+    ],
+    exam: [
+      { q: 'Python ကို ဘယ်သူ ဖန်တီးသလဲ?', options: ['James Gosling', 'Guido van Rossum', 'Dennis Ritchie', 'Brendan Eich'], correct: 1 },
+      { q: 'print() က ဘာလုပ်သလဲ?', options: ['Variable ဖန်တီး', 'စာသား ပြသ', 'Loop လုပ်', 'File ဖွင့်'], correct: 1 },
+      { q: 'Comment ရေးဖို့ ဘာသုံးသလဲ?', options: ['//', '#', '/* */', '--'], correct: 1 },
+      { q: 'Variable ကြေညာဖို့ ဘယ်လိုရေးသလဲ?', options: ['var x = 5', 'int x = 5', 'x = 5', 'let x = 5'], correct: 2 },
+      { q: 'List ကို ဘယ်လိုရေးသလဲ?', options: ['{1,2}', '[1,2]', '(1,2)', '<1,2>'], correct: 1 },
+      { q: 'for loop က ဘာအတွက်လဲ?', options: ['Condition', 'ထပ်ခါလုပ်', 'Function', 'File'], correct: 1 },
+      { q: 'def က ဘာအတွက်လဲ?', options: ['Variable', 'Function', 'Class', 'Import'], correct: 1 },
+      { q: 'String ကို ဘယ်လိုရေးသလဲ?', options: ["'hello'", '"hello"', 'နှစ်မျိုးလုံး', 'hello'], correct: 2 },
+      { q: 'len() က ဘာပြန်ပေးသလဲ?', options: ['အရှည်', 'အကျယ်', 'အမြင့်', 'အလေး'], correct: 0 },
+      { q: 'if x > 5: က ဘာလဲ?', options: ['Loop', 'Condition', 'Function', 'Variable'], correct: 1 }
+    ]
+  },
+
+  java: {
+    name: 'Java Programming',
+    bookTitle: 'Java Fundamentals',
+    pages: [
+      { title: 'What Is Java?', en: 'Java is a popular object-oriented programming language. It is used for Android apps, web servers, and enterprise software.', mm: 'Java ဟာ လူကြိုက်များတဲ့ object-oriented programming language တစ်ခုပါ။ Android app၊ ဝဘ်ဆာဗာ၊ လုပ်ငန်းသုံး software တွေမှာ သုံးပါတယ်။', example: 'public class Hello {\n  public static void main(String[] args) {\n    System.out.println("Hello");\n  }\n}', exampleMM: '"Hello" ကို ပြပါမယ်။' },
+      { title: 'History of Java', en: 'Java was created by James Gosling at Sun Microsystems in 1995.', mm: 'Java ကို James Gosling က Sun Microsystems မှာ ၁၉၉၅ ခုနှစ်တွင် ဖန်တီးခဲ့ပါတယ်။', example: 'Created: 1995', exampleMM: 'ဖန်တီးခဲ့: ၁၉၉၅' },
+      { title: 'Why Learn Java?', en: 'Java is platform-independent ("write once, run anywhere"), widely used, and has a large community.', mm: 'Java က platform-independent ဖြစ်ပြီး ကျယ်ပြန့်စွာ သုံးပါတယ်။ ကြီးမားတဲ့ community ရှိပါတယ်။', example: 'Platform: Windows, Mac, Linux', exampleMM: 'Platform: Windows, Mac, Linux' },
+      { title: 'Applications of Java', en: 'Java is used in Android apps, web applications, enterprise systems, and scientific applications.', mm: 'Java ကို Android app၊ ဝဘ် application၊ လုပ်ငန်းသုံး စနစ်၊ သိပ္ပံ application တွေမှာ သုံးပါတယ်။', example: 'Android: Java/Kotlin', exampleMM: 'Android: Java/Kotlin' },
+      { title: 'Installing Java', en: 'Download the JDK (Java Development Kit) from Oracle or OpenJDK. Set JAVA_HOME.', mm: 'Oracle သို့မဟုတ် OpenJDK ကနေ JDK ကို download လုပ်ပါ။ JAVA_HOME ကို သတ်မှတ်ပါ။', example: 'java -version', exampleMM: 'Java ဗားရှင်း စစ်ဆေး' },
+      { title: 'Installing Visual Studio Code', en: 'Install VS Code and add the Java extension pack for coding.', mm: 'VS Code ကို install လုပ်ပြီး Java extension pack ထည့်ပါ။', example: 'Extension: Java Extension Pack', exampleMM: 'Extension: Java Extension Pack' },
+      { title: 'Running Your First Java Program', en: 'Create `Hello.java`, compile with `javac Hello.java`, run with `java Hello`.', mm: '`Hello.java` ဖန်တီးပြီး `javac Hello.java` နဲ့ compile လုပ်ကာ `java Hello` နဲ့ run ပါ။', example: 'javac Hello.java\njava Hello', exampleMM: 'Compile လုပ်ပြီး run ပါ' },
+      { title: 'Understanding Java Syntax', en: 'Java uses curly braces `{}` for blocks and semicolons `;` to end statements.', mm: 'Java က block တွေအတွက် `{}` နဲ့ statement အဆုံးသတ်ဖို့ `;` သုံးပါတယ်။', example: 'public class Main {\n  public static void main(String[] args) {\n    System.out.println("Hi");\n  }\n}', exampleMM: 'Class နဲ့ main method ဖွဲ့စည်းပုံ' },
+      { title: 'Java Comments', en: 'Use `//` for single-line and `/* */` for multi-line comments.', mm: 'တစ်လိုင်းအတွက် `//`၊ များလိုင်းအတွက် `/* */` သုံးပါ။', example: '// This is a comment', exampleMM: '// ဒါက comment ပါ' },
+      { title: 'The System.out.println() Method', en: 'This method prints text to the console and moves to a new line.', mm: 'ဒီ method က စာသားကို console မှာ ပြပြီး လိုင်းအသစ်ကို ရွှေ့ပါတယ်။', example: 'System.out.println("Hello");', exampleMM: '"Hello" ကို ပြပါမယ်။' }
+    ],
+    exam: [
+      { q: 'Java ကို ဘယ်သူ ဖန်တီးသလဲ?', options: ['Guido van Rossum', 'James Gosling', 'Dennis Ritchie', 'Brendan Eich'], correct: 1 },
+      { q: 'Java မှာ main method က ဘယ်လိုရေးသလဲ?', options: ['void main()', 'public static void main(String[] args)', 'static main()', 'main()'], correct: 1 },
+      { q: 'Java မှာ print ဖို့ ဘာသုံးသလဲ?', options: ['print()', 'System.out.println()', 'console.log()', 'echo'], correct: 1 },
+      { q: 'Java က ဘယ်လို language လဲ?', options: ['Interpreted', 'Compiled + Interpreted', 'Markup', 'Query'], correct: 1 },
+      { q: 'int က ဘာလဲ?', options: ['String', 'Integer', 'Boolean', 'Float'], correct: 1 },
+      { q: 'Java မှာ comment ရေးဖို့ ဘာသုံးသလဲ?', options: ['//', '#', '--', '%%'], correct: 0 },
+      { q: 'Class ကြေညာဖို့ ဘာသုံးသလဲ?', options: ['class', 'def', 'function', 'struct'], correct: 0 },
+      { q: 'Java ကို ဘယ်မှာ သုံးသလဲ?', options: ['Android apps', 'Web backend', 'Enterprise software', 'အားလုံး'], correct: 3 },
+      { q: 'String ကို ဘယ်လို ကြေညာသလဲ?', options: ['String name = "A"', 'string name = \'A\'', 'str name = "A"', 'name = "A"'], correct: 0 },
+      { q: 'Java မှာ OOP ပါဝင်သလား?', options: ['ပါဝင်တယ်', 'မပါဝင်ဘူး', 'တစ်ဝက်ပါ', 'မသိ'], correct: 0 }
+    ]
+  },
+
+  cs: {
+    name: 'Computer Science',
+    bookTitle: 'CS Fundamentals',
+    pages: [
+      { title: 'What Is Computer Science?', en: 'Computer Science is the study of computers, algorithms, and computational systems.', mm: 'Computer Science ဆိုတာ ကွန်ပျူတာ၊ algorithm နဲ့ တွက်ချက်မှုစနစ်တွေကို လေ့လာတဲ့ ပညာရပ်ပါ။', example: 'Study: algorithms, data, systems', exampleMM: 'လေ့လာ: algorithm, data, စနစ်များ' },
+      { title: 'History of Computing', en: 'From the abacus to modern AI, computing has evolved over thousands of years.', mm: 'အက်ဘာကပ်စ်ကနေ ခေတ်မီ AI အထိ ကွန်ပျူတာပညာဟာ နှစ်ထောင်ချီ ဆင့်ကဲပြောင်းလဲလာပါတယ်။', example: 'Abacus → ENIAC → AI', exampleMM: 'အက်ဘာကပ်စ် → ENIAC → AI' },
+      { title: 'Algorithms', en: 'An algorithm is a step-by-step procedure for solving a problem.', mm: 'Algorithm ဆိုတာ ပြဿနာတစ်ခုကို ဖြေရှင်းဖို့ အဆင့်ဆင့် လုပ်ငန်းစဉ်ပါ။', example: 'Sort: [3,1,2] → [1,2,3]', exampleMM: 'စီစဥ်ခြင်း: [3,1,2] → [1,2,3]' },
+      { title: 'Data Structures', en: 'Data structures organize and store data efficiently. Examples: arrays, lists, stacks, queues, trees.', mm: 'Data structure တွေက data တွေကို ထိရောက်စွာ စုစည်းသိမ်းဆည်းပါတယ်။ ဥပမာ: array, list, stack, queue, tree။', example: 'Array: [1,2,3]\nStack: LIFO', exampleMM: 'Array: [1,2,3]\nStack: LIFO' },
+      { title: 'Programming Languages', en: 'Languages like Python, Java, C++, and JavaScript allow humans to communicate with computers.', mm: 'Python, Java, C++, JavaScript စတဲ့ language တွေက လူသားတွေ ကွန်ပျူတာနဲ့ ဆက်သွယ်နိုင်အောင် ကူညီပါတယ်။', example: 'Python: easy\nC++: fast', exampleMM: 'Python: လွယ်\nC++: မြန်' },
+      { title: 'Computer Architecture', en: 'Architecture describes how a computer is built: CPU, memory, storage, and input/output.', mm: 'Architecture က ကွန်ပျူတာ ဘယ်လို တည်ဆောက်ထားလဲ ဖော်ပြပါတယ်: CPU၊ memory၊ storage၊ input/output။', example: 'CPU ↔ Memory ↔ Storage', exampleMM: 'CPU ↔ Memory ↔ Storage' },
+      { title: 'Operating Systems', en: 'An OS manages hardware and software resources. Examples: Windows, macOS, Linux.', mm: 'OS က ဟာ့ဒ်ဝဲနဲ့ ဆော့ဖ်ဝဲ အရင်းအမြစ်တွေကို စီမံပါတယ်။ ဥပမာ: Windows, macOS, Linux။', example: 'Windows, macOS, Linux', exampleMM: 'Windows, macOS, Linux' },
+      { title: 'Networks', en: 'Networks connect computers to share data. The internet is the largest network.', mm: 'Network တွေက ကွန်ပျူတာတွေကို ချိတ်ဆက်ပြီး data မျှဝေပါတယ်။ အင်တာနက်က အကြီးမားဆုံး network ပါ။', example: 'LAN, WAN, Internet', exampleMM: 'LAN, WAN, Internet' },
+      { title: 'Databases', en: 'Databases store and organize data for easy retrieval. Examples: MySQL, PostgreSQL, MongoDB.', mm: 'Database တွေက data တွေကို သိမ်းဆည်းစုစည်းပြီး လွယ်ကူစွာ ရှာဖွေနိုင်အောင် လုပ်ပါတယ်။ ဥပမာ: MySQL, PostgreSQL, MongoDB။', example: 'SQL: SELECT * FROM users', exampleMM: 'SQL: users table မှ အားလုံးရွေး' },
+      { title: 'Artificial Intelligence', en: 'AI is the simulation of human intelligence by machines. It includes machine learning and deep learning.', mm: 'AI ဆိုတာ စက်တွေက လူသားရဲ့ ဉာဏ်ရည်ကို အတုယူတာပါ။ Machine learning နဲ့ deep learning ပါဝင်ပါတယ်။', example: 'AI: chatbots, image recognition', exampleMM: 'AI: chatbot, ပုံအသိအမှတ်ပြု' }
+    ],
+    exam: [
+      { q: 'Computer Science ဆိုတာ ဘာလဲ?', options: ['ဂိမ်း', 'ကွန်ပျူတာနဲ့ algorithm လေ့လာ', 'ဓာတ်ပုံ', 'စာရိုက်'], correct: 1 },
+      { q: 'Algorithm ဆိုတာ ဘာလဲ?', options: ['Hardware', 'အဆင့်ဆင့် လုပ်ငန်းစဉ်', 'Software', 'Network'], correct: 1 },
+      { q: 'Data structure ဆိုတာ ဘာလဲ?', options: ['Data စုစည်းသိမ်းဆည်း', 'Hardware', 'Network', 'OS'], correct: 0 },
+      { q: 'OS ဆိုတာ ဘာလဲ?', options: ['Application', 'Operating System', 'Network', 'Database'], correct: 1 },
+      { q: 'အင်တာနက်ဆိုတာ ဘာလဲ?', options: ['Game', 'ကမ္ဘာ့ကွန်ရက်', 'Software', 'Hardware'], correct: 1 },
+      { q: 'Database ဆိုတာ ဘာလဲ?', options: ['Data သိမ်းဆည်းစုစည်း', 'ဂိမ်း', 'မော်နီတာ', 'ကီးဘုတ်'], correct: 0 },
+      { q: 'AI ဆိုတာ ဘာလဲ?', options: ['အတုဉာဏ်ရည်', 'ဂိမ်း', 'ဖုန်း', 'တီဗီ'], correct: 0 },
+      { q: 'Programming language ဆိုတာ ဘာလဲ?', options: ['ကွန်ပျူတာနဲ့ ဆက်သွယ်တဲ့ ဘာသာစကား', 'ဂိမ်း', 'Hardware', 'Network'], correct: 0 },
+      { q: 'CPU က ဘာလုပ်သလဲ?', options: ['သိမ်းဆည်း', 'ပရိုဆက်ဆာ', 'ပြသ', 'ချိတ်ဆက်'], correct: 1 },
+      { q: '1 byte = ?', options: ['4 bits', '8 bits', '16 bits', '32 bits'], correct: 1 }
+    ]
+  }
+};
+    let currentClass = null;
+    let currentPage = 0;
+    let readPages = {};
+    let passedClasses = {};
+
+    // Load progress
+    try {
+      readPages = JSON.parse(localStorage.getItem('hsuReadPages') || '{}');
+      passedClasses = JSON.parse(localStorage.getItem('hsuPassedClasses') || '{}');
+    } catch (e) { console.warn(e); }
+
+    function saveProgress() {
+      localStorage.setItem('hsuReadPages', JSON.stringify(readPages));
+      localStorage.setItem('hsuPassedClasses', JSON.stringify(passedClasses));
+    }
+
+    function openInterior(building) {
+      if (building.key === 'cafe') {
+        showCafeInterior();
+        return;
+      }
+      if (!CLASSES[building.key]) return;
+      currentClass = building.key;
+      currentPage = readPages[building.key] || 0;
+      showClassroom();
+    }
+
+    function closeInterior() {
+      interiorOverlay.classList.remove('open');
+      interiorOverlay.innerHTML = '';
+      currentClass = null;
+    }
+
+    function showClassroom() {
+      const cls = CLASSES[currentClass];
+      const pagesRead = readPages[currentClass] || 0;
+      const isPassed = passedClasses[currentClass];
+
+      if (isPassed) {
+        showPassedScreen();
+        return;
+      }
+
+      if (currentPage >= cls.pages.length) {
+        showExamIntro();
+        return;
+      }
+
+      const page = cls.pages[currentPage];
+      interiorOverlay.classList.add('open');
+      interiorOverlay.innerHTML = `
+        <div class="interior-content">
+          <div class="interior-header">
+            <h1>${cls.name}</h1>
+            <button onclick="window.closeInterior()">✕ Close</button>
+          </div>
+          <p style="color: #94a3b8; margin-bottom: 16px;">Page ${currentPage + 1} / ${cls.pages.length} — ${pagesRead} read</p>
+          <div class="book-page">
+            <h3>${page.title}</h3>
+            <p class="en">🇬🇧 ${page.en}</p>
+            <p class="mm">🇲🇲 ${page.mm}</p>
+            <div class="example"><code>${page.example}</code><p style="color: #94a3b8; margin: 8px 0 0 0; font-size: 14px;">${page.exampleMM}</p></div>
+          </div>
+          <div class="interior-nav">
+            <button onclick="window.prevPage()" ${currentPage === 0 ? 'disabled' : ''}>← Prev</button>
+            <button class="primary" onclick="window.nextPage()">Next →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.nextPage = function() {
+      const cls = CLASSES[currentClass];
+      if (currentPage < cls.pages.length - 1) {
+        currentPage++;
+        if (currentPage >= (readPages[currentClass] || 0)) {
+          readPages[currentClass] = currentPage;
+          saveProgress();
+        }
+        showClassroom();
+      } else {
+        readPages[currentClass] = cls.pages.length;
+        saveProgress();
+        showExamIntro();
+      }
+    };
+
+    window.prevPage = function() {
+      if (currentPage > 0) {
+        currentPage--;
+        showClassroom();
+      }
+    };
+
+    window.closeInterior = closeInterior;
+
+    // ---------- Exam System (100 marks, 90 pass) ----------
+  // ---------- Exam System (50 questions × 2 marks = 100, 90 to pass) ----------
+let examState = null;
+
+function showExamIntro() {
+  const cls = CLASSES[currentClass];
+  const totalQ = cls.exam.length;
+  const marksPerQ = 100 / totalQ;
+  interiorOverlay.innerHTML = `
+    <div class="interior-content">
+      <div class="interior-header">
+        <h1>${cls.name} — Exam</h1>
+        <button onclick="window.closeInterior()">✕ Close</button>
+      </div>
+      <div class="book-page">
+        <h3>📝 Ready for the exam?</h3>
+        <p class="en">You have read all ${cls.pages.length} pages. The exam has <strong>${totalQ} questions</strong> worth <strong>${marksPerQ} marks each</strong> (total 100). You need <strong>90 or higher</strong> to pass.</p>
+        <p class="mm">စာမျက်နှာ ${cls.pages.length} ခုလုံး ဖတ်ပြီးပါပြီ။ စာမေးပွဲမှာ မေးခွန်း <strong>${totalQ} ပုဒ်</strong> ရှိပြီး တစ်ပုဒ်ကို <strong>${marksPerQ} မှတ်</strong> ဖြစ်ပါတယ် (စုစုပေါင်း ၁၀၀ မှတ်)။ <strong>၉၀ မှတ်အထက်</strong> ရမှ အောင်မြင်ပါမယ်။</p>
+      </div>
+      <div class="interior-nav">
+        <button class="primary" onclick="window.startExam()">📝 Start Exam</button>
+      </div>
+    </div>
+  `;
+}
+
+window.startExam = function() {
+  const cls = CLASSES[currentClass];
+  // Shuffle questions for variety
+  const shuffled = [...cls.exam].sort(() => Math.random() - 0.5);
+  examState = { questions: shuffled, q: 0, correct: 0, total: cls.exam.length };
+  showExamQuestion();
+};
+
+function showExamQuestion() {
+  const cls = CLASSES[currentClass];
+  if (examState.q >= examState.questions.length) {
+    finishExam();
+    return;
+  }
+  const q = examState.questions[examState.q];
+  const marks = 100 / examState.total;
+  interiorOverlay.innerHTML = `
+    <div class="interior-content">
+      <div class="interior-header">
+        <h1>${cls.name} — Exam</h1>
+        <button onclick="window.closeInterior()">✕ Close</button>
+      </div>
+      <p style="color: #94a3b8;">Question ${examState.q + 1} / ${examState.total} (${marks} marks each)</p>
+      <div class="exam-question">
+        <p style="font-size: 18px; margin-bottom: 16px;">${q.q}</p>
+        ${q.options.map((opt, i) => `<button class="exam-option" onclick="window.answerExam(${i})">${String.fromCharCode(65+i)}. ${opt}</button>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+window.answerExam = function(idx) {
+  const q = examState.questions[examState.q];
+  const isCorrect = idx === q.correct;
+  if (isCorrect) examState.correct++;
+
+  const btns = interiorOverlay.querySelectorAll('.exam-option');
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.correct) btn.classList.add('correct');
+    else if (i === idx) btn.classList.add('wrong');
+  });
+
+  setTimeout(() => {
+    examState.q++;
+    showExamQuestion();
+  }, 800);
+};
+
+function finishExam() {
+  const cls = CLASSES[currentClass];
+  const totalQ = examState.total;
+  const score = Math.round((examState.correct / totalQ) * 100);
+  const passed = score >= 90;
+
+  if (passed) {
+    passedClasses[currentClass] = score;
+    saveProgress();
+  }
+
+  interiorOverlay.innerHTML = `
+    <div class="interior-content">
+      <div class="interior-header">
+        <h1>${cls.name} — Result</h1>
+        <button onclick="window.closeInterior()">✕ Close</button>
+      </div>
+      <div class="book-page" style="text-align: center;">
+        <h2 style="color: ${passed ? '#10b981' : '#ef4444'};">${passed ? '🎉 Passed!' : '📚 Not quite'}</h2>
+        <p style="font-size: 48px; font-weight: bold; color: #14b8a6;">${score} / 100</p>
+        <p style="color: #94a3b8;">${examState.correct} out of ${totalQ} correct</p>
+        <p class="en">${passed ? 'You earned a certificate!' : 'You need 90 or higher. Try again!'}</p>
+        <p class="mm">${passed ? 'Certificate ရရှိပါပြီ!' : '၉၀ မှ အောင်မြင်ပါတယ်။ ထပ်ကြိုးစားပါ!'}</p>
+        ${passed ? `
+          <div class="certificate">
+            <h2>🏆 Certificate of Completion</h2>
+            <p style="color: #fde68a;">This certifies that</p>
+            <p class="name">${localStorage.getItem('hsuName') || 'Student'}</p>
+            <p style="color: #fde68a;">has completed</p>
+            <p class="class-name">${cls.name}</p>
+            <p style="color: #fde68a; margin-top: 16px;">with a score of ${score}/100</p>
+            <p style="color: #fde68a; font-size: 12px; margin-top: 8px;">Hsu Academic Boost University</p>
+          </div>
+        ` : ''}
+        <div class="interior-nav" style="margin-top: 20px;">
+          <button onclick="window.closeInterior()">← Back to Campus</button>
+          ${!passed ? `<button class="primary" onclick="window.startExam()">🔄 Retry</button>` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+// ---------- Network ----------
+const socket = io({ autoConnect: false });
+const statusEl = document.getElementById('status');
+const log = document.getElementById('log');
+const chatInput = document.getElementById('chatInput');
+const infoPanel = document.getElementById('info');
+const interiorOverlay = document.getElementById('interiorOverlay');
+const buildingLabels = document.getElementById('buildingLabels');
+
+// ---------- Login ----------
+window.startGame = function () {
+  const name = document.getElementById('loginName').value.trim();
+  if (!name) {
+    alert('နာမည် ထည့်ပါ');
+    return;
+  }
+  localStorage.setItem('hsuName', name);
+  document.getElementById('loginScreen').style.display = 'none';
+  socket.connect();
+};
+
+// ---------- Socket Events ----------
+socket.on('connect', () => {
+  statusEl.textContent = 'online';
+  socket.emit('join', {
+    name: localStorage.getItem('hsuName') || 'Student',
+    hair: localStorage.getItem('hsuHair') || 'black',
+    glasses: true,
+  });
+});
+
+socket.on('disconnect', () => {
+  statusEl.textContent = 'offline';
+});
+
+socket.on('welcome', ({ me: data, players }) => {
+  myMesh = makeAvatar(data);
+  scene.add(myMesh);
+  players.forEach(addRemote);
+});
+
+socket.on('player_joined', addRemote);
+socket.on('player_left', removeRemote);
+socket.on('player_moved', ({ id, x, z, ry }) => {
+  const o = others.get(id);
+  if (o) Object.assign(o, { tx: x, tz: z, tr: ry });
+});
+socket.on('chat', ({ from, text }) => addChat(from, text));
+    function showPassedScreen() {
+      const cls = CLASSES[currentClass];
+      const score = passedClasses[currentClass];
+      interiorOverlay.classList.add('open');
+      interiorOverlay.innerHTML = `
+        <div class="interior-content">
+          <div class="interior-header">
+            <h1>${cls.name}</h1>
+            <button onclick="window.closeInterior()">✕ Close</button>
+          </div>
+          <div class="certificate">
+            <h2>🏆 Certificate of Completion</h2>
+            <p style="color: #fde68a;">This certifies that</p>
+            <p class="name">${localStorage.getItem('hsuName') || 'Student'}</p>
+            <p style="color: #fde68a;">has completed</p>
+            <p class="class-name">${cls.name}</p>
+            <p style="color: #fde68a; margin-top: 16px;">with a score of ${score}/100</p>
+            <p style="color: #fde68a; font-size: 12px; margin-top: 8px;">Hsu Academic Boost University</p>
+          </div>
+          <div class="interior-nav" style="margin-top: 20px;">
+            <button onclick="window.closeInterior()">← Back to Campus</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function showCafeInterior() {
+      interiorOverlay.classList.add('open');
+      interiorOverlay.innerHTML = `
+        <div class="interior-content">
+          <div class="interior-header">
+            <h1>☕ Cafe</h1>
+            <button onclick="window.closeInterior()">✕ Close</button>
+          </div>
+          <div class="book-page" style="text-align: center;">
+            <p style="font-size: 64px; margin: 20px 0;">☕</p>
+            <h2 style="color: #14b8a6;">Welcome to the Cafe!</h2>
+            <p class="en">Chat with other students here.</p>
+            <p class="mm">ဒီမှာ ကျောင်းသားတွေနဲ့ စကားပြောနိုင်ပါတယ်။</p>
+            <p style="color: #94a3b8; font-size: 14px; margin-top: 20px;">Use the chat box at the bottom left to talk.</p>
+          </div>
+          <div class="interior-nav">
+            <button onclick="window.closeInterior()">← Back to Campus</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- Info panel ----------
+    function showInfo(b) {
+      infoPanel.replaceChildren();
+      const h = document.createElement('h2');
+      h.textContent = b.name;
+      const en = document.createElement('p');
+      en.textContent = b.info;
+      const my = document.createElement('p');
+      my.className = 'my';
+      my.textContent = b.my;
+      const btn = document.createElement('button');
+      btn.textContent = 'Enter →';
+      btn.onclick = () => {
+        infoPanel.classList.remove('open');
+        openInterior(b);
+      };
+      infoPanel.append(h, en, my, btn);
+      infoPanel.classList.add('open');
+    }
+
+    // ---------- Chat ----------
+    function addChat(name, text) {
+      const line = document.createElement('div');
+      line.textContent = `${name}: ${text}`;
+      log.appendChild(line);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    chatInput.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Enter' && chatInput.value.trim()) {
+        socket.emit('chat', chatInput.value);
+        chatInput.value = '';
+      }
+    });
+
+    // ---------- Input ----------
+    addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      keys[e.code] = true;
+      if (e.code === 'KeyE') {
+        const b = nearbyBuilding();
+        if (b) openInterior(b);
+      }
+      if (e.code === 'Escape') {
+        infoPanel.classList.remove('open');
+        closeInterior();
+      }
+    });
+    addEventListener('keyup', (e) => { keys[e.code] = false; });
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    // ---------- Socket events ----------
+    socket.on('connect', () => {
+      statusEl.textContent = 'online';
+      const name = localStorage.getItem('hsuName') || prompt('Enter your name') || 'Student';
+      localStorage.setItem('hsuName', name);
+      socket.emit('join', { name, hair: localStorage.getItem('hsuHair') || 'black', glasses: true });
+    });
+
+    socket.on('disconnect', () => { statusEl.textContent = 'offline'; });
+
+    socket.on('welcome', ({ me: data, players }) => {
+      myMesh = makeAvatar(data);
+      scene.add(myMesh);
+      players.forEach(addRemote);
+    });
+
+    socket.on('player_joined', addRemote);
+    socket.on('player_left', removeRemote);
+    socket.on('player_moved', ({ id, x, z, ry }) => {
+      const o = others.get(id);
+      if (o) Object.assign(o, { tx: x, tz: z, tr: ry });
+    });
+    socket.on('chat', ({ from, text }) => addChat(from, text));
+
+    // ---------- Main loop ----------
+    let lastSent = 0;
+    let lastFrame = performance.now();
+
+    function updateBuildingLabels() {
+      const w = innerWidth, h = innerHeight;
+      for (const { el, building } of buildingLabelEls) {
+        const v = new THREE.Vector3(building.x, 6, building.z);
+        v.project(camera);
+        if (v.z > 1) {
+          el.style.display = 'none';
+          continue;
+        }
+        const x = (v.x * 0.5 + 0.5) * w;
+        const y = (-v.y * 0.5 + 0.5) * h;
+        el.style.display = 'block';
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+      }
+    }
+
+    function frame(now) {
+      const dt = Math.min((now - lastFrame) / 1000, 0.05);
+      lastFrame = now;
+
+      if (!interiorOverlay.classList.contains('open')) {
+        moveLocal(dt);
+      }
+      if (now - lastSent > 100 && socket.connected) {
+        lastSent = now;
+        socket.emit('move', { x: me.x, z: me.z, ry: me.ry });
+      }
+
+      for (const o of others.values()) {
+        o.mesh.position.x += (o.tx - o.mesh.position.x) * 0.2;
+        o.mesh.position.z += (o.tz - o.mesh.position.z) * 0.2;
+        o.mesh.rotation.y = o.tr;
+      }
+
+      camera.position.set(me.x, 4, me.z + 7);
+      camera.lookAt(me.x, 1.5, me.z);
+
+      const b = nearbyBuilding();
+      const prompt = document.getElementById('prompt');
+      if (b && !interiorOverlay.classList.contains('open')) {
+        prompt.style.display = 'block';
+        prompt.textContent = `Press E to enter ${b.name}`;
+      } else {
+        prompt.style.display = 'none';
+      }
+
+      updateBuildingLabels();
+      renderer.render(scene, camera);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

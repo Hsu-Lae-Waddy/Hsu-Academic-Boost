@@ -1,0 +1,27 @@
+{
+  "name": "hab-recovered",
+  "version": "1.0.0",
+  "description": "<img width=\"1016\" height=\"549\" alt=\"image\" src=\"https://github.com/user-attachments/assets/6a35de2b-32fb-4de5-aad8-97e8503e90bc\" /> <img width=\"1012\" height=\"546\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f9272e66-c35e-44f0-b3ea-bee647eb17c2\" />",
+  "main": "javascript.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hsu-Lae-Waddy/Hsu-Academic-Boost.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Hsu-Lae-Waddy/Hsu-Academic-Boost/issues"
+  },
+  "homepage": "https://github.com/Hsu-Lae-Waddy/Hsu-Academic-Boost#readme",
+  "type": "module",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "socket.io": "^4.8.4",
+    "ws": "^8.23.2"
+  }
+}
