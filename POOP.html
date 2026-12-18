@@ -477,7 +477,7 @@ Method = ⚙️ Action</div>
 {
   title: "🔴 Classes & Objects",
   content: `
-    <h2>🔴 Python Classes & Objects</h2>
+    <h2> Python Classes & Objects</h2>
 
    <h3>📐 What is a Class?</h3>
 
@@ -492,23 +492,19 @@ Method = ⚙️ Action</div>
   and student ID. The actual cards created from that design are the objects.
 </p>
 
-<div style="text-align: center; margin: 20px 0;">
-  <img 
+<div style="text-align: center; margin: 20px 0;"><img 
     src="assests/MIT/IDStudentexamplecla.png"
     alt="Class and Object illustration"
     style="width: 100%; max-width: 500px; border-radius: 12px;"
-  > <p style="font-size: 13px; color: #888;">A class is a blueprint, and objects are created from that blueprint. </p>
-</div>
+  > <p style="font-size: 13px; color: #888;">A class is a blueprint, and objects are created from that blueprint. </p></div>
 
 <p>
   Just like a card design can be used to create many student ID cards,
   one class can be used to create many objects.
 </p>
 
-<div class="code-block">
-class Student:
-    pass
-</div>
+<div class="code-block">class Student:
+    pass</div>
 
 <p>
   Here, <code>Student</code> is a class.
@@ -758,12 +754,10 @@ Method = ⚙️ Action the object can perform</div>
       For example:
     </p>
 
-    <div class="code-block">
-class Dog:
+    <div class="code-block">class Dog:
     ...
 
-dog1 = Dog()
-    </div>
+dog1 = Dog()</div>
 
     <ul>
       <li>🐕 <code>Dog</code> → Class</li>
@@ -2313,8 +2307,7 @@ Object
 │                     │
 │ Methods ⚙️          │
 │ What the object DOES│
-└─────────────────────┘
-</div>
+└─────────────────────┘</div>
 
     <p>
       For example:
@@ -2758,11 +2751,9 @@ print(student1.age)</div>
 
     <h3>📚 Summary</h3>
 
-    <div class="code-block">
-@classmethod
+    <div class="code-block">@classmethod
 def method_name(cls):
-    ...
-    </div>
+    ...</div>
 
     <table>
       <tr>
@@ -3864,6 +3855,419 @@ Final Age: 16 </div>
     </p>
   `
 },
+{
+  title: "⭕ Public, Protected & Private Attributes",
+  content: `
+    <h2>Public, Protected & Private Attributes in Python</h2>
+
+    <h3>1. What Are Access Levels?</h3>
+    <p>In Python, attributes can be written in different ways to communicate how they should be accessed.</p>
+
+    <p>These conventions help programmers organize and protect data inside a class.</p>
+
+    <p>Python commonly uses three naming styles:</p>
+    <ul>
+      <li><strong>Public:</strong> Can be accessed from anywhere.</li>
+      <li><strong>Protected:</strong> Intended for use inside the class and its subclasses.</li>
+      <li><strong>Private:</strong> Intended for use inside the class itself.</li>
+    </ul>
+
+    <h3>2. Public Attributes</h3>
+    <p>A <strong>public attribute</strong> has no underscore before its name. It can be accessed from outside the class.</p>
+
+    <div class="code-block">class Student:
+    def __init__(self):
+        self.name = "Alice"
+
+
+student1 = Student()
+
+print(student1.name)</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Alice</div>
+
+    <p><code>name</code> is public because it does not begin with an underscore.</p>
+
+    <h3>3. Protected Attributes</h3>
+    <p>A <strong>protected attribute</strong> begins with one underscore (<code>_</code>).</p>
+
+    <p>It communicates that the attribute is intended for internal use or use by subclasses. However, Python does not strictly prevent outside access.</p>
+
+    <div class="code-block">class Student:
+    def __init__(self):
+        self._grade = 90
+
+
+student1 = Student()
+
+print(student1._grade)</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">90</div>
+
+    <p>The code works, but programmers should respect the underscore convention and avoid accessing protected attributes directly unless there is a good reason.</p>
+
+    <h3>4. Private Attributes</h3>
+    <p>A <strong>private attribute</strong> begins with two underscores (<code>__</code>).</p>
+
+    <p>Python applies a feature called <strong>name mangling</strong>, which changes the internal attribute name to include the class name.</p>
+
+    <div class="code-block">class Student:
+    def __init__(self):
+        self.__password = "abc123"
+
+
+student1 = Student()
+
+print(student1.__password) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">AttributeError: 'Student' object has no attribute '__password' </div>
+
+    <p>Why? Because Python changes the internal name of <code>__password</code> to <code>_Student__password</code>.</p>
+
+    <p>For example, this can access the mangled name:</p>
+
+    <div class="code-block">print(student1._Student__password) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">abc123</div>
+
+    <p><strong>Important:</strong> Double underscores do not provide complete security. Name mangling mainly helps prevent accidental access and naming conflicts.</p>
+
+    <h3>5. Comparison Table</h3>
+    <table>
+      <tr>
+        <th>Type</th>
+        <th>Syntax</th>
+        <th>Meaning</th>
+      </tr>
+      <tr>
+        <td>Public</td>
+        <td><code>name</code></td>
+        <td>Normal external access is allowed.</td>
+      </tr>
+      <tr>
+        <td>Protected</td>
+        <td><code>_name</code></td>
+        <td>Internal-use convention.</td>
+      </tr>
+      <tr>
+        <td>Private</td>
+        <td><code>__name</code></td>
+        <td>Name mangling helps avoid accidental access.</td>
+      </tr>
+    </table>
+
+    <h3>6. Real-Life Example: Bank Account</h3>
+    <p>Imagine a bank account. The account holder's name can be public, while the balance and PIN should be handled carefully.</p>
+
+    <div class="code-block">class BankAccount:
+    def __init__(self, name, balance, pin):
+        self.name = name
+        self._account_type = "Savings"
+        self.__balance = balance
+        self.__pin = pin
+
+    def show_balance(self):
+        print("Balance:", self.__balance)
+
+
+account = BankAccount("Alice", 5000, 1234)
+
+print(account.name)
+print(account._account_type)
+account.show_balance()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Alice
+Savings
+Balance: 5000 </div>
+
+    <p>Notice that the class uses its own method to display the private balance.</p>
+
+    <h3>7. How Do They Relate to Encapsulation?</h3>
+    <p>These naming conventions help us organize access to attributes. They are commonly used when applying <strong>encapsulation</strong>.</p>
+
+    <ul>
+      <li>Public attributes are openly accessible.</li>
+      <li>Protected attributes communicate internal-use intentions.</li>
+      <li>Private attributes use name mangling to reduce accidental access.</li>
+    </ul>
+
+    <h3>8. Practice Exercises</h3>
+    <p><strong>Exercise 1: Employee</strong></p>
+    <p>Create an Employee class with:</p>
+    <ul>
+      <li>Public attribute: <code>name</code></li>
+      <li>Protected attribute: <code>_department</code></li>
+      <li>Private attribute: <code>__salary</code></li>
+    </ul>
+
+    <p><strong>Exercise 2: Student</strong></p>
+    <p>Create a Student class with a public name and private password. Try accessing both attributes from outside the class. Observe the difference.</p>
+
+    <h3>9. Knowledge Check</h3>
+    <ol>
+      <li>Which attribute starts with no underscore?</li>
+      <li>What does one underscore mean in Python?</li>
+      <li>What happens when we use two underscores?</li>
+      <li>What is name mangling?</li>
+      <li>Does Python provide completely secure private attributes?</li>
+    </ol>
+
+    <h3>10. Summary</h3>
+    <ul>
+      <li><code>name</code> = Public.</li>
+      <li><code>_name</code> = Protected convention.</li>
+      <li><code>__name</code> = Private-style attribute using name mangling.</li>
+      <li>Python does not enforce strict private access like some other languages.</li>
+      <li>These conventions help us write organized, maintainable OOP code.</li>
+    </ul>
+  `
+},{
+  title: "⭕ Getters and Setters",
+  content: `
+    <h2>Getters and Setters in Python</h2>
+
+    <h3>1. What Are Getters and Setters?</h3>
+    <p><strong>Getters</strong> and <strong>setters</strong> are methods used to read and update an object's attributes in a controlled way.</p>
+
+    <ul>
+      <li><strong>Getter:</strong> Gets or returns an attribute's value.</li>
+      <li><strong>Setter:</strong> Sets or updates an attribute's value.</li>
+    </ul>
+
+    <p>Imagine a student has an age. We want to read the age, but we do not want anyone to change it to an invalid value such as -5.</p>
+
+    <h3>2. Why Do We Need Getters and Setters?</h3>
+    <p>Consider this example without a setter:</p>
+
+    <div class="code-block">class Student:
+    def __init__(self, age):
+        self.age = age
+
+
+student1 = Student(15)
+
+student1.age = -5
+
+print(student1.age) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">-5  </div>
+
+    <p>This is a problem because a student's age should not be negative.</p>
+
+    <p>We can use a setter to validate the value before updating it.</p>
+
+    <h3>3. Creating a Getter</h3>
+    <p>A getter is a method that returns an attribute's value.</p>
+
+    <div class="code-block">class Student:
+    def __init__(self, age):
+        self.__age = age
+
+    def get_age(self):
+        return self.__age
+
+
+student1 = Student(15)
+
+print(student1.get_age()) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">15</div>
+
+    <p><code>get_age()</code> returns the private attribute <code>__age</code>.</p>
+
+    <h3>4. Creating a Setter</h3>
+    <p>A setter is a method that changes an attribute's value. It can check whether the new value is valid.</p>
+
+    <div class="code-block">class Student:
+    def __init__(self, age):
+        self.__age = age
+
+    def get_age(self):
+        return self.__age
+
+    def set_age(self, new_age):
+        if new_age > 0:
+            self.__age = new_age
+        else:
+            print("Invalid age!")
+
+
+student1 = Student(15)
+
+student1.set_age(16)
+print(student1.get_age())
+
+student1.set_age(-5)
+print(student1.get_age()) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">16
+Invalid age!
+16  </div>
+
+    <h3>5. Understanding the Code</h3>
+    <ul>
+      <li><code>__age</code> stores the private-style attribute.</li>
+      <li><code>get_age()</code> returns the current age.</li>
+      <li><code>set_age(new_age)</code> receives a new value.</li>
+      <li><code>if new_age > 0</code> checks whether the age is valid.</li>
+      <li>If the value is valid, the attribute is updated.</li>
+      <li>If the value is invalid, the old value remains unchanged.</li>
+    </ul>
+
+    <h3>6. Using @property in Python</h3>
+    <p>Python provides a convenient way to create getters and setters using <code>@property</code>.</p>
+
+    <p>Instead of writing <code>get_age()</code> and <code>set_age()</code>, we can access and update the attribute using normal attribute syntax.</p>
+
+    <div class="code-block">class Student:
+    def __init__(self, age):
+        self.__age = age
+
+    @property
+    def age(self):
+        return self.__age
+
+    @age.setter
+    def age(self, new_age):
+        if new_age > 0:
+            self.__age = new_age
+        else:
+            print("Invalid age!")
+
+
+student1 = Student(15)
+
+print(student1.age)
+
+student1.age = 16
+print(student1.age)
+
+student1.age = -5
+print(student1.age) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">15
+16
+Invalid age!
+16 </div>
+
+    <h3>7. Understanding @property and @age.setter</h3>
+    <ul>
+      <li><code>@property</code> makes the method behave like a readable attribute.</li>
+      <li><code>def age(self)</code> is the getter.</li>
+      <li><code>@age.setter</code> defines what happens when we assign a new value to <code>age</code>.</li>
+      <li><code>student1.age = 16</code> automatically calls the setter.</li>
+      <li><code>print(student1.age)</code> automatically calls the getter.</li>
+    </ul>
+
+    <p><strong>Important:</strong> Inside the setter, we update <code>self.__age</code>, not <code>self.age</code>. Assigning to <code>self.age</code> would call the setter again and cause infinite recursion.</p>
+
+    <h3>8. Another Example: Bank Account</h3>
+    <p>We can use a setter to prevent a bank balance from becoming negative.</p>
+
+    <div class="code-block">class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance
+
+    @property
+    def balance(self):
+        return self.__balance
+
+    @balance.setter
+    def balance(self, amount):
+        if amount >= 0:
+            self.__balance = amount
+        else:
+            print("Balance cannot be negative!")
+
+
+account = BankAccount(5000)
+
+print(account.balance)
+
+account.balance = 8000
+print(account.balance)
+
+account.balance = -1000
+print(account.balance) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+5000
+8000
+Balance cannot be negative!
+8000 </div>
+
+    <h3>9. Getter vs Setter</h3>
+    <table>
+      <tr>
+        <th>Getter</th>
+        <th>Setter</th>
+      </tr>
+      <tr>
+        <td>Reads a value.</td>
+        <td>Changes a value.</td>
+      </tr>
+      <tr>
+        <td>Uses <code>@property</code>.</td>
+        <td>Uses <code>@attribute.setter</code>.</td>
+      </tr>
+      <tr>
+        <td>Usually returns data.</td>
+        <td>Can validate new data.</td>
+      </tr>
+      <tr>
+        <td>Example: <code>student.age</code></td>
+        <td>Example: <code>student.age = 16</code></td>
+      </tr>
+    </table>
+
+    <h3>10. Practice Exercises</h3>
+    <p><strong>Exercise 1: Product Price</strong></p>
+    <ul>
+      <li>Create a Product class.</li>
+      <li>Store a private-style attribute called <code>__price</code>.</li>
+      <li>Create a getter using <code>@property</code>.</li>
+      <li>Create a setter that accepts only prices greater than or equal to zero.</li>
+    </ul>
+
+    <p><strong>Exercise 2: Student Marks</strong></p>
+    <ul>
+      <li>Create a Student class.</li>
+      <li>Store a private-style attribute called <code>__marks</code>.</li>
+      <li>Allow marks between 0 and 100 only.</li>
+      <li>Print an error message if the marks are outside the range.</li>
+    </ul>
+
+    <h3>11. Knowledge Check</h3>
+    <ol>
+      <li>What is the purpose of a getter?</li>
+      <li>What is the purpose of a setter?</li>
+      <li>Why do we use validation in setters?</li>
+      <li>What does <code>@property</code> do?</li>
+      <li>What does <code>@age.setter</code> do?</li>
+      <li>Why should we update <code>self.__age</code> instead of <code>self.age</code> inside the setter?</li>
+    </ol>
+
+    <h3>12. Summary</h3>
+    <ul>
+      <li>Getters read attribute values.</li>
+      <li>Setters update attribute values.</li>
+      <li>Setters can validate data before changing it.</li>
+      <li><code>@property</code> creates a convenient getter.</li>
+      <li><code>@attribute.setter</code> creates a setter.</li>
+      <li>Getters and setters are useful tools for implementing encapsulation.</li>
+    </ul>
+  `
+},
 
 ,{
   title: "🔴 Inheritance",
@@ -4579,9 +4983,772 @@ The cat says: Meow!</div>
     </p>
   `
 },{
+  title: "⭕ Parent Class & Child Class",
+  content: `
+    <h2>Parent Class & Child Class in Python</h2>
+
+    <h3>1. What Are Parent Class and Child Class?</h3>
+    <p>In Python, <strong>Inheritance</strong> allows one class to receive attributes and methods from another class.</p>
+
+    <ul>
+      <li><strong>Parent Class:</strong> The class whose attributes and methods are inherited.</li>
+      <li><strong>Child Class:</strong> The class that inherits attributes and methods from the parent class.</li>
+    </ul>
+
+    <p>Think about a family. A child may inherit certain characteristics from their parents. Similarly, a child class can inherit features from a parent class.</p>
+
+    <h3>2. Basic Syntax</h3>
+    <div class="code-block">class Parent:
+    # Parent class code
+    pass
+
+
+class Child(Parent):
+    # Child class code
+    pass</div>
+
+    <p><strong>Important:</strong> The parent class name is written inside the parentheses of the child class.</p>
+
+    <h3>3. Simple Example: Animal and Dog</h3>
+    <div class="code-block">class Animal:
+    def eat(self):
+        print("This animal eats food.")
+
+
+class Dog(Animal):
+    def bark(self):
+        print("The dog barks!")
+
+
+my_dog = Dog()
+
+my_dog.eat()
+my_dog.bark() </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">This animal eats food.
+The dog barks!  </div>
+
+    <h3>4. Understanding the Code</h3>
+    <ul>
+      <li><code>Animal</code> is the parent class.</li>
+      <li><code>Dog</code> is the child class.</li>
+      <li><code>class Dog(Animal)</code> means Dog inherits from Animal.</li>
+      <li><code>eat()</code> belongs to the parent class.</li>
+      <li><code>bark()</code> belongs to the child class.</li>
+      <li>The Dog object can use both methods.</li>
+    </ul>
+
+    <h3>5. Another Example: Person and Teacher</h3>
+    <p>A Teacher is a type of Person. Therefore, Teacher can inherit common features from Person.</p>
+
+    <div class="code-block">class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def introduce(self):
+        print("My name is", self.name)
+        print("I am", self.age, "years old.")
+
+
+class Teacher(Person):
+    def teach(self):
+        print(self.name, "is teaching ICT.")
+
+
+teacher1 = Teacher("Alice", 25)
+
+teacher1.introduce()
+teacher1.teach()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">My name is Alice
+I am 25 years old.
+Alice is teaching ICT. </div>
+
+    <h3>6. What Can a Child Class Inherit?</h3>
+    <p>A child class can inherit:</p>
+    <ul>
+      <li>Attributes from the parent class.</li>
+      <li>Methods from the parent class.</li>
+      <li>Initialization behavior from the parent class, when inherited or explicitly invoked.</li>
+    </ul>
+
+    <h3>7. Parent Class vs Child Class</h3>
+    <table>
+      <tr>
+        <th>Parent Class</th>
+        <th>Child Class</th>
+      </tr>
+      <tr>
+        <td>Provides common features.</td>
+        <td>Receives inherited features.</td>
+      </tr>
+      <tr>
+        <td>Can be used independently.</td>
+        <td>Can add its own features.</td>
+      </tr>
+      <tr>
+        <td>Example: Animal</td>
+        <td>Example: Dog</td>
+      </tr>
+    </table>
+
+    <h3>8. Why Do We Use Inheritance?</h3>
+    <ul>
+      <li><strong>Code Reusability:</strong> Avoid writing the same code repeatedly.</li>
+      <li><strong>Organization:</strong> Group related classes together.</li>
+      <li><strong>Maintainability:</strong> Update shared behavior in one place.</li>
+      <li><strong>Extensibility:</strong> Add specialized features to child classes.</li>
+    </ul>
+
+    <h3>9. Practice Exercises</h3>
+    <p><strong>Exercise 1: Vehicle and Car</strong></p>
+    <ul>
+      <li>Create a parent class called Vehicle.</li>
+      <li>Add a method called <code>start()</code>.</li>
+      <li>Create a child class called Car.</li>
+      <li>Add a method called <code>drive()</code>.</li>
+      <li>Create a Car object and call both methods.</li>
+    </ul>
+
+    <p><strong>Exercise 2: School System</strong></p>
+    <ul>
+      <li>Create a Person parent class with name and age.</li>
+      <li>Create Student and Teacher child classes.</li>
+      <li>Give Student a <code>study()</code> method.</li>
+      <li>Give Teacher a <code>teach()</code> method.</li>
+    </ul>
+
+    <h3>10. Knowledge Check</h3>
+    <ol>
+      <li>What is a parent class?</li>
+      <li>What is a child class?</li>
+      <li>Which syntax is used to inherit from a parent class?</li>
+      <li>Can a child class have its own methods?</li>
+      <li>What is one advantage of inheritance?</li>
+    </ol>
+
+    <h3>11. Summary</h3>
+    <ul>
+      <li>A parent class provides common features.</li>
+      <li>A child class inherits from a parent class.</li>
+      <li>Inheritance supports code reuse.</li>
+      <li>A child class can add its own attributes and methods.</li>
+    </ul>
+  `
+},{
+  title: "⭕ Method Overriding",
+  content: `
+    <h2> Method Overriding in Python</h2>
+
+    <h3>1. What Is Method Overriding?</h3>
+    <p><strong>Method Overriding</strong> happens when a child class provides its own version of a method that already exists in its parent class.</p>
+
+    <p>In simple words, the child class changes the inherited method's behavior.</p>
+
+    <h3>2. Real-Life Example</h3>
+    <p>Imagine that every animal makes a sound.</p>
+    <ul>
+      <li>A general Animal makes a general sound.</li>
+      <li>A Dog barks.</li>
+      <li>A Cat meows.</li>
+    </ul>
+
+    <p>All animals have a <code>make_sound()</code> method, but each child class can provide a different implementation.</p>
+
+    <h3>3. Basic Example</h3>
+    <div class="code-block">class Animal:
+    def make_sound(self):
+        print("An animal makes a sound.")
+
+
+class Dog(Animal):
+    def make_sound(self):
+        print("Dog says: Woof!")
+
+
+my_dog = Dog()
+my_dog.make_sound()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Dog says: Woof! </div>
+
+    <h3>4. Understanding the Code</h3>
+    <ul>
+      <li><code>Animal</code> defines the original <code>make_sound()</code> method.</li>
+      <li><code>Dog</code> inherits from Animal.</li>
+      <li>Dog defines another method with the same name.</li>
+      <li>When we call <code>my_dog.make_sound()</code>, Python uses the Dog version.</li>
+    </ul>
+
+    <h3>5. Multiple Child Classes Overriding One Method</h3>
+    <div class="code-block">class Animal:
+    def make_sound(self):
+        print("Animal makes a sound.")
+
+
+class Dog(Animal):
+    def make_sound(self):
+        print("Woof!")
+
+
+class Cat(Animal):
+    def make_sound(self):
+        print("Meow!")
+
+
+class Cow(Animal):
+    def make_sound(self):
+        print("Moo!")
+
+
+dog = Dog()
+cat = Cat()
+cow = Cow()
+
+dog.make_sound()
+cat.make_sound()
+cow.make_sound()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Woof!
+Meow!
+Moo!</div>
+
+    <p>Each child class uses the same method name but provides different behavior.</p>
+
+    <h3>6. Method Overriding with Different Messages</h3>
+    <div class="code-block">class Employee:
+    def work(self):
+        print("Employee is working.")
+
+
+class Teacher(Employee):
+    def work(self):
+        print("Teacher is teaching students.")
+
+
+class Developer(Employee):
+    def work(self):
+        print("Developer is writing code.")
+
+
+teacher = Teacher()
+developer = Developer()
+
+teacher.work()
+developer.work()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Teacher is teaching students.
+Developer is writing code.</div>
+
+    <h3>7. Rules of Method Overriding</h3>
+    <ul>
+      <li>A child class must inherit from a parent class.</li>
+      <li>The child class defines a method with the same name as the parent method.</li>
+      <li>The child implementation is normally used when called on a child object.</li>
+      <li>The child method can have its own implementation.</li>
+      <li>The child can still call the parent implementation using <code>super()</code>.</li>
+    </ul>
+
+    <h3>8. Method Overriding vs Method Overloading</h3>
+    <table>
+      <tr>
+        <th>Overriding</th>
+        <th>Overloading</th>
+      </tr>
+      <tr>
+        <td>Child class replaces inherited method behavior.</td>
+        <td>Same method name is used with different parameter patterns.</td>
+      </tr>
+      <tr>
+        <td>Uses inheritance.</td>
+        <td>Does not require inheritance.</td>
+      </tr>
+      <tr>
+        <td>Supported directly in Python.</td>
+        <td>Python does not support traditional method overloading by defining multiple methods with the same name.</td>
+      </tr>
+    </table>
+
+    <h3>9. Practice Exercises</h3>
+    <p><strong>Exercise 1: Vehicle</strong></p>
+    <ul>
+      <li>Create a Vehicle class with a <code>move()</code> method.</li>
+      <li>Create Car and Boat child classes.</li>
+      <li>Override <code>move()</code> in each child class.</li>
+      <li>Print a different movement message for each vehicle.</li>
+    </ul>
+
+    <p><strong>Exercise 2: Payment System</strong></p>
+    <ul>
+      <li>Create a Payment parent class.</li>
+      <li>Add a <code>pay()</code> method.</li>
+      <li>Create CashPayment and CardPayment child classes.</li>
+      <li>Override the <code>pay()</code> method in each class.</li>
+    </ul>
+
+    <h3>10. Knowledge Check</h3>
+    <ol>
+      <li>What is method overriding?</li>
+      <li>Which class provides the new implementation?</li>
+      <li>What happens when a child object calls an overridden method?</li>
+      <li>Can different child classes override the same parent method?</li>
+      <li>Which function can help call the original parent method?</li>
+    </ol>
+
+    <h3>11. Summary</h3>
+    <ul>
+      <li>Method overriding happens in inheritance.</li>
+      <li>A child class defines a method with the same name as a parent method.</li>
+      <li>The child method provides different behavior.</li>
+      <li>It allows specialized classes to customize inherited functionality.</li>
+    </ul>
+  `
+},
+{
+  title: "⭕ super() Function",
+  content: `
+    <h2> super() Function in Python</h2>
+
+    <h3>1. What Is super()?</h3>
+    <p><code>super()</code> is a built-in Python function used to access methods from a parent class through Python's inheritance system.</p>
+
+    <p>It is especially useful when a child class overrides a parent method but still wants to use the parent's original behavior.</p>
+
+    <h3>2. Real-Life Example</h3>
+    <p>Imagine a parent teaches a child how to introduce themselves.</p>
+    <ul>
+      <li>The parent provides a basic introduction.</li>
+      <li>The child uses that introduction.</li>
+      <li>The child adds extra information.</li>
+    </ul>
+
+    <p>This is similar to how <code>super()</code> allows a child class to reuse parent functionality and then extend it.</p>
+
+    <h3>3. Basic Example</h3>
+    <div class="code-block">class Parent:
+    def show(self):
+        print("This is the parent class.")
+
+
+class Child(Parent):
+    def show(self):
+        super().show()
+        print("This is the child class.")
+
+
+obj = Child()
+obj.show() </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">This is the parent class.
+This is the child class. </div>
+
+    <h3>4. Understanding the Code</h3>
+    <ul>
+      <li><code>Parent</code> defines the <code>show()</code> method.</li>
+      <li><code>Child</code> overrides the same method.</li>
+      <li><code>super().show()</code> calls the next implementation of <code>show()</code> in the method resolution order.</li>
+      <li>The child then executes its own print statement.</li>
+    </ul>
+
+    <h3>5. Using super() with __init__()</h3>
+    <p>One common use of <code>super()</code> is calling the parent class constructor.</p>
+
+    <div class="code-block">class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+
+class Student(Person):
+    def __init__(self, name, age, grade):
+        super().__init__(name, age)
+        self.grade = grade
+
+    def show_info(self):
+        print("Name:", self.name)
+        print("Age:", self.age)
+        print("Grade:", self.grade)
+
+
+student1 = Student("Alice", 15, 9)
+student1.show_info()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Name: Alice
+Age: 15
+Grade: 9</div>
+
+    <h3>6. Understanding super().__init__()</h3>
+    <ul>
+      <li><code>Person</code> is the parent class.</li>
+      <li><code>Student</code> is the child class.</li>
+      <li>The parent constructor accepts name and age.</li>
+      <li>The child constructor accepts name, age, and grade.</li>
+      <li><code>super().__init__(name, age)</code> runs the parent initialization logic.</li>
+      <li><code>self.grade = grade</code> adds a new child-specific attribute.</li>
+    </ul>
+
+    <p>Without calling the parent initialization logic, the child would need to initialize the inherited attributes itself.</p>
+
+    <h3>7. super() with Method Overriding</h3>
+    <div class="code-block">class Animal:
+    def speak(self):
+        print("Animals can make sounds.")
+
+
+class Dog(Animal):
+    def speak(self):
+        super().speak()
+        print("A dog says Woof!")
+
+
+dog = Dog()
+dog.speak()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Animals can make sounds.
+A dog says Woof!</div>
+
+    <h3>8. Why Do We Use super()?</h3>
+    <ul>
+      <li><strong>Code Reusability:</strong> Reuse parent class methods.</li>
+      <li><strong>Less Repetition:</strong> Avoid rewriting parent initialization code.</li>
+      <li><strong>Extensibility:</strong> Add new behavior while keeping existing behavior.</li>
+      <li><strong>Multiple Inheritance:</strong> Help coordinate method calls using Python's method resolution order.</li>
+    </ul>
+
+    <h3>9. Important: super() Does Not Simply Mean Parent</h3>
+    <p>In simple single inheritance, <code>super()</code> usually takes you to the parent implementation.</p>
+    <p>More precisely, it follows the <strong>Method Resolution Order (MRO)</strong>, which determines the order Python searches through classes. This becomes especially important in multiple inheritance.</p>
+
+    <h3>10. Practice Exercises</h3>
+    <p><strong>Exercise 1: Person and Teacher</strong></p>
+    <ul>
+      <li>Create a Person class with a constructor that accepts name and age.</li>
+      <li>Create a Teacher child class with a subject attribute.</li>
+      <li>Use <code>super().__init__()</code> to initialize name and age.</li>
+      <li>Display all three attributes.</li>
+    </ul>
+
+    <p><strong>Exercise 2: Animal and Cat</strong></p>
+    <ul>
+      <li>Create an Animal class with a <code>speak()</code> method.</li>
+      <li>Create a Cat child class.</li>
+      <li>Override <code>speak()</code>.</li>
+      <li>Use <code>super().speak()</code> before printing the cat's own sound.</li>
+    </ul>
+
+    <h3>11. Knowledge Check</h3>
+    <ol>
+      <li>What is the purpose of <code>super()</code>?</li>
+      <li>What does <code>super().__init__()</code> do?</li>
+      <li>Can <code>super()</code> be used with method overriding?</li>
+      <li>Does <code>super()</code> always directly call the parent class?</li>
+      <li>What does MRO stand for?</li>
+    </ol>
+
+    <h3>12. Summary</h3>
+    <ul>
+      <li><code>super()</code> accesses the next implementation in the MRO.</li>
+      <li>It is commonly used to reuse parent class methods.</li>
+      <li><code>super().__init__()</code> is often used in child constructors.</li>
+      <li>It helps extend existing behavior without repeating code.</li>
+    </ul>
+  `
+},{
+  title: "⭕ Multiple Inheritance",
+  content: `
+    <h2> Multiple Inheritance in Python</h2>
+
+    <h3>1. What Is Multiple Inheritance?</h3>
+    <p><strong>Multiple Inheritance</strong> is an inheritance type where one child class inherits from more than one parent class.</p>
+
+    <p>In simple words, one class can receive features from two or more parent classes.</p>
+
+    <h3>2. Real-Life Example</h3>
+    <p>Imagine a smart device that can both take pictures and play music.</p>
+    <ul>
+      <li>A Camera class provides picture-taking functionality.</li>
+      <li>A MusicPlayer class provides music-playing functionality.</li>
+      <li>A SmartPhone class inherits from both classes.</li>
+    </ul>
+
+    <h3>3. Basic Syntax</h3>
+    <div class="code-block">class ParentA:
+    pass
+
+
+class ParentB:
+    pass
+
+
+class Child(ParentA, ParentB):
+    pass </div>
+
+    <p>The child class lists multiple parent classes inside the parentheses, separated by commas.</p>
+
+    <h3>4. Simple Example: Camera and Music Player</h3>
+    <div class="code-block">class Camera:
+    def take_photo(self):
+        print("Taking a photo...")
+
+
+class MusicPlayer:
+    def play_music(self):
+        print("Playing music...")
+
+
+class SmartPhone(Camera, MusicPlayer):
+    def make_call(self):
+        print("Making a phone call...")
+
+
+phone = SmartPhone()
+
+phone.take_photo()
+phone.play_music()
+phone.make_call()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Taking a photo...
+Playing music...
+Making a phone call...</div>
+
+    <h3>5. Understanding the Code</h3>
+    <ul>
+      <li><code>Camera</code> is the first parent class.</li>
+      <li><code>MusicPlayer</code> is the second parent class.</li>
+      <li><code>SmartPhone</code> inherits from both.</li>
+      <li>The SmartPhone object can use methods from both parent classes.</li>
+      <li>It can also have its own method, such as <code>make_call()</code>.</li>
+    </ul>
+
+    <h3>6. Multiple Inheritance with Three Parent Classes</h3>
+    <div class="code-block">class Reader:
+    def read(self):
+        print("Reading a book.")
+
+
+class Writer:
+    def write(self):
+        print("Writing a story.")
+
+
+class Speaker:
+    def speak(self):
+        print("Speaking clearly.")
+
+
+class Student(Reader, Writer, Speaker):
+    def study(self):
+        print("Studying hard.")
+
+
+student1 = Student()
+
+student1.read()
+student1.write()
+student1.speak()
+student1.study() </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Reading a book.
+Writing a story.
+Speaking clearly.
+Studying hard. </div>
+
+    <h3>7. What Happens If Parent Classes Have the Same Method?</h3>
+    <p>Suppose two parent classes have a method with the same name. Which one will Python use?</p>
+
+    <div class="code-block">class ParentA:
+    def show(self):
+        print("Parent A")
+
+
+class ParentB:
+    def show(self):
+        print("Parent B")
+
+
+class Child(ParentA, ParentB):
+    pass
+
+
+obj = Child()
+obj.show()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Parent A </div>
+
+    <p>Python checks the classes according to the <strong>Method Resolution Order (MRO)</strong>. In this example, ParentA appears before ParentB in the inheritance list, so its method is found first.</p>
+
+    <h3>8. What Is Method Resolution Order (MRO)?</h3>
+    <p><strong>MRO</strong> is the order Python follows when searching for a method or attribute through an inheritance hierarchy.</p>
+
+    <div class="code-block">class ParentA:
+    def show(self):
+        print("Parent A")
+
+
+class ParentB:
+    def show(self):
+        print("Parent B")
+
+
+class Child(ParentA, ParentB):
+    pass
+
+
+print(Child.mro())</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">[<class '__main__.Child'>, <class '__main__.ParentA'>, <class '__main__.ParentB'>, <class 'object'>]</div>
+
+    <p>The search order is:</p>
+    <ol>
+      <li>Child</li>
+      <li>ParentA</li>
+      <li>ParentB</li>
+      <li>object</li>
+    </ol>
+
+    <p>Python uses an algorithm called <strong>C3 linearization</strong> to calculate MRO. It helps maintain a consistent method lookup order in complex inheritance structures.</p>
+
+    <h3>9. Using super() with Multiple Inheritance</h3>
+    <p>In multiple inheritance, <code>super()</code> follows the MRO rather than simply calling one specific parent.</p>
+
+    <div class="code-block">class A:
+    def show(self):
+        print("A")
+        super().show()
+
+
+class B:
+    def show(self):
+        print("B")
+        super().show()
+
+
+class C(A, B):
+    def show(self):
+        print("C")
+        super().show()
+
+
+obj = C()
+obj.show()  </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">C
+A
+B</div>
+
+    <p>Here, the next class after C is A, then B, then object. The final call reaches <code>object</code>'s method lookup endpoint. Python's built-in object class has no matching <code>show()</code> method, so the final <code>super().show()</code> raises an AttributeError.</p>
+
+    <p><strong>Correction:</strong> To make this example run without an error, use a common base class that provides the final method:</p>
+
+    <div class="code-block">class Base:
+    def show(self):
+        print("Base")
+
+
+class A(Base):
+    def show(self):
+        print("A")
+        super().show()
+
+
+class B(Base):
+    def show(self):
+        print("B")
+        super().show()
+
+
+class C(A, B):
+    def show(self):
+        print("C")
+        super().show()
+
+
+obj = C()
+obj.show()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">C
+A
+B
+Base </div>
+
+    <p>This demonstrates cooperative multiple inheritance: each class calls <code>super()</code> so the next class in the MRO can participate.</p>
+
+    <h3>10. Advantages and Disadvantages</h3>
+    <table>
+      <tr>
+        <th>Advantages</th>
+        <th>Disadvantages</th>
+      </tr>
+      <tr>
+        <td>Reuses features from multiple classes.</td>
+        <td>Can make code harder to understand.</td>
+      </tr>
+      <tr>
+        <td>Combines different behaviors.</td>
+        <td>Method conflicts may occur.</td>
+      </tr>
+      <tr>
+        <td>Reduces repeated code.</td>
+        <td>MRO can be confusing in complex designs.</td>
+      </tr>
+    </table>
+
+    <h3>11. Practice Exercises</h3>
+    <p><strong>Exercise 1: Smart Device</strong></p>
+    <ul>
+      <li>Create a Camera class with a <code>take_photo()</code> method.</li>
+      <li>Create a MusicPlayer class with a <code>play_music()</code> method.</li>
+      <li>Create a SmartWatch class inheriting from both.</li>
+      <li>Add a <code>show_time()</code> method.</li>
+    </ul>
+
+    <p><strong>Exercise 2: Student Skills</strong></p>
+    <ul>
+      <li>Create a Reading class.</li>
+      <li>Create a Writing class.</li>
+      <li>Create a Speaking class.</li>
+      <li>Create a Student class that inherits from all three.</li>
+      <li>Call all inherited methods.</li>
+    </ul>
+
+    <h3>12. Knowledge Check</h3>
+    <ol>
+      <li>What is multiple inheritance?</li>
+      <li>Can a child class inherit from three parent classes?</li>
+      <li>What happens if two parent classes have a method with the same name?</li>
+      <li>What does MRO stand for?</li>
+      <li>What is the purpose of <code>super()</code> in multiple inheritance?</li>
+    </ol>
+
+    <h3>13. Summary</h3>
+    <ul>
+      <li>Multiple inheritance allows a child class to inherit from multiple parent classes.</li>
+      <li>Parent classes provide different features.</li>
+      <li>A child class can combine these features.</li>
+      <li>MRO determines the order in which Python searches for methods.</li>
+      <li><code>super()</code> follows the MRO.</li>
+    </ul>
+  `
+},
+
+{
   title: "🔴 Polymorphism",
   content: `
-    <h2>🔴 Polymorphism in Python</h2>
+    <h2> Polymorphism in Python</h2>
 
     <p>
       <strong>Polymorphism</strong> is one of the four main pillars of Object-Oriented Programming (OOP).
@@ -4646,8 +5813,7 @@ The cat says: Meow!</div>
 
     <h4>Example: Animal Sounds</h4>
 
-    <div class="code-block">
-class Animal:
+    <div class="code-block">class Animal:
     def make_sound(self):
         print("Animals make sounds.")
 
@@ -4673,15 +5839,12 @@ cow = Cow()
 
 dog.make_sound()
 cat.make_sound()
-cow.make_sound()
-    </div>
+cow.make_sound()</div>
 
     <strong>Output:</strong>
-    <div class="code-block">
-The dog says: Woof!
+    <div class="code-block">The dog says: Woof!
 The cat says: Meow!
-The cow says: Moo!
-    </div>
+The cow says: Moo! </div>
 
     <p><strong>Explanation:</strong></p>
 
@@ -4707,8 +5870,7 @@ The cow says: Moo!
 
     <h4>Example:</h4>
 
-    <div class="code-block">
-class Dog:
+    <div class="code-block">class Dog:
     def make_sound(self):
         print("Woof!")
 
@@ -4733,15 +5895,12 @@ cow = Cow()
 
 animal_sound(dog)
 animal_sound(cat)
-animal_sound(cow)
-    </div>
+animal_sound(cow)</div>
 
     <strong>Output:</strong>
-    <div class="code-block">
-Woof!
+    <div class="code-block">Woof!
 Meow!
-Moo!
-    </div>
+Moo!</div>
 
     <p><strong>Explanation:</strong></p>
 
@@ -4766,18 +5925,14 @@ Moo!
 
     <h4>Example: len()</h4>
 
-    <div class="code-block">
-print(len("Hello"))
+    <div class="code-block">print(len("Hello"))
 print(len([10, 20, 30, 40]))
-print(len({"name": "Alice", "age": 15}))
-    </div>
+print(len({"name": "Alice", "age": 15}))</div>
 
     <strong>Output:</strong>
-    <div class="code-block">
-5
+    <div class="code-block">5
 4
-2
-    </div>
+2</div>
 
     <p><strong>Explanation:</strong></p>
 
@@ -4800,23 +5955,19 @@ print(len({"name": "Alice", "age": 15}))
 
     <h4>Example: The + Operator</h4>
 
-    <div class="code-block">
-# Adding numbers
+    <div class="code-block"># Adding numbers
 print(10 + 20)
 
 # Joining strings
 print("Hello " + "World")
 
 # Combining lists
-print([1, 2] + [3, 4])
-    </div>
+print([1, 2] + [3, 4])</div>
 
     <strong>Output:</strong>
-    <div class="code-block">
-30
+    <div class="code-block">30
 Hello World
-[1, 2, 3, 4]
-    </div>
+[1, 2, 3, 4] </div>
 
     <p><strong>Explanation:</strong></p>
 
@@ -4885,8 +6036,7 @@ Hello World
 
     <h4>Example:</h4>
 
-    <div class="code-block">
-class Duck:
+    <div class="code-block">class Duck:
     def speak(self):
         print("Quack!")
 
@@ -4911,15 +6061,12 @@ robot = Robot()
 
 make_it_speak(duck)
 make_it_speak(person)
-make_it_speak(robot)
-    </div>
+make_it_speak(robot) </div>
 
     <strong>Output:</strong>
-    <div class="code-block">
-Quack!
+    <div class="code-block">Quack!
 Hello!
-Beep beep!
-    </div>
+Beep beep! </div>
 
     <p><strong>Explanation:</strong></p>
 
@@ -4948,8 +6095,7 @@ Beep beep!
 
     <h4>Example: Shapes</h4>
 
-    <div class="code-block">
-from abc import ABC, abstractmethod
+    <div class="code-block">from abc import ABC, abstractmethod
 
 
 class Shape(ABC):
@@ -4979,14 +6125,11 @@ rectangle = Rectangle(5, 3)
 square = Square(4)
 
 print("Rectangle Area:", rectangle.area())
-print("Square Area:", square.area())
-    </div>
+print("Square Area:", square.area()) </div>
 
     <strong>Output:</strong>
-    <div class="code-block">
-Rectangle Area: 15
-Square Area: 16
-    </div>
+    <div class="code-block">Rectangle Area: 15
+Square Area: 16</div>
 
     <p><strong>Explanation:</strong></p>
 
@@ -5014,8 +6157,7 @@ Square Area: 16
       <code>pay()</code>, for all of them.
     </p>
 
-    <div class="code-block">
-class CreditCard:
+    <div class="code-block">class CreditCard:
     def pay(self, amount):
         print(f"Paid {amount} MMK using Credit Card.")
 
@@ -5040,15 +6182,12 @@ bank = BankTransfer()
 
 process_payment(card, 50000)
 process_payment(wallet, 30000)
-process_payment(bank, 100000)
-    </div>
+process_payment(bank, 100000)</div>
 
     <strong>Output:</strong>
-    <div class="code-block">
-Paid 50000 MMK using Credit Card.
+    <div class="code-block">Paid 50000 MMK using Credit Card.
 Paid 30000 MMK using Mobile Wallet.
-Paid 100000 MMK using Bank Transfer.
-    </div>
+Paid 100000 MMK using Bank Transfer. </div>
 
     <p><strong>Explanation:</strong></p>
 
@@ -5121,11 +6260,9 @@ Paid 100000 MMK using Bank Transfer.
     </ul>
 
     <strong>Expected Output:</strong>
-    <div class="code-block">
-Woof!
+    <div class="code-block">Woof!
 Meow!
-Tweet!
-    </div>
+Tweet!    </div>
 
     <h4>Activity 2: Shape Calculator</h4>
 
@@ -5142,10 +6279,8 @@ Tweet!
     </ul>
 
     <strong>Expected Output:</strong>
-    <div class="code-block">
-Rectangle Area: 20
-Circle Area: 78.5
-    </div>
+    <div class="code-block">Rectangle Area: 20
+Circle Area: 78.5</div>
 
     <h4>Activity 3: Payment System</h4>
 
@@ -5224,6 +6359,195 @@ Circle Area: 78.5
       <strong>Remember:</strong> Polymorphism makes code flexible because we can use the same
       method or function with different objects, while allowing each object to behave in its own way.
     </p>
+  `
+},{
+  title: "🔴 Duck Typing",
+  content: `
+    <h2>Duck Typing in Python</h2>
+
+    <h3>1. What Is Duck Typing?</h3>
+    <p><strong>Duck Typing</strong> is a Python programming concept where an object's suitability is determined by what it can do, rather than by its class or type.</p>
+
+    <p>In simple words:</p>
+    <blockquote>
+      If an object behaves like a duck, Python can treat it like a duck.
+    </blockquote>
+
+    <p>This idea comes from the famous expression:</p>
+    <blockquote>
+      "If it walks like a duck and quacks like a duck, it might as well be a duck."
+    </blockquote>
+
+    <h3>2. Real-Life Example</h3>
+    <p>Imagine you ask three different people to make a sound:</p>
+    <ul>
+      <li>A real duck says "Quack!"</li>
+      <li>A person imitates a duck and says "Quack!"</li>
+      <li>A toy duck makes a "Quack!" sound when pressed.</li>
+    </ul>
+
+    <p>They are different things, but they can all perform the same action.</p>
+
+    <p>Similarly, Python does not always need objects to belong to the same class. If they have the required method, they can be used in the same way.</p>
+
+    <h3>3. Basic Example</h3>
+    <div class="code-block">class Duck:
+    def speak(self):
+        print("Quack!")
+
+
+class Person:
+    def speak(self):
+        print("I can imitate a duck!")
+
+
+def make_sound(obj):
+    obj.speak()
+
+
+duck = Duck()
+person = Person()
+
+make_sound(duck)
+make_sound(person) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Quack!
+I can imitate a duck!</div>
+
+    <h3>4. Understanding the Code</h3>
+    <ul>
+      <li><code>Duck</code> has a <code>speak()</code> method.</li>
+      <li><code>Person</code> also has a <code>speak()</code> method.</li>
+      <li>They are two different classes.</li>
+      <li><code>make_sound()</code> accepts an object and calls its <code>speak()</code> method.</li>
+      <li>Both objects work because they provide the required method.</li>
+    </ul>
+
+    <p><strong>Important:</strong> Python does not check whether the object is actually a Duck. It tries to use the method that the code needs.</p>
+
+    <h3>5. Another Example: Different Objects Can Move</h3>
+    <div class="code-block">class Car:
+    def move(self):
+        print("Car is driving.")
+
+
+class Bird:
+    def move(self):
+        print("Bird is flying.")
+
+
+class Fish:
+    def move(self):
+        print("Fish is swimming.")
+
+
+def start_moving(obj):
+    obj.move()
+
+
+car = Car()
+bird = Bird()
+fish = Fish()
+
+start_moving(car)
+start_moving(bird)
+start_moving(fish) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Car is driving.
+Bird is flying.
+Fish is swimming. </div>
+
+    <h3>6. What Happens If an Object Does Not Have the Required Method?</h3>
+    <div class="code-block">class Car:
+    def move(self):
+        print("Car is driving.")
+
+
+class Book:
+    def read(self):
+        print("Reading a book.")
+
+
+def start_moving(obj):
+    obj.move()
+
+
+car = Car()
+book = Book()
+
+start_moving(car)
+start_moving(book)</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Car is driving.
+AttributeError: 'Book' object has no attribute 'move'</div>
+
+    <p>The Book class does not have a <code>move()</code> method, so Python raises an AttributeError when the program tries to call it.</p>
+
+    <h3>7. Duck Typing vs Inheritance</h3>
+    <table>
+      <tr>
+        <th>Duck Typing</th>
+        <th>Inheritance</th>
+      </tr>
+      <tr>
+        <td>Focuses on what an object can do.</td>
+        <td>Focuses on class relationships.</td>
+      </tr>
+      <tr>
+        <td>Does not require a shared parent class.</td>
+        <td>Uses a parent-child relationship.</td>
+      </tr>
+      <tr>
+        <td>Objects need the required behavior.</td>
+        <td>Child classes inherit features.</td>
+      </tr>
+    </table>
+
+    <h3>8. Why Do We Use Duck Typing?</h3>
+    <ul>
+      <li><strong>Flexibility:</strong> Different objects can work with the same function.</li>
+      <li><strong>Reusability:</strong> One function can support many object types.</li>
+      <li><strong>Less Restriction:</strong> Objects do not always need a shared parent class.</li>
+      <li><strong>Polymorphism:</strong> Different objects can respond differently to the same method call.</li>
+    </ul>
+
+    <h3>9. Practice Exercises</h3>
+    <p><strong>Exercise 1: Make Different Objects Speak</strong></p>
+    <ul>
+      <li>Create Dog, Cat, and Cow classes.</li>
+      <li>Give each class a <code>speak()</code> method.</li>
+      <li>Create a function called <code>animal_sound()</code>.</li>
+      <li>Pass each object to the function.</li>
+    </ul>
+
+    <p><strong>Exercise 2: Different Payment Methods</strong></p>
+    <ul>
+      <li>Create Cash, Card, and MobilePayment classes.</li>
+      <li>Give each class a <code>pay()</code> method.</li>
+      <li>Create one function that accepts any payment object.</li>
+      <li>Call the function with all three objects.</li>
+    </ul>
+
+    <h3>10. Knowledge Check</h3>
+    <ol>
+      <li>What is duck typing?</li>
+      <li>Does duck typing require inheritance?</li>
+      <li>What does Python focus on in duck typing?</li>
+      <li>Can two unrelated classes work with the same function?</li>
+      <li>What happens if an object does not have the required method?</li>
+    </ol>
+
+    <h3>11. Summary</h3>
+    <ul>
+      <li>Duck typing focuses on an object's behavior rather than its class.</li>
+      <li>Different classes can provide the same method.</li>
+      <li>One function can work with different object types.</li>
+      <li>Duck typing is closely related to polymorphism.</li>
+      <li>The object must support the operations the program tries to perform.</li>
+    </ul>
   `
 },{
   title: "🔴 Abstraction",
@@ -5323,9 +6647,7 @@ Circle Area: 78.5
       <li><code>@abstractmethod</code> – A decorator used to declare abstract methods.</li>
     </ul>
 
-    <div class="code-block">
-from abc import ABC, abstractmethod
-    </div>
+    <div class="code-block">from abc import ABC, abstractmethod </div>
 
     <p>
       A <strong>decorator</strong> is a special Python feature that modifies or adds behavior
@@ -5339,16 +6661,14 @@ from abc import ABC, abstractmethod
       It will require every concrete child class to implement a method named <code>make_sound()</code>.
     </p>
 
-    <div class="code-block">
-from abc import ABC, abstractmethod
+    <div class="code-block">from abc import ABC, abstractmethod
 
 
 class Animal(ABC):
 
     @abstractmethod
     def make_sound(self):
-        pass
-    </div>
+        pass    </div>
 
     <p><strong>Explanation:</strong></p>
 
@@ -5370,8 +6690,7 @@ class Animal(ABC):
       Python does not allow us to create an object directly from it.
     </p>
 
-    <div class="code-block">
-from abc import ABC, abstractmethod
+    <div class="code-block">from abc import ABC, abstractmethod
 
 
 class Animal(ABC):
@@ -5381,14 +6700,11 @@ class Animal(ABC):
         pass
 
 
-animal = Animal()
-    </div>
+animal = Animal()</div>
 
     <strong>Output:</strong>
-    <div class="code-block">
-TypeError: Can't instantiate abstract class Animal
-with abstract method make_sound
-    </div>
+    <div class="code-block">TypeError: Can't instantiate abstract class Animal
+with abstract method make_sound </div>
 
     <p>
       <strong>Explanation:</strong> The <code>Animal</code> class has an abstract method
@@ -5404,8 +6720,7 @@ with abstract method make_sound
 
     <h4>Example: Animal Sounds</h4>
 
-    <div class="code-block">
-from abc import ABC, abstractmethod
+    <div class="code-block">from abc import ABC, abstractmethod
 
 
 class Animal(ABC):
@@ -5429,14 +6744,11 @@ dog = Dog()
 cat = Cat()
 
 dog.make_sound()
-cat.make_sound()
-    </div>
+cat.make_sound() </div>
 
     <strong>Output:</strong>
-    <div class="code-block">
-The dog says: Woof!
-The cat says: Meow!
-    </div>
+    <div class="code-block">The dog says: Woof!
+The cat says: Meow!</div>
 
     <p><strong>Explanation:</strong></p>
 
@@ -5793,7 +7105,2770 @@ The motorcycle engine is starting.
     </p>
   `
 },
-    
+{
+  title: "⭕ Abstract Classes",
+  content: `
+    <h2>Abstract Classes in Python</h2>
+
+    <h3>1. What Is an Abstract Class?</h3>
+    <p>An <strong>Abstract Class</strong> is a class designed to act as a blueprint for other classes.</p>
+
+    <p>It defines common structure and behavior that child classes are expected to provide.</p>
+
+    <p>Unlike an ordinary class, an abstract class cannot be instantiated while it still has unimplemented abstract methods.</p>
+
+    <h3>2. Real-Life Example: Animal</h3>
+    <p>Imagine an Animal category.</p>
+    <ul>
+      <li>Dog is an animal.</li>
+      <li>Cat is an animal.</li>
+      <li>Bird is an animal.</li>
+    </ul>
+
+    <p>We can define a common Animal blueprint and require every concrete animal class to provide its own sound.</p>
+
+    <h3>3. Creating an Abstract Class</h3>
+    <p>Python uses the <code>ABC</code> class from the <code>abc</code> module.</p>
+
+    <div class="code-block">from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def speak(self):
+        pass</div>
+
+    <p>Here:</p>
+    <ul>
+      <li><code>ABC</code> makes Animal an abstract base class.</li>
+      <li><code>@abstractmethod</code> marks a required method.</li>
+      <li><code>pass</code> means no implementation is provided here.</li>
+    </ul>
+
+    <h3>4. Can We Create an Object from an Abstract Class?</h3>
+    <div class="code-block">from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def speak(self):
+        pass
+
+
+animal = Animal()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">TypeError: Can't instantiate abstract class Animal with abstract method speak  </div>
+
+    <p>Python does not allow us to create an object from Animal because its abstract method has not been implemented.</p>
+
+    <h3>5. Using an Abstract Class as a Blueprint</h3>
+    <div class="code-block">from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def speak(self):
+        pass
+
+
+class Dog(Animal):
+    def speak(self):
+        print("Woof!")
+
+
+class Cat(Animal):
+    def speak(self):
+        print("Meow!")
+
+
+dog = Dog()
+cat = Cat()
+
+dog.speak()
+cat.speak()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Woof!
+Meow!</div>
+
+    <h3>6. What If a Child Class Does Not Implement the Abstract Method?</h3>
+    <div class="code-block">from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def speak(self):
+        pass
+
+
+class Dog(Animal):
+    pass
+
+
+dog = Dog()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">TypeError: Can't instantiate abstract class Dog with abstract method speak</div>
+
+    <p>Dog inherits the abstract method but does not implement it. Therefore, Dog is still abstract and cannot be instantiated.</p>
+
+    <h3>7. Abstract Classes Can Have Normal Methods</h3>
+    <p>An abstract class can contain both abstract methods and ordinary methods.</p>
+
+    <div class="code-block">from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def speak(self):
+        pass
+
+    def sleep(self):
+        print("Animal is sleeping.")
+
+
+class Dog(Animal):
+
+    def speak(self):
+        print("Woof!")
+
+
+dog = Dog()
+
+dog.speak()
+dog.sleep() </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Woof!
+Animal is sleeping. </div>
+
+    <p>The child class must implement the abstract method, but it can inherit and use the normal <code>sleep()</code> method.</p>
+
+    <h3>8. Important Rules of Abstract Classes</h3>
+    <ul>
+      <li>Import <code>ABC</code> from the <code>abc</code> module.</li>
+      <li>Inherit from <code>ABC</code> to create an abstract base class.</li>
+      <li>Use <code>@abstractmethod</code> to define required methods.</li>
+      <li>A class with unimplemented abstract methods cannot be instantiated.</li>
+      <li>A concrete child class must implement all inherited abstract methods.</li>
+      <li>Abstract classes can also contain constructors, attributes, and normal methods.</li>
+    </ul>
+
+    <h3>9. Abstract Class vs Normal Class</h3>
+    <table>
+      <tr>
+        <th>Abstract Class</th>
+        <th>Normal Class</th>
+      </tr>
+      <tr>
+        <td>Can define abstract methods.</td>
+        <td>Does not need abstract methods.</td>
+      </tr>
+      <tr>
+        <td>Cannot be instantiated while abstract methods remain unimplemented.</td>
+        <td>Can normally be instantiated.</td>
+      </tr>
+      <tr>
+        <td>Often provides a blueprint for subclasses.</td>
+        <td>Can be used directly to create objects.</td>
+      </tr>
+    </table>
+
+    <h3>10. Practice Exercises</h3>
+    <p><strong>Exercise 1: Shape</strong></p>
+    <ul>
+      <li>Create an abstract Shape class.</li>
+      <li>Add an abstract method called <code>area()</code>.</li>
+      <li>Create Circle and Rectangle child classes.</li>
+      <li>Implement the area calculation in each child class.</li>
+    </ul>
+
+    <p><strong>Exercise 2: Employee</strong></p>
+    <ul>
+      <li>Create an abstract Employee class.</li>
+      <li>Add an abstract method called <code>calculate_salary()</code>.</li>
+      <li>Create FullTimeEmployee and PartTimeEmployee child classes.</li>
+      <li>Implement salary calculations differently.</li>
+    </ul>
+
+    <h3>11. Knowledge Check</h3>
+    <ol>
+      <li>What is an abstract class?</li>
+      <li>Which module provides ABC?</li>
+      <li>Can we instantiate an abstract class with an unimplemented abstract method?</li>
+      <li>Can an abstract class contain normal methods?</li>
+      <li>What must a concrete child class do before it can be instantiated?</li>
+    </ol>
+
+    <h3>12. Summary</h3>
+    <ul>
+      <li>An abstract class acts as a blueprint.</li>
+      <li>Python uses <code>ABC</code> to define abstract base classes.</li>
+      <li>Abstract classes can contain abstract and normal methods.</li>
+      <li>Concrete child classes must implement all inherited abstract methods.</li>
+      <li>Abstract classes help enforce a consistent structure.</li>
+    </ul>
+  `
+},{
+  title: "⭕ Abstract Methods",
+  content: `
+    <h2>Abstract Methods in Python</h2>
+
+    <h3>1. What Is an Abstract Method?</h3>
+    <p>An <strong>Abstract Method</strong> is a method declared in an abstract base class that requires concrete subclasses to provide an implementation.</p>
+
+    <p>In simple words, an abstract method tells child classes:</p>
+
+    <blockquote>
+      You must provide your own version of this method before you can create an object.
+    </blockquote>
+
+    <h3>2. Basic Syntax</h3>
+    <div class="code-block">from abc import ABC, abstractmethod
+
+class MyClass(ABC):
+
+    @abstractmethod
+    def my_method(self):
+        pass </div>
+
+    <p>Understanding the syntax:</p>
+    <ul>
+      <li><code>from abc import ABC, abstractmethod</code> imports the required tools.</li>
+      <li><code>ABC</code> provides the abstract base class functionality.</li>
+      <li><code>@abstractmethod</code> marks a method as abstract.</li>
+      <li><code>pass</code> means the method has no implementation in this example.</li>
+    </ul>
+
+    <h3>3. Example: Payment System</h3>
+    <p>Imagine an application that supports different payment methods.</p>
+    <ul>
+      <li>Cash payment.</li>
+      <li>Credit card payment.</li>
+      <li>Mobile payment.</li>
+    </ul>
+
+    <p>All payment classes should have a <code>pay()</code> method, but each class performs the payment differently.</p>
+
+    <div class="code-block">from abc import ABC, abstractmethod
+
+class Payment(ABC):
+
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+
+class CashPayment(Payment):
+    def pay(self, amount):
+        print("Paid", amount, "using cash.")
+
+
+class CardPayment(Payment):
+    def pay(self, amount):
+        print("Paid", amount, "using a credit card.")
+
+
+class MobilePayment(Payment):
+    def pay(self, amount):
+        print("Paid", amount, "using mobile payment.")
+
+
+cash = CashPayment()
+card = CardPayment()
+mobile = MobilePayment()
+
+cash.pay(100)
+card.pay(200)
+mobile.pay(300) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Paid 100 using cash.
+Paid 200 using a credit card.
+Paid 300 using mobile payment. </div>
+
+    <h3>4. Why Do We Use Abstract Methods?</h3>
+    <ul>
+      <li><strong>Consistency:</strong> Every concrete child class must provide required methods.</li>
+      <li><strong>Organization:</strong> Related classes follow a common structure.</li>
+      <li><strong>Flexibility:</strong> Each child class can implement the method differently.</li>
+      <li><strong>Reliability:</strong> Missing required implementations are caught when creating objects.</li>
+    </ul>
+
+    <h3>5. What Happens If We Forget to Implement an Abstract Method?</h3>
+    <div class="code-block">from abc import ABC, abstractmethod
+
+class Payment(ABC):
+
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+
+class CashPayment(Payment):
+    pass
+
+
+cash = CashPayment() </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">TypeError: Can't instantiate abstract class CashPayment with abstract method pay </div>
+
+    <p>Python raises a TypeError because CashPayment has not implemented the required <code>pay()</code> method.</p>
+
+    <h3>6. One Abstract Class Can Have Multiple Abstract Methods</h3>
+    <div class="code-block">from abc import ABC, abstractmethod
+
+class Vehicle(ABC):
+
+    @abstractmethod
+    def start(self):
+        pass
+
+    @abstractmethod
+    def stop(self):
+        pass
+
+
+class Car(Vehicle):
+
+    def start(self):
+        print("Car started.")
+
+    def stop(self):
+        print("Car stopped.")
+
+
+my_car = Car()
+
+my_car.start()
+my_car.stop() </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Car started.
+Car stopped.</div>
+
+    <p>Car must implement both abstract methods before we can create its object.</p>
+
+    <h3>7. Abstract Method vs Normal Method</h3>
+    <table>
+      <tr>
+        <th>Abstract Method</th>
+        <th>Normal Method</th>
+      </tr>
+      <tr>
+        <td>Marked with <code>@abstractmethod</code>.</td>
+        <td>Not marked with <code>@abstractmethod</code>.</td>
+      </tr>
+      <tr>
+        <td>Requires implementation in a concrete subclass.</td>
+        <td>Can be inherited as it is.</td>
+      </tr>
+      <tr>
+        <td>Defines required behavior.</td>
+        <td>Provides reusable behavior.</td>
+      </tr>
+    </table>
+
+    <h3>8. Abstract Methods Can Have an Implementation</h3>
+    <p>An abstract method can contain code. It remains abstract until a concrete subclass overrides it.</p>
+
+    <div class="code-block">from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def speak(self):
+        print("An animal makes a sound.")
+
+
+class Dog(Animal):
+
+    def speak(self):
+        super().speak()
+        print("Woof!")
+
+
+dog = Dog()
+dog.speak() </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">An animal makes a sound.
+Woof!</div>
+    <p>The Dog class implements the abstract method and uses <code>super()</code> to reuse the parent method's implementation.</p>
+
+    <h3>9. Practice Exercises</h3>
+    <p><strong>Exercise 1: Shapes</strong></p>
+    <ul>
+      <li>Create an abstract Shape class.</li>
+      <li>Add an abstract <code>area()</code> method.</li>
+      <li>Create Circle and Rectangle classes.</li>
+      <li>Calculate and display their areas.</li>
+    </ul>
+
+    <p><strong>Exercise 2: School Management</strong></p>
+    <ul>
+      <li>Create an abstract SchoolMember class.</li>
+      <li>Add abstract methods called <code>get_role()</code> and <code>show_duty()</code>.</li>
+      <li>Create Teacher and Student child classes.</li>
+      <li>Implement both methods in each class.</li>
+    </ul>
+
+    <h3>10. Knowledge Check</h3>
+    <ol>
+      <li>What is an abstract method?</li>
+      <li>Which decorator marks a method as abstract?</li>
+      <li>Can an abstract class contain more than one abstract method?</li>
+      <li>What happens if a concrete child class does not implement all abstract methods?</li>
+      <li>Can an abstract method contain actual code?</li>
+    </ol>
+
+    <h3>11. Summary</h3>
+    <ul>
+      <li>Abstract methods define required behavior.</li>
+      <li>They are marked using <code>@abstractmethod</code>.</li>
+      <li>They are declared inside abstract base classes.</li>
+      <li>Concrete child classes must implement all inherited abstract methods.</li>
+      <li>They help ensure that related classes follow a common structure.</li>
+    </ul>
+  `
+},{
+  title: "🔴 Composition",
+  content: `
+    <h2> Composition in Python</h2>
+
+    <h3>1. What is Composition?</h3>
+    <p><strong>Composition</strong> is an OOP concept where one class contains and manages an object of another class.</p>
+    <p>It represents a <strong>HAS-A relationship</strong>.</p>
+    <p>For example:</p>
+    <ul>
+      <li>A Computer HAS-A Processor.</li>
+      <li>A House HAS-A Room.</li>
+      <li>A Car HAS-An Engine.</li>
+    </ul>
+    <p>Think about a computer. A computer needs a processor to work. The Computer class can create and contain a Processor object.</p>
+
+    <h3>2. Basic Example: Computer and Processor</h3>
+    <div class="code-block">class Processor:
+    def process(self):
+        print("Processor is processing data.")
+
+
+class Computer:
+    def __init__(self):
+        self.processor = Processor()
+
+    def start(self):
+        print("Computer is starting...")
+        self.processor.process()
+
+
+my_computer = Computer()
+my_computer.start()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Computer is starting...
+Processor is processing data. </div>
+
+    <h3>3. Understanding the Code</h3>
+    <ul>
+      <li><code>Processor</code> is a separate class.</li>
+      <li><code>Computer</code> creates a Processor object inside its constructor.</li>
+      <li><code>self.processor</code> stores that object as an attribute.</li>
+      <li><code>start()</code> uses the Processor object to process data.</li>
+    </ul>
+    <p>The Computer class does not need to write the processor's functionality itself. It uses another object to perform that task.</p>
+
+    <h3>4. Real-World Example: School and Classroom</h3>
+    <div class="code-block">class Classroom:
+    def __init__(self, room_name):
+        self.room_name = room_name
+
+    def show_room(self):
+        print("Classroom:", self.room_name)
+
+
+class School:
+    def __init__(self, school_name):
+        self.school_name = school_name
+        self.classroom = Classroom("ICT Room")
+
+    def show_school(self):
+        print("School:", self.school_name)
+        self.classroom.show_room()
+
+
+school = School("HAB Academy")
+school.show_school()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">School: HAB Academy
+Classroom: ICT Room </div>
+
+    <h3>5. Important Characteristics</h3>
+    <ul>
+      <li>One class contains an object of another class.</li>
+      <li>It represents a HAS-A relationship.</li>
+      <li>The containing object is responsible for creating or managing the contained object in a typical composition design.</li>
+      <li>It helps divide a large program into smaller, reusable classes.</li>
+    </ul>
+
+    <h3>6. Knowledge Check</h3>
+    <p><strong>Question 1:</strong> What relationship does Composition represent?</p>
+    <p>Answer: HAS-A relationship.</p>
+    <p><strong>Question 2:</strong> In Computer HAS-A Processor, which class contains the other object?</p>
+    <p>Answer: Computer contains a Processor object.</p>
+
+    <h3>7. Practice Exercises</h3>
+    <p><strong>Exercise 1:</strong> Create two classes: Engine and Car. The Car class should create an Engine object and use its start() method.</p>
+    <p><strong>Exercise 2:</strong> Create a Book class and a Library class. A Library object should contain a Book object and display its title.</p>
+
+    <h3>Summary</h3>
+    <p>Composition allows one class to build a larger object by containing objects of other classes. Remember: <strong>Composition = HAS-A relationship.</strong></p>
+  `
+},{
+  title: "🔴 Aggregation",
+  content: `
+    <h2> Aggregation in Python</h2>
+
+    <h3>1. What is Aggregation?</h3>
+    <p><strong>Aggregation</strong> is a relationship where one class uses or contains an object of another class, but the contained object can exist independently.</p>
+    <p>It is also a <strong>HAS-A relationship</strong>, but it represents a weaker ownership relationship than Composition.</p>
+
+    <h3>2. Real-World Example</h3>
+    <p>Imagine a School and a Teacher.</p>
+    <ul>
+      <li>A School HAS-A Teacher.</li>
+      <li>A Teacher can exist without that particular School.</li>
+      <li>If the School closes, the Teacher still exists.</li>
+    </ul>
+    <p>The Teacher object is created separately and then passed to the School object.</p>
+
+    <h3>3. Python Example: School and Teacher</h3>
+    <div class="code-block">class Teacher:
+    def __init__(self, name):
+        self.name = name
+
+    def teach(self):
+        print(self.name, "is teaching.")
+
+
+class School:
+    def __init__(self, school_name, teacher):
+        self.school_name = school_name
+        self.teacher = teacher
+
+    def show_school(self):
+        print("School:", self.school_name)
+        self.teacher.teach()
+
+
+teacher1 = Teacher("Ms. Sarah")
+
+school1 = School("HAB Academy", teacher1)
+
+school1.show_school() </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">School: HAB Academy
+Ms. Sarah is teaching. </div>
+
+    <h3>4. Understanding the Code</h3>
+    <ul>
+      <li><code>Teacher</code> is created independently.</li>
+      <li><code>teacher1</code> is a Teacher object.</li>
+      <li>The Teacher object is passed into the School constructor.</li>
+      <li>The School stores the existing object using <code>self.teacher</code>.</li>
+    </ul>
+
+    <h3>5. Proving Independent Existence</h3>
+    <div class="code-block">class Teacher:
+    def __init__(self, name):
+        self.name = name
+
+
+class School:
+    def __init__(self, teacher):
+        self.teacher = teacher
+
+
+teacher1 = Teacher("Mr. John")
+school1 = School(teacher1)
+
+print(school1.teacher.name)
+
+# The teacher can still be used independently.
+print(teacher1.name) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Mr. John
+Mr. John</div>
+
+    <p>Both variables refer to the same Teacher object. Removing the School's reference does not automatically destroy the Teacher object if another reference still exists.</p>
+
+    <h3>6. Composition vs Aggregation</h3>
+    <table>
+      <tr>
+        <th>Composition</th>
+        <th>Aggregation</th>
+      </tr>
+      <tr>
+        <td>Stronger ownership</td>
+        <td>Weaker ownership</td>
+      </tr>
+      <tr>
+        <td>Contained object is typically managed by the owner.</td>
+        <td>Contained object exists independently.</td>
+      </tr>
+      <tr>
+        <td>Example: House and its Rooms (in a simplified model).</td>
+        <td>Example: School and Teacher.</td>
+      </tr>
+      <tr>
+        <td>HAS-A relationship</td>
+        <td>HAS-A relationship</td>
+      </tr>
+    </table>
+
+    <p><strong>Important:</strong> Python does not have separate keywords for Composition and Aggregation. They are design concepts. The difference depends on ownership and object lifecycle, not just on where an object is stored.</p>
+
+    <h3>7. Practice Exercises</h3>
+    <p><strong>Exercise 1:</strong> Create a Department class and an Employee class. Create an Employee object independently and pass it to the Department.</p>
+    <p><strong>Exercise 2:</strong> Create a Team class and a Player class. A Player should be able to exist even when the Team object is no longer used.</p>
+
+    <h3>Summary</h3>
+    <p>Aggregation allows a class to use an independently existing object. Remember: <strong>Aggregation = HAS-A with independent existence.</strong></p>
+  `
+},{
+  title: "🔴 Composition vs Inheritance",
+  content: `
+    <h2> Composition vs Inheritance</h2>
+
+    <h3>1. Understanding the Difference</h3>
+    <p>Composition and Inheritance are two ways to design relationships between classes.</p>
+    <ul>
+      <li><strong>Inheritance:</strong> One class inherits attributes and methods from another class.</li>
+      <li><strong>Composition:</strong> One class contains an object of another class and uses its functionality.</li>
+    </ul>
+
+    <h3>2. Inheritance = IS-A Relationship</h3>
+    <p>Example: A Dog IS an Animal.</p>
+    <div class="code-block">class Animal:
+    def eat(self):
+        print("This animal eats food.")
+
+
+class Dog(Animal):
+    def bark(self):
+        print("The dog barks.")
+
+
+my_dog = Dog()
+
+my_dog.eat()
+my_dog.bark()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">This animal eats food.
+The dog barks. </div>
+
+    <p>Dog inherits the eat() method from Animal.</p>
+
+    <h3>3. Composition = HAS-A Relationship</h3>
+    <p>Example: A Car HAS-An Engine.</p>
+    <div class="code-block">class Engine:
+    def start(self):
+        print("Engine started.")
+
+
+class Car:
+    def __init__(self):
+        self.engine = Engine()
+
+    def start_car(self):
+        print("Car is starting...")
+        self.engine.start()
+
+
+my_car = Car()
+my_car.start_car()</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Car is starting...
+Engine started. </div>
+
+    <p>Car does not inherit from Engine. Instead, it contains an Engine object and uses its method.</p>
+
+    <h3>4. Side-by-Side Comparison</h3>
+    <table>
+      <tr>
+        <th>Feature</th>
+        <th>Inheritance</th>
+        <th>Composition</th>
+      </tr>
+      <tr>
+        <td>Relationship</td>
+        <td>IS-A</td>
+        <td>HAS-A</td>
+      </tr>
+      <tr>
+        <td>Meaning</td>
+        <td>Child inherits from parent.</td>
+        <td>Class contains another object.</td>
+      </tr>
+      <tr>
+        <td>Code reuse</td>
+        <td>Through inheritance.</td>
+        <td>Through delegation to contained objects.</td>
+      </tr>
+      <tr>
+        <td>Flexibility</td>
+        <td>Can create tight class relationships.</td>
+        <td>Often allows easier replacement of components.</td>
+      </tr>
+      <tr>
+        <td>Example</td>
+        <td>Dog is an Animal.</td>
+        <td>Car has an Engine.</td>
+      </tr>
+    </table>
+
+    <h3>5. How to Choose?</h3>
+    <p>Ask yourself these questions:</p>
+    <ul>
+      <li>Is one class genuinely a type of another class? Consider Inheritance.</li>
+      <li>Does one class need to use another object's functionality? Consider Composition.</li>
+    </ul>
+
+    <h3>6. Common Design Mistake</h3>
+    <p>Imagine you want to create a Car class. A car is not a type of Engine. Therefore, this is a poor design:</p>
+    <div class="code-block"># Poor design
+class Engine:
+    def start(self):
+        print("Engine started.")
+
+
+class Car(Engine):
+    pass </div>
+    <p>A better design is to make Car contain an Engine object.</p>
+
+    <h3>7. Knowledge Check</h3>
+    <p><strong>Question 1:</strong> A Cat is an Animal. Which relationship?</p>
+    <p>Answer: Inheritance (IS-A).</p>
+    <p><strong>Question 2:</strong> A Computer has a Keyboard. Which relationship?</p>
+    <p>Answer: Composition (HAS-A), if the Computer owns and manages the Keyboard in the chosen model.</p>
+    <p><strong>Question 3:</strong> A Teacher works at a School but can exist independently. Which relationship?</p>
+    <p>Answer: Aggregation.</p>
+
+    <h3>8. Practice Exercises</h3>
+    <p>Identify the best relationship for each example:</p>
+    <ol>
+      <li>Bird and Animal.</li>
+      <li>House and Room.</li>
+      <li>School and Teacher.</li>
+      <li>Smartphone and Battery.</li>
+      <li>Manager and Employee.</li>
+    </ol>
+    <p>Then write one Python example using Inheritance and another using Composition.</p>
+
+    <h3>Summary</h3>
+    <p><strong>Inheritance = IS-A.</strong> A child class is a specialized type of its parent.</p>
+    <p><strong>Composition = HAS-A.</strong> One object contains and uses another object.</p>
+    <p>Choose the relationship that best represents the real-world design.</p>
+  `
+},{
+  title: "🔴 isinstance() and issubclass()",
+  content: `
+    <h2>isinstance() and issubclass() in Python</h2>
+
+    <h3>1. What Are These Functions?</h3>
+    <p>Python provides two built-in functions that help us check relationships between objects and classes.</p>
+    <ul>
+      <li><code>isinstance()</code> checks whether an object belongs to a particular class or its subclasses.</li>
+      <li><code>issubclass()</code> checks whether one class is a subclass of another class.</li>
+    </ul>
+
+    <h3>2. isinstance() Function</h3>
+    <p><strong>Syntax:</strong></p>
+    <div class="code-block">isinstance(object, classinfo) </div>
+    <p>It returns either <code>True</code> or <code>False</code>.</p>
+
+    <h3>3. Basic Example</h3>
+    <div class="code-block">class Student:
+    pass
+
+
+student1 = Student()
+
+print(isinstance(student1, Student))
+print(isinstance(student1, str)) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">True
+False</div>
+
+    <p>Explanation:</p>
+    <ul>
+      <li>student1 is an object created from Student.</li>
+      <li>It is not a string object.</li>
+    </ul>
+
+    <h3>4. isinstance() with Inheritance</h3>
+    <div class="code-block">class Animal:
+    pass
+
+
+class Dog(Animal):
+    pass
+
+
+my_dog = Dog()
+
+print(isinstance(my_dog, Dog))
+print(isinstance(my_dog, Animal))</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">True
+True  </div>
+
+    <p>Why is the second result True? Because Dog inherits from Animal. A Dog object is also considered an instance of its parent class.</p>
+
+    <h3>5. isinstance() with Built-in Data Types</h3>
+    <div class="code-block">age = 23
+name = "Sarah"
+price = 99.5
+
+print(isinstance(age, int))
+print(isinstance(name, str))
+print(isinstance(price, float))
+print(isinstance(age, str))</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">True
+True
+True
+False</div>
+
+    <h3>6. issubclass() Function</h3>
+    <p><strong>Syntax:</strong></p>
+    <div class="code-block">issubclass(class, classinfo) </div>
+    <p>It checks whether a class inherits from another class.</p>
+
+    <h3>7. Basic Example</h3>
+    <div class="code-block">class Animal:
+    pass
+
+
+class Cat(Animal):
+    pass
+
+
+print(issubclass(Cat, Animal))
+print(issubclass(Animal, Cat)) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">True
+False</div>
+
+    <p>Cat is a subclass of Animal, but Animal is not a subclass of Cat.</p>
+
+    <h3>8. Checking Multiple Classes</h3>
+    <p>Both functions can accept a tuple of classes as the second argument.</p>
+    <div class="code-block">class Student:
+    pass
+
+
+student1 = Student()
+
+print(isinstance(student1, (Student, str)))
+print(isinstance(student1, (int, float)))  </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">True
+False</div>
+
+    <h3>9. Comparison</h3>
+    <table>
+      <tr>
+        <th>isinstance()</th>
+        <th>issubclass()</th>
+      </tr>
+      <tr>
+        <td>Checks an object.</td>
+        <td>Checks a class.</td>
+      </tr>
+      <tr>
+        <td>Object and class are supplied.</td>
+        <td>Child and parent classes are supplied.</td>
+      </tr>
+      <tr>
+        <td>Checks whether an object is an instance of a class.</td>
+        <td>Checks whether one class inherits from another.</td>
+      </tr>
+    </table>
+
+    <h3>10. Common Mistake</h3>
+    <div class="code-block">class Animal:
+    pass
+
+
+class Dog(Animal):
+    pass
+
+
+dog1 = Dog()
+
+print(isinstance(dog1, Animal))  # True
+print(issubclass(Dog, Animal))   # True</div>
+    <p>Remember: <code>isinstance()</code> receives an object, while <code>issubclass()</code> receives classes.</p>
+
+    <h3>11. Practice Exercises</h3>
+    <p><strong>Exercise 1:</strong> Create Person and Teacher classes. Make Teacher inherit from Person. Check the relationship using both functions.</p>
+    <p><strong>Exercise 2:</strong> Create a Laptop class and an object called my_laptop. Check whether it is an instance of Laptop and str.</p>
+
+    <h3>Summary</h3>
+    <p><code>isinstance()</code> checks objects.</p>
+    <p><code>issubclass()</code> checks class inheritance.</p>
+    <p>Both functions return Boolean values: <strong>True</strong> or <strong>False</strong>.</p>
+  `
+},{
+  title: "🔴 Constructor vs Destructor",
+  content: `
+    <h2> Constructor vs Destructor in Python</h2>
+
+    <h3>1. What is a Constructor?</h3>
+    <p>A <strong>constructor</strong> is commonly described as a special part of a class used when creating and initializing an object.</p>
+    <p>In Python, <code>__init__()</code> is the initializer method. It runs automatically after a new instance has been created.</p>
+    <p>It is used to give an object its initial attributes and values.</p>
+
+    <h3>2. Constructor Example</h3>
+    <div class="code-block">class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def show_info(self):
+        print("Name:", self.name)
+        print("Age:", self.age)
+
+
+student1 = Student("Sarah", 20)
+student1.show_info() </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Name: Sarah
+Age: 20 </div>
+
+    <h3>3. How Does It Work?</h3>
+    <ol>
+      <li>Python creates a new Student object.</li>
+      <li>Python automatically calls <code>__init__()</code>.</li>
+      <li>The name and age values are passed into the initializer.</li>
+      <li>The object stores the values in its attributes.</li>
+    </ol>
+
+    <h3>4. What is a Destructor?</h3>
+    <p>A <strong>destructor</strong> is a special method that Python may call when an object is about to be finalized.</p>
+    <p>Python uses <code>__del__()</code> for this purpose.</p>
+    <p>It may be used for cleanup, but it is not guaranteed to run at a particular time or in a predictable order.</p>
+
+    <h3>5. Destructor Example</h3>
+    <div class="code-block">class Student:
+    def __init__(self, name):
+        self.name = name
+        print(self.name, "object created.")
+
+    def __del__(self):
+        print(self.name, "object is being finalized.")
+
+
+student1 = Student("Sarah")
+
+del student1
+
+print("Program continues...")</div>
+
+    <strong>Possible Output:</strong>
+    <div class="code-block">Sarah object created.
+Sarah object is being finalized.
+Program continues...</div>
+
+    <p><strong>Important:</strong> This output is common in simple Python examples, but the exact timing of <code>__del__()</code> is not guaranteed across Python implementations or program shutdown.</p>
+
+    <h3>6. What Does del Do?</h3>
+    <p>The <code>del</code> statement removes a reference or binding. It does not directly guarantee that the object will immediately be destroyed.</p>
+    <div class="code-block">class Student:
+    def __init__(self, name):
+        self.name = name
+
+
+student1 = Student("Sarah")
+student2 = student1
+
+del student1
+
+print(student2.name) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Sarah </div>
+
+    <p>Why? Because student2 still refers to the same Student object.</p>
+
+    <h3>7. Constructor vs Destructor</h3>
+    <table>
+      <tr>
+        <th>Constructor / Initializer</th>
+        <th>Destructor / Finalizer</th>
+      </tr>
+      <tr>
+        <td><code>__init__()</code></td>
+        <td><code>__del__()</code></td>
+      </tr>
+      <tr>
+        <td>Initializes an object.</td>
+        <td>May perform finalization when an object is collected.</td>
+      </tr>
+      <tr>
+        <td>Called automatically after object creation.</td>
+        <td>May be called when an object is about to be finalized.</td>
+      </tr>
+      <tr>
+        <td>Used to set initial attributes.</td>
+        <td>Can perform limited cleanup.</td>
+      </tr>
+      <tr>
+        <td>Commonly used in everyday Python classes.</td>
+        <td>Rarely needed in everyday Python programming.</td>
+      </tr>
+    </table>
+
+    <h3>8. Real-World Analogy</h3>
+    <p>Imagine renting a classroom:</p>
+    <ul>
+      <li><strong>Initialization:</strong> Preparing the classroom before students use it.</li>
+      <li><strong>Finalization:</strong> Performing some cleanup when the classroom object is no longer needed.</li>
+    </ul>
+    <p>However, Python programmers should not depend on <code>__del__()</code> to close important resources at an exact time.</p>
+
+    <h3>9. Better Way to Manage Resources</h3>
+    <p>For files, Python provides context managers using the <code>with</code> statement. This ensures the file is closed when the block finishes, even if an exception occurs.</p>
+    <div class="code-block">with open("notes.txt", "w") as file:
+    file.write("Hello, Python!")
+
+print("File operation finished.")</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">File operation finished.</div>
+
+    <p>The file is automatically closed when the <code>with</code> block ends. You do not need to write a destructor for this.</p>
+
+    <h3>10. Knowledge Check</h3>
+    <p><strong>Question 1:</strong> Which method initializes an object's attributes?</p>
+    <p>Answer: <code>__init__()</code>.</p>
+    <p><strong>Question 2:</strong> Which method is associated with object finalization?</p>
+    <p>Answer: <code>__del__()</code>.</p>
+    <p><strong>Question 3:</strong> Does <code>del student1</code> always destroy the object immediately?</p>
+    <p>Answer: No. It removes that reference. Other references may still exist.</p>
+
+    <h3>11. Practice Exercises</h3>
+    <p><strong>Exercise 1:</strong> Create a Book class with an initializer that accepts title and author. Display both values.</p>
+    <p><strong>Exercise 2:</strong> Create a Laptop class with an initializer and a <code>__del__()</code> method. Experiment with creating and deleting references.</p>
+    <p><strong>Exercise 3:</strong> Open a text file using <code>with open()</code> and write three lines. Explain why a context manager is useful.</p>
+
+    <h3>Summary</h3>
+    <p><code>__init__()</code> initializes an object after it is created.</p>
+    <p><code>__del__()</code> is associated with object finalization, but its timing is not guaranteed.</p>
+    <p><strong>Remember:</strong> Use context managers for reliable resource cleanup instead of depending on destructors.</p>
+  `
+},{
+  title: "🔴 What are Magic Methods?",
+  content: `
+    <h2>What are Magic Methods in Python?</h2>
+
+    <h3>1. What are Magic Methods?</h3>
+    <p><strong>Magic Methods</strong> are special methods in Python that have double underscores before and after their names.</p>
+    <p>They are also called <strong>Dunder Methods</strong> (Double UNDERscore methods).</p>
+    <p>Examples:</p>
+    <ul>
+      <li><code>__init__()</code></li>
+      <li><code>__str__()</code></li>
+      <li><code>__repr__()</code></li>
+      <li><code>__len__()</code></li>
+      <li><code>__add__()</code></li>
+    </ul>
+
+    <h3>2. Why Do We Need Magic Methods?</h3>
+    <p>Magic methods allow our own classes to work with Python's built-in operations.</p>
+    <p>For example, Python already knows how to:</p>
+    <ul>
+      <li>Display an object using print().</li>
+      <li>Find the length using len().</li>
+      <li>Add numbers using +.</li>
+      <li>Compare values using ==.</li>
+    </ul>
+    <p>Magic methods allow us to define how these operations should behave with our own objects.</p>
+
+    <h3>3. Example: __init__()</h3>
+    <div class="code-block">class Student:
+    def __init__(self, name):
+        self.name = name
+
+
+student1 = Student("Sarah")
+
+print(student1.name)  </div>
+    <strong>Output:</strong>
+    <div class="code-block">Sarah </div>
+    <p>Python automatically calls <code>__init__()</code> when an instance is initialized.</p>
+
+    <h3>4. Example: __str__()</h3>
+    <div class="code-block">class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def __str__(self):
+        return self.name
+
+
+student1 = Student("Sarah")
+
+print(student1) </div>
+    <strong>Output:</strong>
+    <div class="code-block">Sarah</div>
+    <p>The <code>__str__()</code> method controls the readable string representation of an object.</p>
+
+    <h3>5. Example: __len__()</h3>
+    <div class="code-block">class Classroom:
+    def __init__(self, students):
+        self.students = students
+
+    def __len__(self):
+        return len(self.students)
+
+
+room = Classroom(["Sarah", "John", "Alex"])
+
+print(len(room))</div>
+    <strong>Output:</strong>
+    <div class="code-block">3</div>
+
+    <h3>6. Common Magic Methods</h3>
+    <table>
+      <tr><th>Method</th><th>Purpose</th></tr>
+      <tr><td><code>__init__()</code></td><td>Initialize an object.</td></tr>
+      <tr><td><code>__str__()</code></td><td>Readable string representation.</td></tr>
+      <tr><td><code>__repr__()</code></td><td>Developer-oriented representation.</td></tr>
+      <tr><td><code>__len__()</code></td><td>Define behavior for len().</td></tr>
+      <tr><td><code>__add__()</code></td><td>Define behavior for +.</td></tr>
+      <tr><td><code>__eq__()</code></td><td>Define behavior for ==.</td></tr>
+      <tr><td><code>__lt__()</code></td><td>Define behavior for less than.</td></tr>
+      <tr><td><code>__getitem__()</code></td><td>Define indexed access with [].</td></tr>
+    </table>
+
+    <h3>7. Important Rules</h3>
+    <ul>
+      <li>Magic methods usually have double underscores on both sides.</li>
+      <li>Python automatically invokes many of them through normal operations.</li>
+      <li>You can define or override them inside your own classes.</li>
+      <li>They help custom objects behave naturally in Python.</li>
+    </ul>
+
+    <h3>8. Practice Exercises</h3>
+    <p><strong>Exercise 1:</strong> Create a Student class with an __init__() method and a __str__() method.</p>
+    <p><strong>Exercise 2:</strong> Create a Team class that stores a list of players and uses __len__() to return the number of players.</p>
+    <p><strong>Exercise 3:</strong> Research what __eq__() does and write a simple example.</p>
+
+    <h3>Summary</h3>
+    <p>Magic methods allow custom Python objects to interact with built-in Python operations. They are also known as <strong>Dunder Methods</strong>.</p>
+  `
+},
+{
+  title: "🔴 __str__() Method",
+  content: `
+    <h2>The __str__() Method</h2>
+
+    <h3>1. What is __str__()?</h3>
+    <p><code>__str__()</code> is a special method in Python that defines how an object should be displayed as a readable string.</p>
+
+    <p>It is commonly called automatically when we use:</p>
+    <ul>
+      <li><code>print(object)</code></li>
+      <li><code>str(object)</code></li>
+    </ul>
+
+    <p>It helps us display meaningful information about an object instead of Python's default object representation.</p>
+
+    <h3>2. Without __str__()</h3>
+    <div class="code-block">class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+
+student1 = Student("Sarah", 20)
+
+print(student1) </div>
+
+    <strong>Possible Output:</strong>
+    <div class="code-block"><__main__.Student object at 0x...></div>
+
+    <p>Without a custom <code>__str__()</code> method, Python displays a default representation that is not very meaningful to users.</p>
+
+    <h3>3. With __str__()</h3>
+    <div class="code-block">class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def __str__(self):
+        return f"Student Name: {self.name} | Age: {self.age}"
+
+
+student1 = Student("Sarah", 20)
+
+print(student1)</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Student Name: Sarah | Age: 20</div>
+
+    <h3>4. How Does __str__() Work?</h3>
+    <p>Let's understand what happens when Python executes <code>print(student1)</code>.</p>
+    <ol>
+      <li>Python receives the student1 object.</li>
+      <li>Python looks for the object's <code>__str__()</code> method.</li>
+      <li>The method creates and returns a string.</li>
+      <li><code>print()</code> displays the returned string.</li>
+    </ol>
+
+    <p>For example:</p>
+    <div class="code-block">print(student1)
+
+# Python effectively requests:
+student1.__str__()</div>
+
+    <h3>5. Using str() Function</h3>
+    <p>The built-in <code>str()</code> function also uses <code>__str__()</code>.</p>
+    <div class="code-block">class Product:
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+    def __str__(self):
+        return f"{self.name} costs\${self.price:.2f}"
+product1 = Product("Keyboard", 25)
+
+print(str(product1))</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Keyboard costs $25.00</div>
+
+    <h3>6. Real-World Example: Bank Account</h3>
+    <p>Imagine a bank account containing an owner's name and account balance.</p>
+    <p>We can use <code>__str__()</code> to display the account information clearly.</p>
+
+    <div class="code-block">class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self.__balance = balance
+
+    def __str__(self):
+        return f"Account Owner: {self.owner} | Balance:\${self.price:.2f}"
+
+
+account1 = BankAccount("Alex", 1500)
+
+print(account1)</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Account Owner: Alex | Balance: $1500.00 </div>
+
+    <p><strong>Important:</strong> Notice that we used <code>self.__balance</code> in both the constructor and <code>__str__()</code> method.</p>
+
+    <p>Why?</p>
+    <ul>
+      <li><code>self.__balance</code> is the private attribute created in the constructor.</li>
+      <li><code>self.balance</code> is a different attribute name.</li>
+      <li>Using the wrong name can cause an <code>AttributeError</code>.</li>
+    </ul>
+
+    <h3>7. Example: Multiple Objects</h3>
+    <div class="code-block">class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+    def __str__(self):
+        return f"{self.name} is in Grade {self.grade}"
+
+
+student1 = Student("Sarah", 5)
+student2 = Student("John", 6)
+student3 = Student("Alex", 4)
+
+print(student1)
+print(student2)
+print(student3) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Sarah is in Grade 5
+John is in Grade 6
+Alex is in Grade 4 </div>
+
+    <h3>8. Example: Library Book</h3>
+    <div class="code-block">class Book:
+    def __init__(self, title, author, year):
+        self.title = title
+        self.author = author
+        self.year = year
+
+    def __str__(self):
+        return (
+            f"Book: {self.title}\\n"
+            f"Author: {self.author}\\n"
+            f"Published: {self.year}"
+        )
+
+
+book1 = Book("Python Basics", "John Smith", 2025)
+
+print(book1) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Book: Python Basics
+Author: John Smith
+Published: 2025</div>
+
+    <h3>9. Important Rules of __str__()</h3>
+    <ul>
+      <li>It must return a string (str).</li>
+      <li>It should provide a readable description of the object.</li>
+      <li>Python calls it automatically through <code>print()</code> and <code>str()</code>.</li>
+      <li>It can access the object's attributes using <code>self</code>.</li>
+      <li>It can format values using f-strings.</li>
+      <li>If __str__() is not defined, Python can fall back to __repr__().</li>
+    </ul>
+
+    <h3>10. Common Mistake</h3>
+    <p><strong>Incorrect:</strong> Returning a number instead of a string.</p>
+    <div class="code-block">class Student:
+    def __init__(self, age):
+        self.age = age
+
+    def __str__(self):
+        return self.age
+
+
+student1 = Student(20)
+print(student1)</div>
+
+    <strong>Error:</strong>
+    <div class="code-block">TypeError: __str__ returned non-string (type int)</div>
+
+    <p><strong>Correct:</strong> Convert the value into a string.</p>
+    <div class="code-block">class Student:
+    def __init__(self, age):
+        self.age = age
+
+    def __str__(self):
+        return str(self.age)
+
+
+student1 = Student(20)
+print(student1) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">20</div>
+
+    <h3>11. __str__() vs Regular Method</h3>
+    <table>
+      <tr>
+        <th>__str__()</th>
+        <th>Regular Method</th>
+      </tr>
+      <tr>
+        <td>Special method.</td>
+        <td>Normal method created by the programmer.</td>
+      </tr>
+      <tr>
+        <td>Called automatically by print() and str().</td>
+        <td>Usually called explicitly.</td>
+      </tr>
+      <tr>
+        <td>Must return a string.</td>
+        <td>Can return different data types.</td>
+      </tr>
+      <tr>
+        <td>Defines the readable representation of an object.</td>
+        <td>Performs a specific operation.</td>
+      </tr>
+    </table>
+
+    <h3>12. Practice Exercises</h3>
+
+    <p><strong>Exercise 1: Student Information</strong></p>
+    <ul>
+      <li>Create a Student class.</li>
+      <li>Add name, age, and grade attributes.</li>
+      <li>Define a __str__() method.</li>
+      <li>Display the student information using print().</li>
+    </ul>
+
+    <p><strong>Exercise 2: Laptop Information</strong></p>
+    <ul>
+      <li>Create a Laptop class.</li>
+      <li>Add brand, model, and price.</li>
+      <li>Use __str__() to display all information.</li>
+    </ul>
+
+    <p><strong>Exercise 3: Course Information</strong></p>
+    <ul>
+      <li>Create a Course class.</li>
+      <li>Add course_name, duration, and fee.</li>
+      <li>Display the information in a readable format.</li>
+    </ul>
+
+    <h3>13. Knowledge Check</h3>
+    <p><strong>1. What is the purpose of __str__()?</strong></p>
+    <p>Answer: To define a readable string representation of an object.</p>
+
+    <p><strong>2. Which built-in function uses __str__()?</strong></p>
+    <p>Answer: print() and str().</p>
+
+    <p><strong>3. What data type must __str__() return?</strong></p>
+    <p>Answer: String (str).</p>
+
+    <p><strong>4. What happens if __str__() returns an integer?</strong></p>
+    <p>Answer: Python raises a TypeError.</p>
+
+    <h3>Summary</h3>
+    <p><code>__str__()</code> is a Python magic method that controls how an object is displayed as a readable string.</p>
+    <p><strong>Remember:</strong></p>
+    <ul>
+      <li><code>print(object)</code> uses the object's string representation.</li>
+      <li><code>str(object)</code> requests a string representation.</li>
+      <li><code>__str__()</code> must return a string.</li>
+    </ul>
+  `
+},{
+  title: "🔴 __repr__() Method",
+  content: `
+    <h2>🔴 The __repr__() Method</h2>
+
+    <h3>1. What is __repr__()?</h3>
+    <p><code>__repr__()</code> is a special method that defines the official string representation of an object.</p>
+    <p>It is mainly intended for developers. Its goal is to provide a clear and useful representation that helps understand or debug an object.</p>
+
+    <h3>2. Basic Example</h3>
+    <div class="code-block">class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def __repr__(self):
+        return f"Student(name={self.name!r}, age={self.age})"
+
+
+student1 = Student("Sarah", 20)
+
+print(repr(student1)) </div>
+    <strong>Output:</strong>
+    <div class="code-block">Student(name='Sarah', age=20)  </div>
+
+    <h3>3. What Does repr() Do?</h3>
+    <p>The built-in <code>repr()</code> function asks an object for its official representation.</p>
+    <div class="code-block">name = "Sarah"
+
+print(str(name))
+print(repr(name))</div>
+    <strong>Output:</strong>
+    <div class="code-block">Sarah
+'Sarah' </div>
+    <p>Notice that repr() includes quotation marks around the string. This makes the representation more explicit.</p>
+
+    <h3>4. __str__() vs __repr__()</h3>
+    <div class="code-block">class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def __str__(self):
+        return f"{self.name} is {self.age} years old."
+
+    def __repr__(self):
+        return f"Student(name={self.name!r}, age={self.age})"
+
+
+student1 = Student("Sarah", 20)
+
+print(str(student1))
+print(repr(student1)) </div>
+    <strong>Output:</strong>
+    <div class="code-block">Sarah is 20 years old.
+Student(name='Sarah', age=20)</div>
+
+    <h3>5. When Is __repr__() Used?</h3>
+    <p>Python often uses __repr__() when displaying an object in the interactive interpreter or when displaying objects inside a list.</p>
+    <div class="code-block">class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def __repr__(self):
+        return f"Student({self.name!r})"
+
+
+students = [
+    Student("Sarah"),
+    Student("John"),
+    Student("Alex")
+]
+
+print(students) </div>
+    <strong>Output:</strong>
+    <div class="code-block">[Student('Sarah'), Student('John'), Student('Alex')]</div>
+
+    <h3>6. Why Is !r Used?</h3>
+    <p>Inside an f-string, <code>!r</code> converts a value using repr(). It is especially useful for displaying strings with quotation marks.</p>
+    <div class="code-block">name = "Sarah"
+
+print(f"Name: {name}")
+print(f"Name: {name!r}") </div>
+    <strong>Output:</strong>
+    <div class="code-block">Name: Sarah
+Name: 'Sarah'</div>
+
+    <h3>7. Comparison</h3>
+    <table>
+      <tr><th>__str__()</th><th>__repr__()</th></tr>
+      <tr><td>User-friendly representation.</td><td>Developer-oriented representation.</td></tr>
+      <tr><td>Used by str() and print().</td><td>Used by repr() and commonly in containers.</td></tr>
+      <tr><td>Focuses on readability.</td><td>Focuses on clarity and debugging.</td></tr>
+      <tr><td>May be a descriptive sentence.</td><td>Often resembles a constructor expression.</td></tr>
+    </table>
+
+    <h3>8. Important Rules</h3>
+    <ul>
+      <li>Both methods must return strings.</li>
+      <li>If __str__() is missing, str() can fall back to __repr__().</li>
+      <li>If neither is defined, Python uses a default object representation.</li>
+      <li>A useful __repr__() should be unambiguous.</li>
+    </ul>
+
+    <h3>9. Practice Exercises</h3>
+    <p><strong>Exercise 1:</strong> Create a Book class with __str__() and __repr__().</p>
+    <p><strong>Exercise 2:</strong> Create three Product objects and store them in a list. Use __repr__() to make the list easier to understand.</p>
+    <p><strong>Exercise 3:</strong> Explain why developers use repr() when debugging.</p>
+
+    <h3>Summary</h3>
+    <p><code>__str__()</code> creates a readable representation for users.</p>
+    <p><code>__repr__()</code> creates an informative representation for developers.</p>
+  `
+},{
+  title: "🔴 __len__() Method",
+  content: `
+    <h2>The __len__() Method</h2>
+
+    <h3>1. What is __len__()?</h3>
+    <p><code>__len__()</code> is a special method that defines what Python should return when we use the built-in <code>len()</code> function on an object.</p>
+    <p>Python already supports len() for strings, lists, tuples, and dictionaries.</p>
+    <div class="code-block">print(len("Python"))
+print(len([10, 20, 30]))
+print(len({"name": "Sarah", "age": 20}))  </div>
+    <strong>Output:</strong>
+    <div class="code-block">6
+3
+2</div>
+
+    <h3>2. Why Do We Need __len__()?</h3>
+    <p>Imagine you create your own Classroom class. You want Python to understand how many students are in the classroom when you call len().</p>
+    <p>You can define __len__() to make this possible.</p>
+
+    <h3>3. Basic Example</h3>
+    <div class="code-block">class Classroom:
+    def __init__(self, students):
+        self.students = students
+
+    def __len__(self):
+        return len(self.students)
+
+
+room1 = Classroom(["Sarah", "John", "Alex"])
+
+print(len(room1)) </div>
+    <strong>Output:</strong>
+    <div class="code-block">3 </div>
+
+    <h3>4. Understanding the Code</h3>
+    <ul>
+      <li>The Classroom class stores a list of students.</li>
+      <li><code>__len__()</code> returns the length of that list.</li>
+      <li><code>len(room1)</code> automatically calls room1.__len__().</li>
+      <li>The result is the number of students.</li>
+    </ul>
+
+    <h3>5. Real-World Example: Shopping Cart</h3>
+    <div class="code-block">class ShoppingCart:
+    def __init__(self):
+        self.items = []
+
+    def add_item(self, item):
+        self.items.append(item)
+
+    def __len__(self):
+        return len(self.items)
+
+
+cart = ShoppingCart()
+
+cart.add_item("Laptop")
+cart.add_item("Mouse")
+cart.add_item("Keyboard")
+
+print("Items in cart:", len(cart)) </div>
+    <strong>Output:</strong>
+    <div class="code-block">Items in cart: 3</div>
+
+    <h3>6. Important Rules</h3>
+    <ul>
+      <li>__len__() must return a non-negative integer.</li>
+      <li>It should return the number of elements or another meaningful length.</li>
+      <li>Python automatically calls it through len().</li>
+      <li>If the object has no supported length behavior, len() raises TypeError.</li>
+    </ul>
+
+    <h3>7. What Happens If We Do Not Define It?</h3>
+    <div class="code-block">class Classroom:
+    pass
+
+
+room1 = Classroom()
+
+print(len(room1))</div>
+    <strong>Output:</strong>
+    <div class="code-block">TypeError: object of type 'Classroom' has no len() </div>
+    <p>Python does not know how to calculate the length of our custom object.</p>
+
+    <h3>8. Practice Exercises</h3>
+    <p><strong>Exercise 1:</strong> Create a Team class that stores player names. Use len() to count players.</p>
+    <p><strong>Exercise 2:</strong> Create a Library class that stores book titles. Display the total number of books using len().</p>
+    <p><strong>Exercise 3:</strong> Create a Playlist class that stores song names. Use len() to count songs.</p>
+
+    <h3>Summary</h3>
+    <p><code>__len__()</code> allows custom objects to work with Python's built-in len() function.</p>
+    <p><strong>Remember:</strong> len(object) calls object.__len__().</p>
+  `
+},{
+  title: "🔴 Operator Overloading",
+  content: `
+    <h2> Operator Overloading in Python</h2>
+
+    <h3>1. What is Operator Overloading?</h3>
+    <p><strong>Operator Overloading</strong> means defining how operators such as +, -, *, ==, and &lt; should work with objects of our own classes.</p>
+    <p>Python already knows how to use + with numbers and strings.</p>
+    <div class="code-block">print(10 + 20)
+print("Hello " + "Python")</div>
+    <strong>Output:</strong>
+    <div class="code-block">30
+Hello Python</div>
+    <p>But what should + mean when we use it with two Student objects or two Book objects? We can define that behavior ourselves.</p>
+
+    <h3>2. The __add__() Method</h3>
+    <p>The <code>__add__()</code> method defines how the + operator works with objects.</p>
+    <div class="code-block">class Number:
+    def __init__(self, value):
+        self.value = value
+
+    def __add__(self, other):
+        return self.value + other.value
+
+
+num1 = Number(10)
+num2 = Number(20)
+
+print(num1 + num2) </div>
+    <strong>Output:</strong>
+    <div class="code-block">30</div>
+
+    <h3>3. Understanding the Code</h3>
+    <ul>
+      <li>num1 and num2 are Number objects.</li>
+      <li>When Python evaluates <code>num1 + num2</code>, it calls <code>num1.__add__(num2)</code>.</li>
+      <li>The method adds the two stored values.</li>
+      <li>It returns 30.</li>
+    </ul>
+
+    <h3>4. The __sub__() Method</h3>
+    <p>We can define how the minus operator works using <code>__sub__()</code>.</p>
+    <div class="code-block">class Number:
+    def __init__(self, value):
+        self.value = value
+
+    def __sub__(self, other):
+        return self.value - other.value
+
+
+num1 = Number(50)
+num2 = Number(20)
+
+print(num1 - num2)</div>
+    <strong>Output:</strong>
+    <div class="code-block">30 </div>
+
+    <h3>5. Common Operator Magic Methods</h3>
+    <table>
+      <tr><th>Operator</th><th>Magic Method</th></tr>
+      <tr><td>+</td><td>__add__()</td></tr>
+      <tr><td>-</td><td>__sub__()</td></tr>
+      <tr><td>*</td><td>__mul__()</td></tr>
+      <tr><td>/</td><td>__truediv__()</td></tr>
+      <tr><td>//</td><td>__floordiv__()</td></tr>
+      <tr><td>%</td><td>__mod__()</td></tr>
+      <tr><td>==</td><td>__eq__()</td></tr>
+      <tr><td>!=</td><td>__ne__()</td></tr>
+      <tr><td>&lt;</td><td>__lt__()</td></tr>
+      <tr><td>&gt;</td><td>__gt__()</td></tr>
+    </table>
+
+    <h3>6. Example: Comparing Student Scores</h3>
+    <div class="code-block">class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+
+    def __gt__(self, other):
+        return self.score > other.score
+
+
+student1 = Student("Sarah", 95)
+student2 = Student("John", 85)
+
+print(student1 > student2) </div>
+    <strong>Output:</strong>
+    <div class="code-block">True </div>
+    <p>Python uses the __gt__() method to compare the two Student objects.</p>
+
+    <h3>7. Example: Comparing Two Products</h3>
+    <div class="code-block">
+class Product:
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+    def __eq__(self, other):
+        if not isinstance(other, Product):
+            return NotImplemented
+
+        return self.price == other.price
+
+
+product1 = Product("Mouse", 20)
+product2 = Product("Keyboard", 20)
+
+print(product1 == product2)
+    </div>
+    <strong>Output:</strong>
+    <div class="code-block">True</div>
+    <p>They have different names but equal prices. Our custom comparison checks only the price.</p>
+
+    <h3>8. Why Is Operator Overloading Useful?</h3>
+    <ul>
+      <li>Makes custom objects easier to use.</li>
+      <li>Allows natural mathematical operations.</li>
+      <li>Supports custom comparisons.</li>
+      <li>Makes code easier to read when the operator's meaning is clear.</li>
+    </ul>
+
+    <h3>9. Important Rules</h3>
+    <ul>
+      <li>Operator overloading does not change how operators work globally.</li>
+      <li>It defines behavior for your custom class.</li>
+      <li>Methods should return sensible results.</li>
+      <li>Use operators only when their meaning is clear and intuitive.</li>
+      <li>Use NotImplemented when an operation is not supported for the other operand type.</li>
+    </ul>
+
+    <h3>10. Practice Exercises</h3>
+    <p><strong>Exercise 1:</strong> Create a Distance class with __add__() to add two distances measured in meters.</p>
+    <p><strong>Exercise 2:</strong> Create a Product class with __lt__() to compare product prices.</p>
+    <p><strong>Exercise 3:</strong> Create a Score class with __add__() to combine two students' scores.</p>
+
+    <h3>Summary</h3>
+    <p>Operator Overloading allows us to define how Python operators behave with custom objects using special methods.</p>
+    <p><strong>Example:</strong> + uses __add__(), while == uses __eq__().</p>
+  `
+},{
+  title: "🟢 Student Management System",
+  content: `
+    <h2>🟢 OOP Project 01: Student Management System</h2>
+
+    <h3>1. Project Overview</h3>
+    <p>Build a Student Management System using Python OOP.</p>
+    <p>The application will allow a school to store student information, display records, calculate average marks, and search for students.</p>
+
+    <h3>2. Project Objectives</h3>
+    <ul>
+      <li>Create and manage Student objects.</li>
+      <li>Store multiple students in a collection.</li>
+      <li>Calculate average marks.</li>
+      <li>Search for students by ID.</li>
+      <li>Display student information.</li>
+    </ul>
+
+    <h3>3. Required Classes</h3>
+    <table>
+      <tr><th>Class</th><th>Responsibility</th></tr>
+      <tr><td>Student</td><td>Store individual student information.</td></tr>
+      <tr><td>StudentManager</td><td>Manage multiple student objects.</td></tr>
+    </table>
+
+    <h3>4. Complete Example</h3>
+    <div class="code-block">class Student:
+    def __init__(self, student_id, name, age, marks):
+        self.student_id = student_id
+        self.name = name
+        self.age = age
+        self.marks = marks
+
+    def calculate_average(self):
+        if not self.marks:
+            return 0
+        return sum(self.marks) / len(self.marks)
+
+    def __str__(self):
+        return (
+            f"ID: {self.student_id} | "
+            f"Name: {self.name} | "
+            f"Age: {self.age} | "
+            f"Average: {self.calculate_average():.2f}"
+        )
+
+
+class StudentManager:
+    def __init__(self):
+        self.students = []
+
+    def add_student(self, student):
+        self.students.append(student)
+        print("Student added successfully.")
+
+    def show_students(self):
+        if not self.students:
+            print("No students found.")
+            return
+
+        for student in self.students:
+            print(student)
+
+    def search_student(self, student_id):
+        for student in self.students:
+            if student.student_id == student_id:
+                return student
+        return None
+
+
+manager = StudentManager()
+
+student1 = Student(101, "Sarah", 18, [85, 90, 95])
+student2 = Student(102, "John", 19, [75, 80, 85])
+
+manager.add_student(student1)
+manager.add_student(student2)
+
+print("\\nStudent Records:")
+manager.show_students()
+
+print("\\nSearching for ID 101:")
+result = manager.search_student(101)
+
+if result:
+    print(result)
+else:
+    print("Student not found.") </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Student added successfully.
+Student added successfully.
+
+Student Records:
+ID: 101 | Name: Sarah | Age: 18 | Average: 90.00
+ID: 102 | Name: John | Age: 19 | Average: 80.00
+
+Searching for ID 101:
+ID: 101 | Name: Sarah | Age: 18 | Average: 90.00 </div>
+
+    <h3>5. OOP Concepts Used</h3>
+    <ul>
+      <li>Classes and Objects</li>
+      <li>Constructors and Attributes</li>
+      <li>Instance Methods</li>
+      <li>Composition / Object Relationships</li>
+      <li>__str__() Method</li>
+      <li>Lists of Objects</li>
+    </ul>
+
+    <h3>6. Student Challenges</h3>
+    <p><strong>Level 1:</strong></p>
+    <ul>
+      <li>Add a new student.</li>
+      <li>Display all students.</li>
+      <li>Calculate total and average marks.</li>
+    </ul>
+    <p><strong>Level 2:</strong></p>
+    <ul>
+      <li>Update student information.</li>
+      <li>Delete a student by ID.</li>
+      <li>Find the highest-scoring student.</li>
+    </ul>
+    <p><strong>Level 3:</strong></p>
+    <ul>
+      <li>Prevent duplicate student IDs.</li>
+      <li>Create a custom StudentNotFoundError.</li>
+      <li>Save and load student records using JSON.</li>
+    </ul>
+
+    <h3>7. Final Challenge</h3>
+    <p>Create a menu-driven application with these options:</p>
+    <ol>
+      <li>Add Student</li>
+      <li>View All Students</li>
+      <li>Search Student</li>
+      <li>Update Student</li>
+      <li>Delete Student</li>
+      <li>Exit</li>
+    </ol>
+
+    <h3>Project Deliverable</h3>
+    <p>Submit a working Python program, source code, and screenshots showing student records and search results.</p>
+  `
+},{
+  title: "🟢 Bank Account Management System",
+  content: `
+    <h2>🟢 OOP Project 02: Bank Account Management System</h2>
+
+    <h3>1. Project Overview</h3>
+    <p>Build a simple banking application that allows customers to create accounts, deposit money, withdraw money, and check their balances.</p>
+    <p>This project focuses on Encapsulation, Inheritance, Method Overriding, and Custom Exceptions.</p>
+
+    <h3>2. Required Features</h3>
+    <ul>
+      <li>Create a bank account.</li>
+      <li>Deposit money.</li>
+      <li>Withdraw money.</li>
+      <li>Check account balance.</li>
+      <li>Display account details.</li>
+      <li>Prevent invalid transactions.</li>
+    </ul>
+
+    <h3>3. Complete Example</h3>
+    <div class="code-block">class InsufficientBalanceError(Exception):
+    pass
+
+
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        if balance < 0:
+            raise ValueError("Initial balance cannot be negative.")
+
+        self.owner = owner
+        self.__balance = balance
+
+    def deposit(self, amount):
+        if amount <= 0:
+            raise ValueError("Deposit must be positive.")
+
+        self.__balance += amount
+        print("Deposit successful.")
+
+    def withdraw(self, amount):
+        if amount <= 0:
+            raise ValueError("Withdrawal must be positive.")
+
+        if amount > self.__balance:
+            raise InsufficientBalanceError("Not enough balance.")
+
+        self.__balance -= amount
+        print("Withdrawal successful.")
+
+    def get_balance(self):
+        return self.__balance
+
+    def __str__(self):
+        return f"Account Owner: {self.owner} | Balance: \${self.__balance:.2f}"
+
+
+class SavingsAccount(BankAccount):
+    def __init__(self, owner, balance=0, interest_rate=0.03):
+        super().__init__(owner, balance)
+        self.interest_rate = interest_rate
+
+    def add_interest(self):
+        interest = self.get_balance() * self.interest_rate
+        self.deposit(interest)
+
+
+account = SavingsAccount("Sarah", 1000)
+
+print(account)
+
+account.deposit(500)
+account.withdraw(200)
+
+print("Current balance:", account.get_balance())
+
+account.add_interest()
+
+print(account)</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Account Owner: Sarah | Balance: $1000.00
+Deposit successful.
+Withdrawal successful.
+Current balance: 1300.0
+Deposit successful.
+Account Owner: Sarah | Balance: $1339.00 </div>
+
+    <h3>4. OOP Concepts Used</h3>
+    <ul>
+      <li>Encapsulation using __balance.</li>
+      <li>Inheritance using SavingsAccount.</li>
+      <li>super() to initialize the parent class.</li>
+      <li>Custom Exceptions.</li>
+      <li>__str__() for account information.</li>
+    </ul>
+
+    <h3>5. Student Challenges</h3>
+    <ul>
+      <li>Create a CheckingAccount class.</li>
+      <li>Add transaction history.</li>
+      <li>Prevent negative deposits and withdrawals.</li>
+      <li>Add a transfer_money() method.</li>
+      <li>Create a custom InvalidAmountError.</li>
+      <li>Save account data using JSON.</li>
+    </ul>
+
+    <h3>6. Final Challenge</h3>
+    <p>Create a banking menu:</p>
+    <ol>
+      <li>Create Account</li>
+      <li>Deposit Money</li>
+      <li>Withdraw Money</li>
+      <li>Check Balance</li>
+      <li>View Transactions</li>
+      <li>Exit</li>
+    </ol>
+
+    <p><strong>Important:</strong> This is an educational simulation, not a real banking system. A production banking application requires secure authentication, persistent transaction storage, concurrency controls, and additional financial safeguards.</p>
+  `
+},{
+  title: "🟢 Library Management System",
+  content: `
+    <h2>🟢 OOP Project 03: Library Management System</h2>
+
+    <h3>1. Project Overview</h3>
+    <p>Create a library application that manages books and allows users to borrow and return them.</p>
+
+    <h3>2. Required Features</h3>
+    <ul>
+      <li>Add books.</li>
+      <li>Display all books.</li>
+      <li>Search books by title.</li>
+      <li>Borrow available books.</li>
+      <li>Return borrowed books.</li>
+      <li>Track book availability.</li>
+    </ul>
+
+    <h3>3. Required Classes</h3>
+    <table>
+      <tr><th>Class</th><th>Responsibility</th></tr>
+      <tr><td>Book</td><td>Store book information and availability.</td></tr>
+      <tr><td>Library</td><td>Manage the collection of books.</td></tr>
+      <tr><td>Member</td><td>Represent library members.</td></tr>
+    </table>
+
+    <h3>4. Complete Example</h3>
+    <div class="code-block">class BookNotAvailableError(Exception):
+    pass
+
+
+class Book:
+    def __init__(self, title, author):
+        self.title = title
+        self.author = author
+        self.is_available = True
+
+    def __str__(self):
+        status = "Available" if self.is_available else "Borrowed"
+        return f"{self.title} by {self.author} - {status}"
+
+
+class Member:
+    def __init__(self, name):
+        self.name = name
+        self.borrowed_books = []
+
+    def borrow_book(self, book):
+        if not book.is_available:
+            raise BookNotAvailableError(
+                f"{book.title} is not available."
+            )
+
+        book.is_available = False
+        self.borrowed_books.append(book)
+        print(self.name, "borrowed", book.title)
+
+    def return_book(self, book):
+        if book not in self.borrowed_books:
+            print("This member did not borrow that book.")
+            return
+
+        book.is_available = True
+        self.borrowed_books.remove(book)
+        print(self.name, "returned", book.title)
+
+
+class Library:
+    def __init__(self, name):
+        self.name = name
+        self.books = []
+
+    def add_book(self, book):
+        self.books.append(book)
+
+    def show_books(self):
+        print("\\nLibrary:", self.name)
+        for book in self.books:
+            print(book)
+
+    def search_book(self, title):
+        for book in self.books:
+            if book.title.lower() == title.lower():
+                return book
+        return None
+
+
+library = Library("HAB Library")
+
+book1 = Book("Python Basics", "John Smith")
+book2 = Book("Learn OOP", "Sarah Lee")
+
+library.add_book(book1)
+library.add_book(book2)
+
+member1 = Member("Alex")
+
+library.show_books()
+
+member1.borrow_book(book1)
+
+library.show_books()
+
+member1.return_book(book1)
+
+library.show_books() </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Library: HAB Library
+Python Basics by John Smith - Available
+Learn OOP by Sarah Lee - Available
+Alex borrowed Python Basics
+
+Library: HAB Library
+Python Basics by John Smith - Borrowed
+Learn OOP by Sarah Lee - Available
+Alex returned Python Basics
+
+Library: HAB Library
+Python Basics by John Smith - Available
+Learn OOP by Sarah Lee - Available</div>
+
+    <h3>5. OOP Concepts Used</h3>
+    <ul>
+      <li>Classes and Objects.</li>
+      <li>Composition and Aggregation.</li>
+      <li>Encapsulation.</li>
+      <li>Custom Exceptions.</li>
+      <li>Object Methods and __str__().</li>
+    </ul>
+
+    <h3>6. Student Challenges</h3>
+    <ul>
+      <li>Add a unique ID to every book.</li>
+      <li>Prevent duplicate book IDs.</li>
+      <li>Allow each member to borrow up to three books.</li>
+      <li>Search books by author.</li>
+      <li>Store borrowing history.</li>
+      <li>Save and load library data using JSON.</li>
+    </ul>
+
+    <h3>7. Final Challenge</h3>
+    <p>Create a complete library menu with Add Book, View Books, Search Book, Borrow Book, Return Book, and Exit options.</p>
+  `
+},{
+  title: "🟢 School Management System",
+  content: `
+    <h2>🟢 OOP Project 04: School Management System</h2>
+
+    <h3>1. Project Overview</h3>
+    <p>Build a school management application that organizes students, teachers, courses, and classes.</p>
+    <p>This is a larger project that combines several OOP concepts and class relationships.</p>
+
+    <h3>2. Required Classes</h3>
+    <table>
+      <tr><th>Class</th><th>Responsibility</th></tr>
+      <tr><td>Person</td><td>Shared name and age information.</td></tr>
+      <tr><td>Student</td><td>Student-specific information.</td></tr>
+      <tr><td>Teacher</td><td>Teacher-specific information.</td></tr>
+      <tr><td>Course</td><td>Course name and teacher.</td></tr>
+      <tr><td>School</td><td>Manage school records.</td></tr>
+    </table>
+
+    <h3>3. Complete Example</h3>
+    <div class="code-block">class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def show_info(self):
+        print("Name:", self.name)
+        print("Age:", self.age)
+
+
+class Student(Person):
+    def __init__(self, name, age, student_id):
+        super().__init__(name, age)
+        self.student_id = student_id
+
+    def show_info(self):
+        print("\\nStudent Information")
+        super().show_info()
+        print("Student ID:", self.student_id)
+
+
+class Teacher(Person):
+    def __init__(self, name, age, subject):
+        super().__init__(name, age)
+        self.subject = subject
+
+    def show_info(self):
+        print("\\nTeacher Information")
+        super().show_info()
+        print("Subject:", self.subject)
+
+
+class Course:
+    def __init__(self, course_name, teacher):
+        self.course_name = course_name
+        self.teacher = teacher
+        self.students = []
+
+    def enroll_student(self, student):
+        self.students.append(student)
+
+    def show_course(self):
+        print("\\nCourse:", self.course_name)
+        print("Teacher:", self.teacher.name)
+        print("Students:")
+
+        for student in self.students:
+            print("-", student.name)
+
+
+class School:
+    def __init__(self, name):
+        self.name = name
+        self.students = []
+        self.teachers = []
+        self.courses = []
+
+    def add_student(self, student):
+        self.students.append(student)
+
+    def add_teacher(self, teacher):
+        self.teachers.append(teacher)
+
+    def add_course(self, course):
+        self.courses.append(course)
+
+    def show_school(self):
+        print("\\nSchool:", self.name)
+        print("Total Students:", len(self.students))
+        print("Total Teachers:", len(self.teachers))
+        print("Total Courses:", len(self.courses))
+
+
+school = School("HAB Academy")
+
+student1 = Student("Sarah", 15, "S101")
+student2 = Student("John", 16, "S102")
+
+teacher1 = Teacher("Ms. Linda", 30, "Computer Science")
+
+course1 = Course("Python Programming", teacher1)
+
+course1.enroll_student(student1)
+course1.enroll_student(student2)
+
+school.add_student(student1)
+school.add_student(student2)
+school.add_teacher(teacher1)
+school.add_course(course1)
+
+school.show_school()
+course1.show_course()
+student1.show_info() </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">School: HAB Academy
+Total Students: 2
+Total Teachers: 1
+Total Courses: 1
+
+Course: Python Programming
+Teacher: Ms. Linda
+Students:
+- Sarah
+- John
+
+Student Information
+Name: Sarah
+Age: 15
+Student ID: S101    </div>
+
+    <h3>4. OOP Concepts Used</h3>
+    <ul>
+      <li>Inheritance: Student and Teacher inherit from Person.</li>
+      <li>Method Overriding: Student and Teacher customize show_info().</li>
+      <li>super(): Reuse Person initialization and behavior.</li>
+      <li>Composition and Aggregation: Courses refer to teachers and enroll students.</li>
+      <li>Polymorphism: Different person types provide their own show_info().</li>
+    </ul>
+
+    <h3>5. Student Challenges</h3>
+    <ul>
+      <li>Add a classroom and assign courses to it.</li>
+      <li>Add attendance records.</li>
+      <li>Add student marks and calculate grades.</li>
+      <li>Prevent duplicate student IDs.</li>
+      <li>Search students and teachers.</li>
+      <li>Save school information in JSON files.</li>
+    </ul>
+
+    <h3>6. Final Challenge</h3>
+    <p>Create a school administration menu with Student Management, Teacher Management, Course Management, Enrollment, and Reports.</p>
+  `
+},{
+  title: "🟢 Shopping Cart System",
+  content: `
+    <h2>🟢 OOP Project 05: Shopping Cart System</h2>
+
+    <h3>1. Project Overview</h3>
+    <p>Build a shopping cart application where customers can view products, add products to a cart, remove products, and calculate the total price.</p>
+
+    <h3>2. Required Features</h3>
+    <ul>
+      <li>Create product objects.</li>
+      <li>Add products to a shopping cart.</li>
+      <li>Remove products from a cart.</li>
+      <li>Calculate total cost.</li>
+      <li>Apply discounts.</li>
+      <li>Display a shopping receipt.</li>
+    </ul>
+
+    <h3>3. Complete Example</h3>
+    <div class="code-block">class ProductNotFoundError(Exception):
+    pass
+
+
+class Product:
+    def __init__(self, name, price):
+        if price < 0:
+            raise ValueError("Price cannot be negative.")
+
+        self.name = name
+        self.price = price
+
+    def __str__(self):
+        return f"{self.name} - \${self.price:.2f}"
+
+
+class ShoppingCart:
+    def __init__(self):
+        self.items = []
+
+    def add_product(self, product):
+        self.items.append(product)
+        print(product.name, "added to cart.")
+
+    def remove_product(self, product_name):
+        for product in self.items:
+            if product.name == product_name:
+                self.items.remove(product)
+                print(product_name, "removed.")
+                return
+
+        raise ProductNotFoundError(
+            product_name + " was not found in the cart."
+        )
+
+    def calculate_total(self):
+        return sum(product.price for product in self.items)
+
+    def apply_discount(self, percentage):
+        if not 0 <= percentage <= 100:
+            raise ValueError("Discount must be between 0 and 100.")
+
+        return self.calculate_total() * (1 - percentage / 100)
+
+    def __len__(self):
+        return len(self.items)
+
+    def show_cart(self):
+        print("\\nSHOPPING CART")
+
+        for product in self.items:
+            print(product)
+
+        print("Total items:", len(self))
+        print("Subtotal: $", format(self.calculate_total(), ".2f"))
+
+
+cart = ShoppingCart()
+
+product1 = Product("Laptop", 800)
+product2 = Product("Mouse", 25)
+product3 = Product("Keyboard", 45)
+
+cart.add_product(product1)
+cart.add_product(product2)
+cart.add_product(product3)
+
+cart.show_cart()
+
+print("\\nTotal after 10% discount: \$",
+      format(cart.apply_discount(10), ".2f")) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Laptop added to cart.
+Mouse added to cart.
+Keyboard added to cart.
+
+SHOPPING CART
+Laptop - $800.00
+Mouse - $25.00
+Keyboard - $45.00
+Total items: 3
+Subtotal: $ 870.00
+
+Total after 10% discount: $ 783.00 </div>
+
+    <h3>4. OOP Concepts Used</h3>
+    <ul>
+      <li>Classes and Objects.</li>
+      <li>Composition.</li>
+      <li>Encapsulation and Validation.</li>
+      <li>Custom Exceptions.</li>
+      <li>__str__() and __len__().</li>
+      <li>List Comprehensions and Generators.</li>
+    </ul>
+
+    <h3>5. Student Challenges</h3>
+    <ul>
+      <li>Add product quantities.</li>
+      <li>Prevent adding unavailable products.</li>
+      <li>Apply discount codes.</li>
+      <li>Calculate tax.</li>
+      <li>Generate a receipt.</li>
+      <li>Save shopping cart data in JSON.</li>
+    </ul>
+
+    <h3>6. Final Challenge</h3>
+    <p>Build a complete shopping application with Product Catalog, Add to Cart, Remove from Cart, Update Quantity, Checkout, and Receipt Generation.</p>
+  `
+},
+{
+  title: "🟢 Mini OOP Final Project",
+  content: `
+    <h2>🟢 Final Project: HAB Academy Management System</h2>
+
+    <h3>1. Project Overview</h3>
+    <p>Congratulations! You have reached the final project of the Python Object-Oriented Programming course.</p>
+    <p>Your task is to build a complete <strong>HAB Academy Management System</strong> using the OOP concepts you have studied.</p>
+
+    <h3>2. Project Scenario</h3>
+    <p>Imagine you are developing software for an educational academy. The academy needs a system to manage students, teachers, courses, enrollments, and student grades.</p>
+
+    <h3>3. Required Classes</h3>
+    <table>
+      <tr><th>Class</th><th>Responsibilities</th></tr>
+      <tr><td>Person</td><td>Common personal information.</td></tr>
+      <tr><td>Student</td><td>Student profile and grades.</td></tr>
+      <tr><td>Teacher</td><td>Teacher profile and subjects.</td></tr>
+      <tr><td>Course</td><td>Course information and enrollment.</td></tr>
+      <tr><td>Academy</td><td>Manage all academy records.</td></tr>
+    </table>
+
+    <h3>4. Required OOP Concepts</h3>
+    <ul>
+      <li>Classes and Objects.</li>
+      <li>Constructors and Attributes.</li>
+      <li>Instance, Class, and Static Methods.</li>
+      <li>Encapsulation.</li>
+      <li>Inheritance.</li>
+      <li>Method Overriding and super().</li>
+      <li>Polymorphism.</li>
+      <li>Abstraction.</li>
+      <li>Composition and Aggregation.</li>
+      <li>Magic Methods.</li>
+      <li>Custom Exceptions.</li>
+    </ul>
+
+    <h3>5. Starter Code</h3>
+    <div class="code-block">from abc import ABC, abstractmethod
+
+
+class Person(ABC):
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    @abstractmethod
+    def show_role(self):
+        pass
+
+    def show_info(self):
+        print("Name:", self.name)
+        print("Age:", self.age)
+
+
+class Student(Person):
+    def __init__(self, name, age, student_id):
+        super().__init__(name, age)
+        self.student_id = student_id
+        self.grades = []
+
+    def show_role(self):
+        print("Role: Student")
+
+    def add_grade(self, grade):
+        if not 0 <= grade <= 100:
+            raise ValueError("Grade must be between 0 and 100.")
+
+        self.grades.append(grade)
+
+    def calculate_average(self):
+        if not self.grades:
+            return 0
+
+        return sum(self.grades) / len(self.grades)
+
+    def __str__(self):
+        return (
+            f"Student: {self.name} | "
+            f"ID: {self.student_id} | "
+            f"Average: {self.calculate_average():.2f}"
+        )
+
+
+class Teacher(Person):
+    def __init__(self, name, age, subject):
+        super().__init__(name, age)
+        self.subject = subject
+
+    def show_role(self):
+        print("Role: Teacher")
+
+    def __str__(self):
+        return f"Teacher: {self.name} | Subject: {self.subject}"
+
+
+class Course:
+    def __init__(self, name, teacher):
+        self.name = name
+        self.teacher = teacher
+        self.students = []
+
+    def enroll(self, student):
+        if student not in self.students:
+            self.students.append(student)
+            print(student.name, "enrolled in", self.name)
+
+    def __len__(self):
+        return len(self.students)
+
+    def show_course(self):
+        print("\\nCourse:", self.name)
+        print("Teacher:", self.teacher.name)
+        print("Enrolled students:", len(self))
+
+        for student in self.students:
+            print("-", student.name)
+
+
+class Academy:
+    def __init__(self, name):
+        self.name = name
+        self.students = []
+        self.teachers = []
+        self.courses = []
+
+    def add_student(self, student):
+        self.students.append(student)
+
+    def add_teacher(self, teacher):
+        self.teachers.append(teacher)
+
+    def add_course(self, course):
+        self.courses.append(course)
+
+    def show_report(self):
+        print("\\n", self.name)
+        print("Total Students:", len(self.students))
+        print("Total Teachers:", len(self.teachers))
+        print("Total Courses:", len(self.courses))
+
+
+# Create academy
+academy = Academy("HAB Academy")
+
+# Create people
+student1 = Student("Sarah", 18, "S101")
+teacher1 = Teacher("Ms. Linda", 30, "Python")
+
+# Add grades
+student1.add_grade(90)
+student1.add_grade(85)
+student1.add_grade(95)
+
+# Create course
+course1 = Course("Python OOP", teacher1)
+
+# Enroll student
+course1.enroll(student1)
+
+# Register academy members
+academy.add_student(student1)
+academy.add_teacher(teacher1)
+academy.add_course(course1)
+
+# Display information
+academy.show_report()
+course1.show_course()
+
+print("\\nStudent Report:")
+print(student1)
+
+print("\\nTeacher Report:")
+print(teacher1)
+
+print("\\nRole Demonstration:")
+for person in [student1, teacher1]:
+    person.show_role() </div>
+
+    <h3>6. Expected Output</h3>
+    <div class="code-block">Sarah enrolled in Python OOP
+
+HAB Academy
+Total Students: 1
+Total Teachers: 1
+Total Courses: 1
+
+Course: Python OOP
+Teacher: Ms. Linda
+Enrolled students: 1
+- Sarah
+
+Student Report:
+Student: Sarah | ID: S101 | Average: 90.00
+
+Teacher Report:
+Teacher: Ms. Linda | Subject: Python
+
+Role Demonstration:
+Role: Student
+Role: Teacher</div>
+
+    <h3>7. Your Development Tasks</h3>
+    <p>The starter code is only the foundation. Expand it into a complete application.</p>
+    <p><strong>Task 1 — Student Management</strong></p>
+    <ul>
+      <li>Add students.</li>
+      <li>Search by student ID.</li>
+      <li>Update student details.</li>
+      <li>Remove students.</li>
+    </ul>
+    <p><strong>Task 2 — Teacher Management</strong></p>
+    <ul>
+      <li>Add teachers.</li>
+      <li>Assign teachers to courses.</li>
+      <li>Display teacher information.</li>
+    </ul>
+    <p><strong>Task 3 — Course Management</strong></p>
+    <ul>
+      <li>Create courses.</li>
+      <li>Enroll students.</li>
+      <li>Remove student enrollments.</li>
+      <li>Display course reports.</li>
+    </ul>
+    <p><strong>Task 4 — Grade Management</strong></p>
+    <ul>
+      <li>Add marks.</li>
+      <li>Calculate averages.</li>
+      <li>Assign grades.</li>
+      <li>Generate student reports.</li>
+    </ul>
+    <p><strong>Task 5 — Data Storage</strong></p>
+    <ul>
+      <li>Save information to JSON files.</li>
+      <li>Load saved information when the application starts.</li>
+      <li>Handle missing or invalid files.</li>
+    </ul>
+
+    <h3>8. Final Application Menu</h3>
+    <div class="code-block">========== HAB ACADEMY MANAGEMENT SYSTEM ==========
+
+1. Add Student
+2. View Students
+3. Search Student
+4. Add Teacher
+5. View Teachers
+6. Create Course
+7. Enroll Student
+8. Add Student Grades
+9. Generate Student Report
+10. Save Data
+11. Exit
+
+===================================================</div>
+
+    <h3>9. Final Assessment Rubric</h3>
+    <table>
+      <tr><th>Assessment Area</th><th>Marks</th></tr>
+      <tr><td>Class design and object creation</td><td>15</td></tr>
+      <tr><td>Inheritance and Polymorphism</td><td>15</td></tr>
+      <tr><td>Encapsulation and Abstraction</td><td>15</td></tr>
+      <tr><td>Composition and object relationships</td><td>15</td></tr>
+      <tr><td>Magic Methods and Custom Exceptions</td><td>10</td></tr>
+      <tr><td>Working application features</td><td>15</td></tr>
+      <tr><td>Data storage and error handling</td><td>10</td></tr>
+      <tr><td>Code organization and presentation</td><td>5</td></tr>
+      <tr><th>Total</th><th>100</th></tr>
+    </table>
+
+    <h3>10. Submission Requirements</h3>
+    <ol>
+      <li>Python source code (.py).</li>
+      <li>JSON data files, if implemented.</li>
+      <li>Screenshots of the running application.</li>
+      <li>A short explanation of the OOP concepts used.</li>
+      <li>A demonstration of the application.</li>
+    </ol>
+
+    <h3>Final Learning Outcome</h3>
+    <p>After completing this project, you should be able to design and build a multi-class Python application using Object-Oriented Programming principles.</p>
+    <p><strong>Learn Smart. Build Strong Future. — HAB Academy</strong></p>
+  `
+},
+  
      
   ];
 
