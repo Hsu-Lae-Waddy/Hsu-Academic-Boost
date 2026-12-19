@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Machine Learning Course</title>
+  <link rel="icon" type="image/png" href="LogoHAB-removebg-preview.png">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { font-family: 'Source Sans 3', sans-serif; box-sizing: border-box; }
+    code, .mono { font-family: 'JetBrains Mono', monospace; }
+    .sidebar-item { transition: all 0.15s; }
+    .sidebar-item:hover { background: #2d3748; }
+    .sidebar-item.active { background: #1a73e8; color: #fff; }
+    .code-block { 
+      background: #1e1e2e; 
+      color: #cdd6f4; 
+      border-radius: 8px; 
+      padding: 16px; 
+      overflow-x: auto; 
+      white-space: pre; 
+      font-size: 0.85rem; 
+      line-height: 1.6; 
+      margin: 1rem 0;
+      tab-size: 2;
+    }
+    .code-block .keyword { color: #cba6f7; }
+    .code-block .string { color: #a6e3a1; }
+    .code-block .comment { color: #6c7086; font-style: italic; }
+    .code-block .type { color: #89b4fa; }
+    .code-block .function { color: #fab387; }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gray-900 text-gray-100">
+  <div class="flex h-full w-full">
+   <!-- Sidebar -->
+   <aside id="sidebar" class="w-64 min-w-[256px] bg-gray-800 border-r border-gray-700 overflow-y-auto flex-shrink-0 hidden md:block">
+    <div class="p-5 border-b border-gray-700">
+       <div class="flex items-center gap-3 mb-3">
+          <button onclick="goHome()" class="hover:bg-gray-700 p-1.5 rounded transition" title="Go Home">
+            <i data-lucide="home" class="w-5 h-5"></i>
+          </button>
+          <h1 id="site-title" class="text-lg font-bold text-emerald-400 mono flex-1">Machine Learning Course</h1>
+        </div>
+    </div>
+    <nav class="py-2" id="nav-list"></nav>
+   </aside>
+   <!-- Mobile menu button --> 
+   <button id="mobile-menu-btn" class="md:hidden fixed top-3 left-3 z-50 bg-gray-800 p-2 rounded-lg border border-gray-700 hover:bg-gray-700 transition"> 
+    <i data-lucide="menu" class="w-5 h-5"></i> 
+   </button> 
+   <!-- Mobile overlay -->
+   <div id="mobile-overlay" class="hidden fixed inset-0 bg-black/60 z-40 md:hidden" onclick="toggleMobile()"></div>
+<aside id="mobile-sidebar" class="fixed left-0 top-0 h-full w-64 bg-gray-800 z-50 overflow-y-auto md:hidden shadow-2xl transform -translate-x-full transition-transform duration-300">    <div class="p-5 border-b border-gray-700 flex justify-between items-center">
+     <div class="flex items-center gap-3">
+       <button onclick="goHome()" class="hover:bg-gray-700 p-1.5 rounded transition" title="Go Home">
+         <i data-lucide="home" class="w-5 h-5"></i>
+       </button>
+       <h1 class="text-lg font-bold text-emerald-400 mono">Machine Learning Course</h1>
+     </div>
+     <button onclick="toggleMobile()" class="hover:bg-gray-700 p-1.5 rounded transition">
+      <i data-lucide="x" class="w-5 h-5"></i>
+     </button>
+    </div>
+    <nav class="py-2" id="mobile-nav-list"></nav>
+   </aside>
+   <!-- Main Content -->
+   <main class="flex-1 overflow-y-auto p-6 md:p-10" id="main-content"></main>
+  </div>
+  <script>
+    const lessons = [
+      // 🟡 BEGINNER LEVEL
+   
+// ==========================================
+// MODULE 01 · MACHINE LEARNING FOUNDATIONS
+// ==========================================
+
+{
+  title: "🟡 Machine Learning",
+  content: `
+    <h2>🟡 What is Machine Learning?</h2>
+
+    <h3>1. Introduction</h3>
+    <p><strong>Machine Learning (ML)</strong> is a branch of Artificial Intelligence (AI) that allows computers to learn from data and improve their performance without being explicitly programmed for every task.</p>
+
+    <p>In simple words, Machine Learning teaches computers to learn from examples and use what they have learned to make predictions or decisions.</p>
+
+    <h3>2. Understanding with a Simple Example</h3>
+    <p>Imagine teaching a computer to recognize cats.</p>
+
+    <ol>
+      <li>Give the computer hundreds of pictures of cats.</li>
+      <li>Give it many pictures of dogs too.</li>
+      <li>The computer analyzes patterns such as ears, eyes, faces, and shapes.</li>
+      <li>It learns differences between cats and dogs.</li>
+      <li>When it receives a new picture, it predicts whether the picture contains a cat or a dog.</li>
+    </ol>
+
+    <p>This learning process is called <strong>Machine Learning</strong>.</p>
+
+    <h3>3. Traditional Programming vs. Machine Learning</h3>
+    <table>
+      <tr>
+        <th>Traditional Programming</th>
+        <th>Machine Learning</th>
+      </tr>
+      <tr>
+        <td>Humans write specific rules.</td>
+        <td>The computer learns patterns from data.</td>
+      </tr>
+      <tr>
+        <td>Data + Rules = Output</td>
+        <td>Data + Expected Answers = Trained Model</td>
+      </tr>
+      <tr>
+        <td>Example: Calculate a student's total marks using a formula.</td>
+        <td>Example: Predict a student's future performance using historical data.</td>
+      </tr>
+    </table>
+
+    <h3>4. Important Machine Learning Terms</h3>
+    <ul>
+      <li><strong>Data:</strong> Information used to teach a computer.</li>
+      <li><strong>Algorithm:</strong> A method used to learn patterns from data.</li>
+      <li><strong>Model:</strong> The result of training an algorithm on data.</li>
+      <li><strong>Training:</strong> The process of teaching a model using data.</li>
+      <li><strong>Prediction:</strong> The model's estimated answer for new data.</li>
+    </ul>
+
+    <h3>5. Real-World Example</h3>
+    <p>Think about YouTube recommendations.</p>
+    <p>When you watch videos about programming, YouTube may recommend more programming videos based on your viewing history and other signals.</p>
+    <p>Machine Learning models help identify patterns and generate recommendations.</p>
+
+    <h3>6. Where is Machine Learning Used?</h3>
+    <ul>
+      <li>Face recognition</li>
+      <li>Email spam detection</li>
+      <li>Movie and music recommendations</li>
+      <li>Voice assistants</li>
+      <li>Fraud detection</li>
+      <li>Weather forecasting</li>
+    </ul>
+
+    <h3>7. Knowledge Check</h3>
+    <p><strong>1. What is Machine Learning?</strong></p>
+    <p>Answer: A branch of AI that allows computers to learn patterns from data.</p>
+
+    <p><strong>2. What is a model?</strong></p>
+    <p>Answer: A trained system that has learned patterns from data.</p>
+
+    <p><strong>3. Does Machine Learning require data?</strong></p>
+    <p>Answer: Yes. Data is essential for training most Machine Learning models.</p>
+
+    <h3>Summary</h3>
+    <p>Machine Learning allows computers to learn from data, discover patterns, make predictions, and support decisions.</p>
+    <p><strong>Remember:</strong> Traditional programming follows rules written by humans, while Machine Learning learns patterns from data.</p>
+  `
+},
+
+{
+  title: "🟡 Artificial Intelligence (AI)",
+  content: `
+    <h2>🟡 What is Artificial Intelligence (AI)?</h2>
+
+    <h3>1. Introduction</h3>
+    <p><strong>Artificial Intelligence (AI)</strong> is a field of Computer Science that focuses on creating computer systems capable of performing tasks that normally require human intelligence.</p>
+
+    <p>These tasks may include learning, reasoning, problem-solving, understanding language, recognizing images, and making decisions.</p>
+
+    <h3>2. Understanding with a Simple Example</h3>
+    <p>Imagine a smart robot that works as a classroom assistant.</p>
+    <ul>
+      <li>It can answer students' questions.</li>
+      <li>It can recognize objects in the classroom.</li>
+      <li>It can understand spoken instructions.</li>
+      <li>It can help students solve simple problems.</li>
+    </ul>
+    <p>These are examples of tasks that an AI system may be designed to perform.</p>
+
+    <h3>3. How Does AI Work?</h3>
+    <p>AI systems use different techniques to perform intelligent tasks. Some systems follow human-designed rules, while others use Machine Learning to discover patterns from data.</p>
+
+    <ol>
+      <li><strong>Input:</strong> Receive information, such as text, images, or sounds.</li>
+      <li><strong>Processing:</strong> Analyze the information using rules, algorithms, or trained models.</li>
+      <li><strong>Output:</strong> Produce a response, prediction, recommendation, or action.</li>
+    </ol>
+
+    <h3>4. Examples of AI Systems</h3>
+    <ul>
+      <li><strong>ChatGPT:</strong> Generates responses to questions and instructions.</li>
+      <li><strong>Google Maps:</strong> Uses intelligent systems to help estimate routes and travel times.</li>
+      <li><strong>Face recognition:</strong> Identifies or verifies people from images.</li>
+      <li><strong>Voice assistants:</strong> Respond to spoken requests.</li>
+      <li><strong>Translation tools:</strong> Translate text between languages.</li>
+    </ul>
+
+    <h3>5. Main Capabilities of AI</h3>
+    <table>
+      <tr>
+        <th>Capability</th>
+        <th>Example</th>
+      </tr>
+      <tr>
+        <td>Learning</td>
+        <td>Learning patterns from data.</td>
+      </tr>
+      <tr>
+        <td>Reasoning</td>
+        <td>Evaluating information to reach a conclusion.</td>
+      </tr>
+      <tr>
+        <td>Problem-solving</td>
+        <td>Finding a suitable solution to a problem.</td>
+      </tr>
+      <tr>
+        <td>Language processing</td>
+        <td>Understanding and generating human language.</td>
+      </tr>
+      <tr>
+        <td>Perception</td>
+        <td>Analyzing images, sounds, and other sensory information.</td>
+      </tr>
+    </table>
+
+    <h3>6. Types of AI Based on Capability</h3>
+    <ul>
+      <li><strong>Narrow AI (ANI):</strong> Designed to perform specific tasks. Most AI systems available today belong to this category.</li>
+      <li><strong>Artificial General Intelligence (AGI):</strong> A theoretical form of AI that could perform a broad range of intellectual tasks at a human-like level.</li>
+      <li><strong>Artificial Superintelligence (ASI):</strong> A hypothetical form of AI that would surpass human intelligence across many areas.</li>
+    </ul>
+
+    <h3>7. Knowledge Check</h3>
+    <p><strong>1. What does AI stand for?</strong></p>
+    <p>Answer: Artificial Intelligence.</p>
+
+    <p><strong>2. What is the main goal of AI?</strong></p>
+    <p>Answer: To create systems that can perform tasks associated with human intelligence.</p>
+
+    <p><strong>3. Is every AI system based on Machine Learning?</strong></p>
+    <p>Answer: No. Some AI systems use predefined rules and other techniques.</p>
+
+    <h3>Summary</h3>
+    <p>Artificial Intelligence is a broad field of Computer Science that develops systems capable of performing intelligent tasks.</p>
+  `
+},
+
+{
+  title: "🟡 Deep Learning",
+  content: `
+    <h2>🟡 What is Deep Learning?</h2>
+
+    <h3>1. Introduction</h3>
+    <p><strong>Deep Learning (DL)</strong> is a specialized branch of Machine Learning that uses artificial neural networks with multiple layers to learn complex patterns from data.</p>
+
+    <p>It is inspired by the way biological brains process information, but artificial neural networks are mathematical and computational systems. They do not work exactly like human brains.</p>
+
+    <h3>2. Understanding with a Simple Example</h3>
+    <p>Imagine teaching a computer to recognize handwritten numbers.</p>
+    <p>A Deep Learning model can learn different visual features in stages:</p>
+    <ol>
+      <li><strong>First layers:</strong> Detect simple patterns such as lines and edges.</li>
+      <li><strong>Middle layers:</strong> Combine patterns to recognize curves and shapes.</li>
+      <li><strong>Later layers:</strong> Combine these features to recognize a complete number.</li>
+      <li><strong>Output:</strong> Predict which number appears in the image.</li>
+    </ol>
+
+    <h3>3. What is an Artificial Neural Network?</h3>
+    <p>An <strong>Artificial Neural Network (ANN)</strong> is a computing model made of connected units called neurons.</p>
+    <p>These neurons are arranged into layers.</p>
+
+    <ul>
+      <li><strong>Input Layer:</strong> Receives information.</li>
+      <li><strong>Hidden Layers:</strong> Process information and learn patterns.</li>
+      <li><strong>Output Layer:</strong> Produces the final prediction.</li>
+    </ul>
+
+    <h3>4. Understanding Neural Network Layers</h3>
+    <div style="padding:16px;border:2px solid #0d9488;border-radius:12px;text-align:center;">
+      <div style="background:#ccfbf1;padding:12px;border-radius:8px;color:#134e4a;"><strong>Input Layer</strong><br>Image pixels</div>
+      <div style="padding:8px;">↓</div>
+      <div style="background:#dbeafe;padding:12px;border-radius:8px;color:#1e3a8a;"><strong>Hidden Layer 1</strong><br>Edges and lines</div>
+      <div style="padding:8px;">↓</div>
+      <div style="background:#dbeafe;padding:12px;border-radius:8px;color:#1e3a8a;"><strong>Hidden Layer 2</strong><br>Shapes and patterns</div>
+      <div style="padding:8px;">↓</div>
+      <div style="background:#fef3c7;padding:12px;border-radius:8px;color:#78350f;"><strong>Output Layer</strong><br>Predicted number: 8</div>
+    </div>
+
+    <h3>5. Deep Learning vs. Traditional Machine Learning</h3>
+    <table>
+      <tr>
+        <th>Traditional Machine Learning</th>
+        <th>Deep Learning</th>
+      </tr>
+      <tr>
+        <td>Often relies on manually selected features.</td>
+        <td>Can automatically learn useful features from raw data.</td>
+      </tr>
+      <tr>
+        <td>Can work well with smaller datasets.</td>
+        <td>Often benefits from large datasets.</td>
+      </tr>
+      <tr>
+        <td>Usually requires less computing power.</td>
+        <td>Often requires more computing power.</td>
+      </tr>
+      <tr>
+        <td>Examples: decision trees and KNN.</td>
+        <td>Examples: deep neural networks and CNNs.</td>
+      </tr>
+    </table>
+
+    <h3>6. Applications of Deep Learning</h3>
+    <ul>
+      <li>Facial recognition</li>
+      <li>Self-driving vehicle perception</li>
+      <li>Speech recognition</li>
+      <li>Medical image analysis</li>
+      <li>Language generation</li>
+      <li>Image generation</li>
+    </ul>
+
+    <h3>7. Knowledge Check</h3>
+    <p><strong>1. What is Deep Learning?</strong></p>
+    <p>Answer: A type of Machine Learning that uses neural networks with multiple layers.</p>
+
+    <p><strong>2. What are the three common layer types in a neural network?</strong></p>
+    <p>Answer: Input layer, hidden layers, and output layer.</p>
+
+    <p><strong>3. Does Deep Learning always need more data than traditional Machine Learning?</strong></p>
+    <p>Answer: No, but it often benefits from large datasets, depending on the task and model.</p>
+
+    <h3>Summary</h3>
+    <p>Deep Learning uses multi-layer neural networks to learn complex patterns, especially in images, audio, and language.</p>
+  `
+},
+
+{
+  title: "🟡 AI vs. ML vs. Deep Learning",
+  content: `
+    <h2>🟡 AI vs. Machine Learning vs. Deep Learning</h2>
+
+    <h3>1. Introduction</h3>
+    <p>Artificial Intelligence, Machine Learning, and Deep Learning are closely related fields. However, they do not mean exactly the same thing.</p>
+
+    <h3>2. Understanding Their Relationship</h3>
+    <p>Think of three nested circles:</p>
+    <ul>
+      <li><strong>Artificial Intelligence:</strong> The largest field.</li>
+      <li><strong>Machine Learning:</strong> A branch within AI.</li>
+      <li><strong>Deep Learning:</strong> A branch within Machine Learning.</li>
+    </ul>
+
+    <div style="padding:18px;background:#f1f5f9;border-radius:12px;color:#0f172a;">
+      <div style="background:#cbd5e1;border-radius:12px;padding:18px;text-align:center;">
+        <strong>Artificial Intelligence (AI)</strong>
+        <div style="background:#99f6e4;border-radius:10px;padding:18px;margin-top:12px;">
+          <strong>Machine Learning (ML)</strong>
+          <div style="background:#a5b4fc;border-radius:8px;padding:18px;margin-top:12px;">
+            <strong>Deep Learning (DL)</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>3. Main Differences</h3>
+    <table>
+      <tr>
+        <th>Feature</th>
+        <th>AI</th>
+        <th>ML</th>
+        <th>DL</th>
+      </tr>
+      <tr>
+        <td>Meaning</td>
+        <td>Intelligent computer systems.</td>
+        <td>Learning from data.</td>
+        <td>Learning using deep neural networks.</td>
+      </tr>
+      <tr>
+        <td>Scope</td>
+        <td>Broadest field.</td>
+        <td>Part of AI.</td>
+        <td>Part of ML.</td>
+      </tr>
+      <tr>
+        <td>Methods</td>
+        <td>Rules, search, ML, and more.</td>
+        <td>Algorithms such as regression and decision trees.</td>
+        <td>Multi-layer neural networks.</td>
+      </tr>
+      <tr>
+        <td>Example</td>
+        <td>Rule-based chess program.</td>
+        <td>Email spam classifier.</td>
+        <td>Neural network for image recognition.</td>
+      </tr>
+    </table>
+
+    <h3>4. Real-World Example: Recognizing Cats</h3>
+    <p><strong>AI:</strong> A system designed to recognize and respond to information about animals.</p>
+    <p><strong>ML:</strong> A model trained using labeled pictures of cats and dogs.</p>
+    <p><strong>DL:</strong> A neural network with multiple layers that learns visual features from images.</p>
+
+    <h3>5. Easy Way to Remember</h3>
+    <ul>
+      <li><strong>AI:</strong> Making machines perform intelligent tasks.</li>
+      <li><strong>ML:</strong> Teaching machines to learn from data.</li>
+      <li><strong>DL:</strong> Teaching machines with deep neural networks.</li>
+    </ul>
+
+    <h3>6. Knowledge Check</h3>
+    <p><strong>1. Which field is the broadest?</strong></p>
+    <p>Answer: Artificial Intelligence.</p>
+
+    <p><strong>2. Is Deep Learning a part of Machine Learning?</strong></p>
+    <p>Answer: Yes.</p>
+
+    <p><strong>3. Are all AI systems Machine Learning systems?</strong></p>
+    <p>Answer: No.</p>
+
+    <h3>Summary</h3>
+    <p>AI is the broad field, ML is a branch of AI, and Deep Learning is a specialized branch of ML.</p>
+  `
+},
+
+{
+  title: "🟡 How Machine Learning Works",
+  content: `
+    <h2>🟡 How Does Machine Learning Work?</h2>
+
+    <h3>1. Introduction</h3>
+    <p>Machine Learning works by using data and algorithms to train a model that can identify patterns and make predictions about new information.</p>
+
+    <h3>2. Step-by-Step Example: Predicting House Prices</h3>
+    <p>Imagine building a system that predicts the price of a house.</p>
+
+    <ol>
+      <li><strong>Collect Data:</strong> Gather information about houses, such as size, location, and number of bedrooms.</li>
+      <li><strong>Prepare Data:</strong> Clean incorrect, missing, or inconsistent information.</li>
+      <li><strong>Choose an Algorithm:</strong> Select a suitable learning method, such as Linear Regression.</li>
+      <li><strong>Train the Model:</strong> Let the algorithm learn relationships between house features and prices.</li>
+      <li><strong>Evaluate the Model:</strong> Test how accurately it predicts prices using data it did not train on.</li>
+      <li><strong>Make Predictions:</strong> Give the trained model information about a new house.</li>
+    </ol>
+
+    <h3>3. Example Dataset</h3>
+    <table>
+      <tr>
+        <th>House Size</th>
+        <th>Bedrooms</th>
+        <th>Price</th>
+      </tr>
+      <tr>
+        <td>800 sq ft</td>
+        <td>2</td>
+        <td>$80,000</td>
+      </tr>
+      <tr>
+        <td>1,000 sq ft</td>
+        <td>3</td>
+        <td>$100,000</td>
+      </tr>
+      <tr>
+        <td>1,500 sq ft</td>
+        <td>3</td>
+        <td>$150,000</td>
+      </tr>
+      <tr>
+        <td>2,000 sq ft</td>
+        <td>4</td>
+        <td>$200,000</td>
+      </tr>
+    </table>
+
+    <p>The model studies the relationship between house features and prices. It may learn that larger houses tend to cost more in this dataset.</p>
+
+    <h3>4. What Happens During Training?</h3>
+    <p>During training, the algorithm adjusts the model's internal parameters to reduce the difference between its predictions and the correct answers.</p>
+    <ul>
+      <li><strong>Prediction:</strong> The model estimates an answer.</li>
+      <li><strong>Error (Loss):</strong> A measurement of how far the prediction is from the correct answer.</li>
+      <li><strong>Adjustment:</strong> The model updates its parameters to improve.</li>
+    </ul>
+
+    <h3>5. Training Data vs. Testing Data</h3>
+    <table>
+      <tr>
+        <th>Training Data</th>
+        <th>Testing Data</th>
+      </tr>
+      <tr>
+        <td>Used to train the model.</td>
+        <td>Used to evaluate the trained model.</td>
+      </tr>
+      <tr>
+        <td>Helps the model learn patterns.</td>
+        <td>Checks performance on unseen examples.</td>
+      </tr>
+    </table>
+
+    <h3>6. Knowledge Check</h3>
+    <p><strong>1. What does a Machine Learning algorithm learn from?</strong></p>
+    <p>Answer: Data.</p>
+
+    <p><strong>2. What is training?</strong></p>
+    <p>Answer: The process of fitting a model to data so it can learn patterns.</p>
+
+    <p><strong>3. Why do we use testing data?</strong></p>
+    <p>Answer: To evaluate how well the model works on unseen data.</p>
+
+    <h3>Summary</h3>
+    <p>Machine Learning uses data, algorithms, and training to build models that can make predictions about new information.</p>
+  `
+},
+
+{
+  title: "🟡 Real-World Applications of Machine Learning",
+  content: `
+    <h2>🟡 Real-World Applications of Machine Learning</h2>
+
+    <h3>1. Introduction</h3>
+    <p>Machine Learning is used in many industries to analyze information, recognize patterns, make predictions, and automate certain tasks.</p>
+
+    <h3>2. Applications in Everyday Life</h3>
+
+    <h4>1. Recommendation Systems</h4>
+    <p>Platforms such as YouTube and Netflix use recommendation systems to suggest content based on viewing behavior and other signals.</p>
+
+    <h4>2. Email Spam Detection</h4>
+    <p>Email services can use ML models to classify messages as spam or legitimate email.</p>
+
+    <h4>3. Face Recognition</h4>
+    <p>Some devices use machine learning models to analyze facial features for identification or verification.</p>
+
+    <h4>4. Language Translation</h4>
+    <p>Translation systems use Machine Learning to help translate sentences between languages.</p>
+
+    <h4>5. Voice Recognition</h4>
+    <p>Voice assistants use ML techniques to recognize spoken words and interpret requests.</p>
+
+    <h4>6. Fraud Detection</h4>
+    <p>Financial institutions can analyze transaction patterns to identify potentially suspicious activity.</p>
+
+    <h4>7. Healthcare</h4>
+    <p>ML models can help analyze medical images and support clinical decision-making. They do not replace qualified healthcare professionals.</p>
+
+    <h4>8. Transportation</h4>
+    <p>Machine Learning can help estimate traffic conditions, predict arrival times, and support vehicle perception systems.</p>
+
+    <h3>3. Applications Across Industries</h3>
+    <table>
+      <tr>
+        <th>Industry</th>
+        <th>Application</th>
+      </tr>
+      <tr>
+        <td>Education</td>
+        <td>Personalized learning recommendations.</td>
+      </tr>
+      <tr>
+        <td>Healthcare</td>
+        <td>Medical image analysis.</td>
+      </tr>
+      <tr>
+        <td>Banking</td>
+        <td>Fraud detection.</td>
+      </tr>
+      <tr>
+        <td>Agriculture</td>
+        <td>Crop disease detection.</td>
+      </tr>
+      <tr>
+        <td>Transportation</td>
+        <td>Traffic prediction.</td>
+      </tr>
+      <tr>
+        <td>Retail</td>
+        <td>Product recommendations and demand forecasting.</td>
+      </tr>
+    </table>
+
+    <h3>4. Machine Learning in Education</h3>
+    <p>Imagine an educational platform that observes how students interact with learning materials.</p>
+    <ul>
+      <li>It identifies topics where students frequently make mistakes.</li>
+      <li>It recommends additional practice exercises.</li>
+      <li>It can estimate which topics may need more revision.</li>
+      <li>It can help teachers understand learning patterns.</li>
+    </ul>
+
+    <p>This is one example of how Machine Learning can support educational technology.</p>
+
+    <h3>5. Benefits and Challenges</h3>
+    <table>
+      <tr>
+        <th>Benefits</th>
+        <th>Challenges</th>
+      </tr>
+      <tr>
+        <td>Automates repetitive tasks.</td>
+        <td>Requires suitable data.</td>
+      </tr>
+      <tr>
+        <td>Finds complex patterns.</td>
+        <td>Can produce inaccurate predictions.</td>
+      </tr>
+      <tr>
+        <td>Supports faster decisions.</td>
+        <td>May reproduce bias in training data.</td>
+      </tr>
+      <tr>
+        <td>Can improve with new training.</td>
+        <td>May require significant computing resources.</td>
+      </tr>
+    </table>
+
+    <h3>6. Knowledge Check</h3>
+    <p><strong>1. How can YouTube use Machine Learning?</strong></p>
+    <p>Answer: To help recommend videos based on user behavior and other signals.</p>
+
+    <p><strong>2. How can banks use Machine Learning?</strong></p>
+    <p>Answer: To identify potentially suspicious transactions.</p>
+
+    <p><strong>3. Name one application of ML in education.</strong></p>
+    <p>Answer: Personalized learning recommendations.</p>
+
+    <h3>Summary</h3>
+    <p>Machine Learning is used in education, healthcare, banking, transportation, agriculture, entertainment, and many other fields.</p>
+  `
+},
+
+{
+  title: "🟡 Types of Machine Learning",
+  content: `
+    <h2>🟡 Types of Machine Learning</h2>
+
+    <h3>1. Introduction</h3>
+    <p>Machine Learning can be divided into several learning approaches based on the type of data available and how the model receives feedback.</p>
+
+    <p>The four commonly taught categories are:</p>
+    <ol>
+      <li>Supervised Learning</li>
+      <li>Unsupervised Learning</li>
+      <li>Semi-Supervised Learning</li>
+      <li>Reinforcement Learning</li>
+    </ol>
+
+    <h3>2. Supervised Learning</h3>
+    <p><strong>Supervised Learning</strong> trains a model using labeled data. Labeled data includes both the input and the correct answer.</p>
+
+    <p><strong>Example:</strong> Teaching a computer to identify cats and dogs.</p>
+    <ul>
+      <li>Input: A picture of a cat.</li>
+      <li>Correct label: Cat.</li>
+      <li>Input: A picture of a dog.</li>
+      <li>Correct label: Dog.</li>
+    </ul>
+    <p>The model learns from these examples and predicts labels for new pictures.</p>
+
+    <p><strong>Common tasks:</strong></p>
+    <ul>
+      <li><strong>Classification:</strong> Predicting a category, such as spam or not spam.</li>
+      <li><strong>Regression:</strong> Predicting a numerical value, such as a house price.</li>
+    </ul>
+
+    <h3>3. Unsupervised Learning</h3>
+    <p><strong>Unsupervised Learning</strong> uses data without provided labels. The model searches for patterns, groups, or structures in the data.</p>
+
+    <p><strong>Example:</strong> Grouping customers based on shopping behavior.</p>
+    <ul>
+      <li>Input: Customer purchase histories.</li>
+      <li>The model looks for similarities.</li>
+      <li>Output: Groups of customers with similar behavior.</li>
+    </ul>
+
+    <p><strong>Common task:</strong> Clustering.</p>
+
+    <h3>4. Semi-Supervised Learning</h3>
+    <p><strong>Semi-Supervised Learning</strong> uses a small amount of labeled data together with a larger amount of unlabeled data.</p>
+
+    <p><strong>Example:</strong> A photo collection contains 100 labeled images and 10,000 unlabeled images. A learning approach can use both groups to improve image classification.</p>
+
+    <h3>5. Reinforcement Learning</h3>
+    <p><strong>Reinforcement Learning</strong> trains an agent to make decisions by interacting with an environment and receiving rewards or penalties.</p>
+
+    <p><strong>Example:</strong> Training an AI agent to play a game.</p>
+    <ul>
+      <li><strong>Agent:</strong> The learner or decision-maker.</li>
+      <li><strong>Environment:</strong> The game world.</li>
+      <li><strong>Action:</strong> A move made by the agent.</li>
+      <li><strong>Reward:</strong> Feedback about the action.</li>
+    </ul>
+    <p>The agent learns a strategy that aims to maximize its total reward over time.</p>
+
+    <h3>6. Comparison Table</h3>
+    <table>
+      <tr>
+        <th>Type</th>
+        <th>Training Data</th>
+        <th>Example</th>
+      </tr>
+      <tr>
+        <td>Supervised</td>
+        <td>Labeled data</td>
+        <td>Spam detection</td>
+      </tr>
+      <tr>
+        <td>Unsupervised</td>
+        <td>Unlabeled data</td>
+        <td>Customer grouping</td>
+      </tr>
+      <tr>
+        <td>Semi-Supervised</td>
+        <td>Some labeled and much unlabeled data</td>
+        <td>Image classification</td>
+      </tr>
+      <tr>
+        <td>Reinforcement</td>
+        <td>Rewards and penalties from interaction</td>
+        <td>Game-playing agent</td>
+      </tr>
+    </table>
+
+    <h3>7. Easy Way to Remember</h3>
+    <ul>
+      <li><strong>Supervised:</strong> Learn with answers.</li>
+      <li><strong>Unsupervised:</strong> Find patterns without answers.</li>
+      <li><strong>Semi-Supervised:</strong> Learn with some answers and many unanswered examples.</li>
+      <li><strong>Reinforcement:</strong> Learn through actions and feedback.</li>
+    </ul>
+
+    <h3>8. Knowledge Check</h3>
+    <p><strong>1. Which type uses labeled data?</strong></p>
+    <p>Answer: Supervised Learning.</p>
+
+    <p><strong>2. Which type groups similar customers without labels?</strong></p>
+    <p>Answer: Unsupervised Learning.</p>
+
+    <p><strong>3. Which type learns through rewards and penalties?</strong></p>
+    <p>Answer: Reinforcement Learning.</p>
+
+    <p><strong>4. Which type combines labeled and unlabeled data?</strong></p>
+    <p>Answer: Semi-Supervised Learning.</p>
+
+    <h3>Summary</h3>
+    <p>The four common learning approaches are supervised, unsupervised, semi-supervised, and reinforcement learning. Each is suitable for different kinds of problems.</p>
+  `
+},
+
+{
+  title: "🟡 Machine Learning Workflow",
+  content: `
+    <h2>🟡 Machine Learning Workflow</h2>
+
+    <h3>1. Introduction</h3>
+    <p>A <strong>Machine Learning Workflow</strong> is a sequence of steps used to build, train, evaluate, and deploy a Machine Learning model.</p>
+
+    <p>It provides a structured process for solving problems using data.</p>
+
+    <h3>2. Main Steps of the Workflow</h3>
+
+    <h4>Step 1: Define the Problem</h4>
+    <p>Understand what problem you want to solve.</p>
+    <p><strong>Example:</strong> Predict whether an email is spam or legitimate.</p>
+
+    <h4>Step 2: Collect Data</h4>
+    <p>Gather the information needed to solve the problem.</p>
+    <p><strong>Example:</strong> Collect examples of spam and legitimate emails.</p>
+
+    <h4>Step 3: Prepare and Clean Data</h4>
+    <p>Check the dataset and correct problems such as missing values, duplicates, and inconsistent information.</p>
+
+    <h4>Step 4: Explore the Data</h4>
+    <p>Analyze the dataset to understand its patterns, relationships, and distributions.</p>
+
+    <h4>Step 5: Split the Data</h4>
+    <p>Divide the dataset into separate groups.</p>
+    <ul>
+      <li><strong>Training set:</strong> Used to train the model.</li>
+      <li><strong>Validation set:</strong> Used to compare models and tune settings.</li>
+      <li><strong>Testing set:</strong> Used for final evaluation.</li>
+    </ul>
+
+    <h4>Step 6: Choose a Model</h4>
+    <p>Select a suitable algorithm based on the problem.</p>
+    <p><strong>Example:</strong> Logistic Regression or a Decision Tree for spam classification.</p>
+
+    <h4>Step 7: Train the Model</h4>
+    <p>Use the training data to allow the algorithm to learn patterns and adjust model parameters.</p>
+
+    <h4>Step 8: Evaluate the Model</h4>
+    <p>Measure how well the model performs on data it did not train on.</p>
+    <p>For classification, common metrics include accuracy, precision, recall, and F1-score.</p>
+
+    <h4>Step 9: Deploy the Model</h4>
+    <p>Make the trained model available in an application or system so it can be used to make predictions.</p>
+
+    <h4>Step 10: Monitor and Maintain</h4>
+    <p>Monitor the model after deployment. Check its performance and update or retrain it when necessary.</p>
+
+    <h3>3. Workflow Diagram</h3>
+    <div style="padding:16px;border:2px solid #0d9488;border-radius:12px;text-align:center;">
+      <div style="background:#ccfbf1;color:#134e4a;padding:12px;border-radius:8px;"><strong>1. Define the Problem</strong></div>
+      <div style="padding:5px;">↓</div>
+      <div style="background:#dbeafe;color:#1e3a8a;padding:12px;border-radius:8px;"><strong>2. Collect Data</strong></div>
+      <div style="padding:5px;">↓</div>
+      <div style="background:#dbeafe;color:#1e3a8a;padding:12px;border-radius:8px;"><strong>3. Prepare Data</strong></div>
+      <div style="padding:5px;">↓</div>
+      <div style="background:#dbeafe;color:#1e3a8a;padding:12px;border-radius:8px;"><strong>4. Explore and Split Data</strong></div>
+      <div style="padding:5px;">↓</div>
+      <div style="background:#ede9fe;color:#4c1d95;padding:12px;border-radius:8px;"><strong>5. Choose and Train a Model</strong></div>
+      <div style="padding:5px;">↓</div>
+      <div style="background:#fef3c7;color:#78350f;padding:12px;border-radius:8px;"><strong>6. Evaluate the Model</strong></div>
+      <div style="padding:5px;">↓</div>
+      <div style="background:#ccfbf1;color:#134e4a;padding:12px;border-radius:8px;"><strong>7. Deploy the Model</strong></div>
+      <div style="padding:5px;">↓</div>
+      <div style="background:#e2e8f0;color:#334155;padding:12px;border-radius:8px;"><strong>8. Monitor and Maintain</strong></div>
+    </div>
+
+    <h3>4. Practical Example: Email Spam Detection</h3>
+    <table>
+      <tr>
+        <th>Workflow Step</th>
+        <th>What We Do</th>
+      </tr>
+      <tr>
+        <td>Problem</td>
+        <td>Identify spam emails.</td>
+      </tr>
+      <tr>
+        <td>Data</td>
+        <td>Collect labeled emails.</td>
+      </tr>
+      <tr>
+        <td>Preparation</td>
+        <td>Clean and process email text.</td>
+      </tr>
+      <tr>
+        <td>Training</td>
+        <td>Teach a classification model.</td>
+      </tr>
+      <tr>
+        <td>Evaluation</td>
+        <td>Check its predictions on unseen emails.</td>
+      </tr>
+      <tr>
+        <td>Deployment</td>
+        <td>Integrate the model into an email service.</td>
+      </tr>
+      <tr>
+        <td>Monitoring</td>
+        <td>Check performance as email patterns change.</td>
+      </tr>
+    </table>
+
+    <h3>5. Important Concepts</h3>
+    <ul>
+      <li><strong>Data Cleaning:</strong> Fixing or handling incorrect, missing, or duplicated data.</li>
+      <li><strong>Feature:</strong> An input variable used by a model.</li>
+      <li><strong>Label:</strong> The correct target answer in supervised learning.</li>
+      <li><strong>Training:</strong> Learning patterns from training data.</li>
+      <li><strong>Evaluation:</strong> Measuring model performance.</li>
+      <li><strong>Deployment:</strong> Making the model available for real-world use.</li>
+    </ul>
+
+    <h3>6. Knowledge Check</h3>
+    <p><strong>1. What is the first step in an ML workflow?</strong></p>
+    <p>Answer: Define the problem.</p>
+
+    <p><strong>2. Why do we clean data?</strong></p>
+    <p>Answer: To handle missing, incorrect, duplicated, or inconsistent information.</p>
+
+    <p><strong>3. What is deployment?</strong></p>
+    <p>Answer: Making a trained model available for use in an application or system.</p>
+
+    <p><strong>4. Why do we monitor a model?</strong></p>
+    <p>Answer: To check whether it continues to perform reliably over time.</p>
+
+    <h3>Summary</h3>
+    <p>A Machine Learning workflow guides us from defining a problem to collecting data, training and evaluating a model, deploying it, and monitoring its performance.</p>
+  `
+},
+    ];
+
+    let currentLesson = 0;
+
+    function buildNav(container) {
+      container.innerHTML = '';
+      lessons.forEach((lesson, i) => {
+        const item = document.createElement('div');
+        item.className = `sidebar-item px-5 py-2.5 cursor-pointer text-sm text-gray-300 ${i === currentLesson ? 'active' : ''}`;
+        item.textContent = lesson.title;
+        item.onclick = () => { currentLesson = i; renderAll(); toggleMobile(false); };
+        container.appendChild(item);
+      });
+    }
+
+    function renderContent() {
+      const main = document.getElementById('main-content');
+      main.innerHTML = `
+        <article class="max-w-3xl mx-auto lesson-content">
+          ${lessons[currentLesson].content}
+          <div class="flex justify-between mt-10 pt-6 border-t border-gray-700">
+            ${currentLesson > 0 ? `<button onclick="nav(-1)" class="flex items-center gap-2 px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm"><i data-lucide="chevron-left" class="w-4 h-4"></i> Previous</button>` : '<span></span>'}
+            ${currentLesson < lessons.length - 1 ? `<button onclick="nav(1)" class="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-sm">Next <i data-lucide="chevron-right" class="w-4 h-4"></i></button>` : '<span></span>'}
+          </div>
+        </article>
+        <style>
+          .lesson-content h2 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.75rem; color: #6ee7b7; }
+          .lesson-content h3 { font-size: 1.2rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #a7f3d0; }
+          .lesson-content p { margin-bottom: 1rem; line-height: 1.7; color: #d1d5db; }
+          .lesson-content ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
+          .lesson-content li { margin-bottom: 0.4rem; color: #d1d5db; line-height: 1.6; }
+          .lesson-content ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+          .lesson-content code { background: #374151; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: #a5b4fc; }
+          .lesson-content table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: #1f2937; border-radius: 0.5rem; overflow: hidden; }
+          .lesson-content th, .lesson-content td { border: 1px solid #4b5563; padding: 0.75rem 1rem; text-align: left; }
+          .lesson-content th { background: #374151; font-weight: 600; }
+          .lesson-content a { color: #34d399; }
+          .lesson-content a:hover { text-decoration: underline; }
+        </style>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderAll() {
+      buildNav(document.getElementById('nav-list'));
+      buildNav(document.getElementById('mobile-nav-list'));
+      renderContent();
+    }
+
+    // All functions properly exposed
+    window.nav = function(dir) { 
+      currentLesson += dir; 
+      renderAll(); 
+      document.getElementById('main-content').scrollTop = 0; 
+    };
+
+    window.goHome = function() { window.location.href = 'index.html'; };
+
+    window.toggleMobile = function(force) {
+      const sidebar = document.getElementById('mobile-sidebar');
+      const overlay = document.getElementById('mobile-overlay');
+      const show = force !== undefined ? force : !sidebar.classList.contains('hidden');
+      sidebar.classList.toggle('hidden', !show);
+      overlay.classList.toggle('hidden', !show);
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('mobile-menu-btn').onclick = () => toggleMobile();
+      renderAll();
+      lucide.createIcons();
+    });
+
+    // SDK
+    const defaultConfig = { 
+      site_title: 'Machine Learning Course', 
+      primary_color: '#10b981', 
+      surface_color: '#1f2937', 
+      text_color: '#d1d5db', 
+      accent_color: '#6ee7b7', 
+      bg_color: '#111827', 
+      font_family: 'Source Sans 3', 
+      font_size: 16 
+    };
+
+    function applyConfig(config) {
+      document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => applyConfig(config),
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            { get: () => config.bg_color || defaultConfig.bg_color, set: (v) => { config.bg_color = v; window.elementSdk.setConfig({ bg_color: v }); } },
+            { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+            { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+            { get: () => config.primary_color || defaultConfig.primary_color, set: (v) => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); } },
+            { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } }
+          ],
+          borderables: [],
+          fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+          fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+        }),
+        mapToEditPanelValues: (config) => new Map([["site_title", config.site_title || defaultConfig.site_title]])
+      });
+    }
+    function toggleMobile(){
+
+  const sidebar = document.getElementById("mobile-sidebar");
+  const overlay = document.getElementById("mobile-overlay");
+
+  // OPEN
+  if(sidebar.classList.contains("-translate-x-full")){
+
+    sidebar.classList.remove("-translate-x-full");
+
+    overlay.classList.remove("hidden");
+
+  }
+
+  // CLOSE
+  else{
+
+    sidebar.classList.add("-translate-x-full");
+
+    overlay.classList.add("hidden");
+
+  }
+
+}
+
+  </script>
+ </body>
+</html>

@@ -126,6 +126,9 @@ function showPasswordOverlay(subject) {
   if (subject === 'JSAdvance') {
     targetPage = 'JavaScript.html'
   }
+  if (subject==="ML"){
+    targetPage="MachineLLesson.html"
+  }
 
   document
     .getElementById('password-overlay')
