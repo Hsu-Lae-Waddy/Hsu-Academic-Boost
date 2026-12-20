@@ -142,7 +142,56 @@
 
     </div>
      <img src="assests/soda.jpg"  class="m-3">
-       <a href="QuizComputer.html"> <button style="display:block; margin:auto;" class="bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 my-3 border-b-4 border-blue-700 hover:border-blue-500 rounded">
+     <h2>Example: ATM Machine</h2>
+
+
+
+<p>An ATM (Automated Teller Machine) is also a type of computer.</p>
+
+<img src="bankATMC.jpg" class="m-3">
+
+<div style="
+  background:#f3f4f6;
+  padding:20px;
+  border-radius:16px;
+  text-align:center;
+  max-width:300px;
+  margin:auto;
+  color:black;
+">
+
+  <div style="
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+  ">
+    💳 ATM Withdraw = $100
+  </div>
+
+  <button onclick="runATM()" style="
+    background:#16a34a;
+    color:black;
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+  ">
+    Insert Card 💳
+  </button>
+
+  <div id="atmSteps" style="
+    margin-top:20px;
+    line-height:2;
+    font-size:18px;
+    color:black;
+  "></div>
+
+</div>
+<div style="padding:5px; margin:5px" ></div>
+
+       <a href="QuizComputer.html"> <button style="display:block; padding-top:3px; margin:auto;" class="bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 my-3 border-b-4 border-blue-700 hover:border-blue-500 rounded">
  Quiz Time!
 </button></a>
             
@@ -1044,6 +1093,32 @@ function showSteps() {
 
   `;
 }
+function runATM() {
+
+  const steps = [
+    "💳 Receives your input (bank card and PIN)",
+    "⚙️ Processes information",
+    "Checking PIN and account balance...",
+    "💵 Gives output (money)",
+    "<strong>That is how a computer works.</strong>"
+  ];
+
+  let i = 0;
+
+  document.getElementById("atmSteps").innerHTML = "";
+
+  function showStep() {
+    if (i < steps.length) {
+      document.getElementById("atmSteps").innerHTML +=
+        steps[i] + "<br>";
+      i++;
+      setTimeout(showStep, 1000);
+    }
+  }
+
+  showStep();
+}
+
 let memory = 0;
 let maxMemory = 100;
 

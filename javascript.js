@@ -13,6 +13,7 @@
      document.getElementById('mobile-menu').classList.add('hidden');
     });
    });
+   
 
    // Smooth scroll for anchor links
    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
