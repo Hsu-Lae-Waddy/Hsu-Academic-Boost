@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HAB Programming Concepts - Variable, If-Else, Loop, Array တို့ကို လက်တွေ့မြင်သာစွာ လေ့လာရန် အခမဲ့သင်ခန်းစာ။">
+<title>Hsu Academic Boost · Programming Concepts</title>
+<link rel="icon" type="image/png" href="LogoHAB-removebg-preview.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--ink:#101827;--muted:#657381;--teal:#14b8a6;--teal2:#5eead4;--paper:#fff;--bg:#172335;--line:#e3e9eb;--soft:#eaf7f5;--shadow:0 10px 30px rgba(20,40,50,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Myanmar","Myanmar Text",sans-serif;line-height:1.8}
+button{font:inherit;cursor:pointer}.top{background:#13252b;color:white;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:800;letter-spacing:.2px}.brand span{color:#5eead4}.top small{color:#c5d3d6}.back-btn{background:#ffffff1a;color:#fff;border:1px solid #ffffff33;border-radius:10px;padding:8px 14px;font-weight:700}
+.wrap{max-width:1180px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px}
+.sidebar,.content{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.sidebar{padding:18px;height:max-content;position:sticky;top:18px}.side-title{font-weight:800;font-size:17px;margin-bottom:5px}.muted{color:var(--muted);font-size:13px}.progress{height:8px;background:#e8eeee;border-radius:20px;overflow:hidden;margin:12px 0 5px}.progress>div{height:100%;width:0;background:var(--teal2);transition:.2s}.progress-text{font-size:12px;color:var(--muted)}
+.lesson-list{display:grid;gap:5px;margin-top:15px}.lesson-btn{width:100%;text-align:left;border:0;background:transparent;padding:9px 10px;border-radius:10px;color:#34434b;font-size:13px;line-height:1.5}.lesson-btn:hover{background:#f0f7f6}.lesson-btn.active{background:var(--soft);color:#075e57;font-weight:750}.lesson-btn.done:after{content:" ✓";color:var(--teal);font-weight:800}
+.content{padding:clamp(20px,4vw,42px);min-height:650px}.hero{background:linear-gradient(135deg,#12343a,#0f766e);color:white;border-radius:15px;padding:25px;margin-bottom:25px}.tag{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#99f6e4;font-weight:800}.hero h1{font-size:clamp(25px,4vw,36px);line-height:1.35;margin:7px 0}.hero p{margin:5px 0;color:#d7eeeb}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.chip{font-size:12px;padding:5px 10px;border:1px solid #ffffff45;border-radius:30px}
+h2{font-size:23px;line-height:1.5;margin:8px 0 14px}h3{font-size:17px;margin:20px 0 8px;color:#145b58}.lead{font-size:16px;color:#34434b}.lesson-no{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:1px}.panel{background:#f7faf9;border:1px solid var(--line);padding:16px;border-radius:12px;margin:13px 0}.tip{border-left:4px solid var(--teal2);background:var(--soft);padding:12px 15px;border-radius:8px;margin:14px 0}.example{background:#fff9eb;border:1px solid #f4e6c2;padding:13px 15px;border-radius:10px;margin:12px 0}.list{padding-left:22px;margin:7px 0}.list li{margin:5px 0}.task{background:#f4f7ff;border:1px solid #dfe7fa;padding:14px;border-radius:12px}.quiz{border:1px solid var(--line);padding:16px;border-radius:12px;margin-top:18px}.quiz label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:9px;margin:7px 0;cursor:pointer}.quiz label:hover{background:#f6faf9}.quiz input{margin-right:8px}.feedback{font-weight:700;margin-top:8px}.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--teal);color:white;font-weight:700}.btn.secondary{background:#edf2f3;color:#30414a}.btn:disabled{opacity:.4;cursor:not-allowed}.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.mini{background:#ffffff17;border:1px solid #ffffff2b;border-radius:10px;padding:10px}.mini b{display:block;font-size:19px}.mini small{font-size:12px;color:#d6e9e7}.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}.mobile-menu{display:none}
+/* ===== Interactive demo styles ===== */
+.demo{background:#0f1f26;border-radius:14px;padding:18px;margin:16px 0;color:#e6f6f4;overflow:hidden}
+.demo h4{margin:0 0 10px;font-size:14px;color:#5eead4;letter-spacing:.5px;text-transform:uppercase}
+.demo p{color:#b9d6d2;font-size:13px;margin:6px 0}
+.demo .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.demo .chip-btn{background:#1c3a42;border:1px solid #2b5a64;color:#dffaf6;border-radius:8px;padding:8px 14px;font-weight:700;font-size:13px}
+.demo .chip-btn:hover{background:#24505a}
+.demo .chip-btn.primary{background:var(--teal);color:#062b29;border-color:var(--teal)}
+.demo .chip-btn:disabled{opacity:.4;cursor:not-allowed}
+.demo .out{background:#0a171c;border:1px solid #1f3d45;border-radius:10px;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:#9fe8dc;min-height:44px;white-space:pre-wrap;margin-top:12px}
+/* Variable box */
+.var-box{display:inline-flex;flex-direction:column;align-items:center;background:#1c3a42;border:2px solid #2b5a64;border-radius:10px;padding:10px 18px;margin-right:12px;min-width:96px}
+.var-box small{font-size:11px;color:#7fc9c0;text-transform:uppercase;letter-spacing:.5px}
+.var-box b{font-size:22px;color:#5eead4;font-family:ui-monospace,monospace}
+/* If-else flow */
+.if-flow{display:flex;flex-direction:column;align-items:center;gap:0}
+.if-node{background:#1c3a42;border:2px solid #2b5a64;border-radius:10px;padding:9px 16px;font-size:13px;font-weight:700;transition:.25s}
+.if-node.active{background:var(--teal);color:#062b29;border-color:var(--teal);box-shadow:0 0 0 4px #14b8a633}
+.if-arrow{width:2px;height:18px;background:#2b5a64}
+.if-branch{display:flex;gap:40px;margin-top:4px}
+.if-branch .col{display:flex;flex-direction:column;align-items:center}
+.if-label{font-size:11px;color:#7fc9c0;margin:2px 0}
+/* Loop counter */
+.loop-cells{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.loop-cell{width:44px;height:44px;border-radius:10px;background:#1c3a42;border:2px solid #2b5a64;display:grid;place-items:center;font-family:ui-monospace,monospace;font-weight:800;color:#7fc9c0;transition:.2s}
+.loop-cell.on{background:var(--teal);color:#062b29;border-color:var(--teal);transform:scale(1.08)}
+/* Array visual */
+.arr{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.arr-item{width:58px;border:2px solid #2b5a64;border-radius:10px;overflow:hidden;text-align:center;transition:.2s;background:#1c3a42}
+.arr-item .idx{font-size:10px;color:#7fc9c0;padding:3px 0;border-bottom:1px solid #2b5a64}
+.arr-item .val{font-family:ui-monospace,monospace;font-weight:800;color:#5eead4;padding:9px 0;font-size:15px}
+.arr-item.hit{border-color:var(--teal);box-shadow:0 0 0 3px #14b8a644;transform:translateY(-3px)}
+.arr-item.hit .val{color:#062b29;background:var(--teal)}
+.arr-item.hit .idx{background:var(--teal);color:#062b29}
+/* 3D animation stage */
+.stage3d{height:190px;perspective:800px;display:grid;place-items:center;margin-top:8px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#14343b,#0a171c)}
+.cube{position:relative;width:80px;height:80px;transform-style:preserve-3d;animation:spin 8s linear infinite}
+.cube .face{position:absolute;width:80px;height:80px;border:2px solid #14b8a6;background:#14b8a622;display:grid;place-items:center;font-weight:800;color:#5eead4;font-family:ui-monospace,monospace;font-size:13px}
+.cube .f1{transform:translateZ(40px)}.cube .f2{transform:rotateY(180deg) translateZ(40px)}.cube .f3{transform:rotateY(90deg) translateZ(40px)}.cube .f4{transform:rotateY(-90deg) translateZ(40px)}.cube .f5{transform:rotateX(90deg) translateZ(40px)}.cube .f6{transform:rotateX(-90deg) translateZ(40px)}
+@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.cube.paused{animation-play-state:paused}
+.stage3d .ground{position:absolute;bottom:22px;width:150px;height:26px;border-radius:50%;background:#14b8a633;filter:blur(8px);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.15);opacity:.9}}
+/* Loop tower animation */
+.tower{position:relative;height:180px;display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-top:10px;background:radial-gradient(circle at 50% 100%,#14343b,#0a171c);border-radius:12px;padding-bottom:14px;perspective:600px}
+.tower .blk{width:30px;height:24px;border-radius:6px;background:var(--teal);opacity:0;transform:translateY(-60px) rotateX(60deg);animation:drop .6s ease forwards}
+@keyframes drop{to{opacity:1;transform:translateY(0) rotateX(0)}}
+/* video embed */
+.vid{position:relative;padding-bottom:56.25%;height:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:14px 0;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.link{color:#0f766e;font-weight:700;text-decoration:underline}
+@media(max-width:800px){.wrap{grid-template-columns:1fr;margin:14px auto}.sidebar{position:static}.lesson-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:230px;overflow:auto}.content{min-height:0}.top small{display:none}}
+@media(max-width:480px){.lesson-list{grid-template-columns:1fr}.intro-grid{grid-template-columns:1fr}.top{padding:13px 16px}.wrap{padding:0 10px}.content{padding:18px}.hero{padding:19px}.if-branch{gap:16px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="header-content">
+    <div class="brand">HAB <span>Learning</span></div>
+    <small>Learn Smart. Build Strong Future.</small>
+  </div>
+  <button onclick="history.back()" class="back-btn">← Back Home</button>
+</header>
+<div class="wrap">
+<aside class="sidebar">
+  <div class="side-title">Programming Concepts</div>
+  <div class="muted">Variable · If-Else · Loop · Array</div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="progress-text" id="progressText">ပြီးဆုံးမှု ၀ / ၈</div>
+  <div class="lesson-list" id="lessonList"></div>
+  <button class="btn secondary" style="width:100%;margin-top:14px" onclick="resetProgress()">တိုးတက်မှု ပြန်စမည်</button>
+</aside>
+<main class="content">
+<section class="hero">
+ <div class="tag">Hsu Academic Boost · Free Course</div>
+ <h1>Programming Concepts</h1>
+ <p>Variable · If-Else · Loop · Array — ဘာသာစကားမရွေး အခြေခံအယူအဆများ</p>
+ <div class="chips"><span class="chip">အခြေခံမှ စတင်သူများအတွက်</span><span class="chip">မြန်မာဘာသာ</span><span class="chip">Interactive Demo များ</span><span class="chip">3D Animation</span></div>
+ <div class="intro-grid"><div class="mini"><b>၄</b><small>အဓိကအယူအဆ</small></div><div class="mini"><b>၈</b><small>သင်ခန်းစာ</small></div><div class="mini"><b>၁</b><small>နောက်ဆုံးစမ်းသပ်မှု</small></div></div>
+</section>
+<div id="lessonContent"></div>
+<div class="footer">© Hsu Academic Boost · Programming Concepts<br>သင်ယူမှုကို တစ်ဆင့်ချင်း ဆက်လက်လေ့ကျင့်ပါ။</div>
+</main>
+</div>
+<script>
+const lessons = [
+{group:"Concept",title:"Programming ဆိုတာ ဘာလဲ",sub:"ကွန်ပျူတာကို ညွှန်ကြားချက်ပေးခြင်း",goal:"Programming ရဲ့ အဓိပ္ပာယ်နဲ့ ဘာသာစကားမရွေး တူညီတဲ့ အခြေခံအယူအဆတွေကို သိရှိရန်။",body:`<h3>Programming ဆိုတာ</h3><p>Programming ဆိုတာ ကွန်ပျူတာကို အလုပ်တစ်ခု လုပ်ဆောင်စေဖို့ ညွှန်ကြားချက်တွေကို အစီအစဉ်တကျ ရေးသားခြင်း ဖြစ်ပါတယ်။ Python, C, Java စတဲ့ ဘာသာစကားတွေဟာ ရေးသားပုံ ကွာခြားပေမယ့် အခြေခံအယူအဆတွေကတော့ တူညီပါတယ်။</p><h3>ဘာသာစကားမရွေး တူညီတဲ့ အခြေခံအယူအဆများ</h3><ul class="list"><li><b>Variable</b> – တန်ဖိုးတွေကို သိမ်းဆည်းတဲ့ နေရာ။</li><li><b>If-Else</b> – အခြေအနေအပေါ်မူတည်ပြီး ဆုံးဖြတ်ခြင်း။</li><li><b>Loop</b> – အလုပ်တစ်ခုကို ထပ်ခါထပ်ခါ လုပ်ခြင်း။</li><li><b>Array</b> – တန်ဖိုးများစွာကို စုစည်းသိမ်းဆည်းခြင်း။</li></ul><div class="tip">ဒီသင်ခန်းစာများက ဘာသာစကားတစ်ခုခုရဲ့ Syntax မဟုတ်ဘဲ <b>အယူအဆ</b> ကို သင်ပေးတာဖြစ်လို့ ဘာသာစကားမရွေး အသုံးချနိုင်ပါတယ်။</div>`,demo:null,task:"Variable, If-Else, Loop, Array တို့ကို နေ့စဉ်ဘဝဥပမာနဲ့ တစ်ခုချင်း ဆက်စပ်ကြည့်ပါ။",q:"အောက်ပါတို့ထဲက Programming အခြေခံအယူအဆ မဟုတ်တာ ဘယ်ဟာလဲ။",opts:["Variable","Loop","Printer"],ans:2,why:"Printer သည် Hardware ပစ္စည်းဖြစ်ပြီး Programming အယူအဆ မဟုတ်ပါ။"},
+{group:"Variable",title:"Variable ဆိုတာ ဘာလဲ",sub:"တန်ဖိုးသိမ်းဆည်းတဲ့ သေတ္တာ",goal:"Variable ရဲ့ အဓိပ္ပာယ်နဲ့ တန်ဖိုးပြောင်းလဲနိုင်ပုံကို နားလည်ရန်။",body:`<h3>Variable ဆိုတာ</h3><p>Variable ဆိုတာ တန်ဖိုး (Value) တစ်ခုကို သိမ်းဆည်းထားတဲ့ နာမည်ပေးထားတဲ့ နေရာတစ်ခု ဖြစ်ပါတယ်။ သေတ္တာတစ်လုံးလိုပါပဲ — သေတ္တာပေါ်မှာ နာမည်တပ်ထားပြီး အတွင်းမှာ တန်ဖိုးတစ်ခု ထည့်ထားပါတယ်။</p><div class="example"><b>ဥပမာ</b><br>name = "Aung"<br>age = 15<br>score = 80<br><br>ဒီမှာ <b>name</b>, <b>age</b>, <b>score</b> တို့ဟာ Variable နာမည်တွေဖြစ်ပြီး "Aung", 15, 80 တို့ဟာ သူတို့ထဲမှာ သိမ်းထားတဲ့ တန်ဖိုးတွေ ဖြစ်ပါတယ်။</div><h3>တန်ဖိုးပြောင်းလဲနိုင်ခြင်း</h3><p>Variable ရဲ့ တန်ဖိုးကို နောက်ပိုင်းမှာ ပြောင်းလဲနိုင်ပါတယ်။ ဥပမာ score = 80 ဆိုတာကို နောက်မှ score = 95 လို့ ပြောင်းရေးနိုင်ပါတယ်။</p><div class="tip">Variable နာမည်ကို အဓိပ္ပာယ်ရှိအောင် ပေးပါ။ <b>score</b> လို့ပေးရင် ဘာတန်ဖိုးလဲ နားလည်လွယ်ပါတယ်။ <b>x</b> လို့ပေးရင် နောက်မှ ရှုပ်နိုင်ပါတယ်။</div>`,demo:"variable",task:"ကိုယ့်နာမည်၊ အသက်၊ နှစ်သက်ရာ ဘာသာရပ်တို့ကို Variable နာမည်နဲ့ တန်ဖိုးအဖြစ် ရေးကြည့်ပါ။",q:"Variable ဆိုတာ ဘာလဲ။",opts:["တန်ဖိုးသိမ်းဆည်းတဲ့ နာမည်ပေးထားတဲ့ နေရာ","ကွန်ပျူတာမျက်နှာပြင်","ပရင်တာ"],ans:0,why:"Variable သည် တန်ဖိုးတစ်ခုကို သိမ်းဆည်းထားသော နာမည်ပေးထားသည့် နေရာဖြစ်ပါတယ်။"},
+{group:"Variable",title:"Data Type ဆိုတာ ဘာလဲ",sub:"တန်ဖိုးအမျိုးအစားများ",goal:"အခြေခံ Data Type များနှင့် သူတို့ကို ခွဲခြားနိုင်ရန်။",body:`<h3>Data Type ဆိုတာ</h3><p>Data Type ဆိုတာ Variable ထဲမှာ သိမ်းဆည်းထားတဲ့ တန်ဖိုးရဲ့ အမျိုးအစား ဖြစ်ပါတယ်။ ကွန်ပျူတာက တန်ဖိုးတစ်ခုကို ဘယ်လိုအသုံးပြုရမလဲဆိုတာ သိဖို့ Data Type ကို ကြည့်ပါတယ်။</p><ul class="list"><li><b>Number (Integer / Float)</b> – 15, 80, 3.5 ကဲ့သို့ ကိန်းဂဏန်းများ။</li><li><b>String</b> – "Aung", "Hello" ကဲ့သို့ စာသားများ။</li><li><b>Boolean</b> – True သို့မဟုတ် False ကဲ့သို့ အမှန်/အမှား တန်ဖိုးများ။</li></ul><div class="example"><b>ဥပမာ</b><br>age = 15 &nbsp; (Number)<br>name = "Aung" &nbsp; (String)<br>isStudent = True &nbsp; (Boolean)</div><div class="tip">"15" (String) နဲ့ 15 (Number) တို့ဟာ မတူပါဘူး။ "15" က စာသားဖြစ်ပြီး 15 က တွက်ချက်နိုင်တဲ့ ကိန်းဂဏန်းဖြစ်ပါတယ်။</div>`,demo:null,task:"ကိုယ့်အကြောင်း အချက်အလက် ၃ ခုကို Data Type ခွဲပြီး ရေးပါ။",q:"\"Aung\" ဆိုတာ ဘယ် Data Type လဲ။",opts:["Number","String","Boolean"],ans:1,why:"စာသားတန်ဖိုးများကို String ဟု ခေါ်ပါတယ်။"},
+{group:"If-Else",title:"If-Else ဆိုတာ ဘာလဲ",sub:"အခြေအနေအပေါ်မူတည်ပြီး ဆုံးဖြတ်ခြင်း",goal:"If-Else ရဲ့ အလုပ်လုပ်ပုံနဲ့ အခြေအနေစစ်ဆေးပုံကို နားလည်ရန်။",body:`<h3>If-Else ဆိုတာ</h3><p>If-Else ဆိုတာ အခြေအနေ (Condition) တစ်ခုကို စစ်ဆေးပြီး အမှန်ဖြစ်ရင် တစ်မျိုး၊ အမှားဖြစ်ရင် အခြားတစ်မျိုး လုပ်ဆောင်စေတဲ့ ဆုံးဖြတ်ချက်စနစ် ဖြစ်ပါတယ်။</p><div class="example"><b>ဥပမာ</b><br>if (score >= 50) {<br>&nbsp;&nbsp;print("အောင်ပါတယ်")<br>} else {<br>&nbsp;&nbsp;print("မအောင်ပါဘူး")<br>}</div><p>ဒီမှာ <b>score >= 50</b> ဆိုတဲ့ အခြေအနေကို စစ်ဆေးပါတယ်။ score က 50 နဲ့အထက် ဖြစ်ရင် "အောင်ပါတယ်" ကို ပြပါတယ်။ မဟုတ်ရင် "မအောင်ပါဘူး" ကို ပြပါတယ်။</p><h3>အခြေအနေစစ်ဆေးတဲ့ သင်္ကေတများ</h3><ul class="list"><li><b>==</b> – တူညီသလား</li><li><b>!=</b> – မတူသလား</li><li><b>&gt;</b>, <b>&lt;</b> – ကြီးသလား၊ ငယ်သလား</li><li><b>&gt;=</b>, <b>&lt;=</b> – ကြီး/ငယ် သို့မဟုတ် တူသလား</li></ul><div class="tip">If-Else က နေ့စဉ်ဘဝမှာလည်း ရှိပါတယ်။ "မိုးရွာရင် ထီးယူမယ်၊ မရွာရင် မယူဘူး" ဆိုတာ If-Else ပါပဲ။</div>`,demo:"ifelse",task:"အသက် ၁၈ နှစ်အထက် ဖြစ်ရင် \"အရွယ်ရောက်ပြီ\" မဟုတ်ရင် \"အရွယ်မရောက်သေး\" ဆိုတဲ့ If-Else ကို စာရွက်ပေါ်မှာ ရေးပါ။",q:"If-Else ရဲ့ အလုပ်က ဘာလဲ။",opts:["အခြေအနေအပေါ်မူတည်ပြီး ဆုံးဖြတ်ခြင်း","တန်ဖိုးသိမ်းဆည်းခြင်း","ပုံနှိပ်ခြင်း"],ans:0,why:"If-Else သည် အခြေအနေကို စစ်ဆေးပြီး မှန်/မှား အပေါ်မူတည်၍ လုပ်ဆောင်ချက် ရွေးချယ်ပေးပါတယ်။"},
+{group:"If-Else",title:"အခြေအနေများစွာ စစ်ဆေးခြင်း",sub:"Else-If နှင့် ဆုံးဖြတ်ချက်သစ်ပင်",goal:"အခြေအနေများစွာကို အစဉ်လိုက် စစ်ဆေးနိုင်ရန်။",body:`<h3>Else-If ဆိုတာ</h3><p>အခြေအနေတစ်ခုတည်း မဟုတ်ဘဲ အခြေအနေများစွာ ရှိတဲ့အခါ Else-If ကို အသုံးပြုပါတယ်။ အပေါ်ကနေ အောက်ကို အစဉ်လိုက် စစ်ဆေးပြီး ပထမဆုံး မှန်တဲ့အခြေအနေကို လုပ်ဆောင်ပါတယ်။</p><div class="example"><b>ဥပမာ – အမှတ်အလိုက် Grade</b><br>if (score >= 80) { print("A") }<br>else if (score >= 60) { print("B") }<br>else if (score >= 40) { print("C") }<br>else { print("F") }</div><p>score = 75 ဆိုရင် ပထမ (>= 80) မမှန်ဘူး၊ ဒုတိယ (>= 60) မှန်တယ်၊ ဒါကြောင့် "B" ကို ပြပါတယ်။</p><div class="tip">အစဉ်လိုက် စစ်ဆေးတာဖြစ်လို့ အခြေအနေတွေကို သင့်တော်တဲ့အစီအစဉ်နဲ့ ရေးဖို့ အရေးကြီးပါတယ်။</div>`,demo:null,task:"အမှတ် ၀–၁၀၀ အတွက် Grade သတ်မှတ်တဲ့ Else-If ကို စာရွက်ပေါ်မှာ ရေးပါ။",q:"Else-If က အခြေအနေတွေကို ဘယ်လိုစစ်ဆေးသလဲ။",opts:["ကျပန်းစစ်ဆေးတယ်","အပေါ်ကနေ အောက်ကို အစဉ်လိုက်စစ်ဆေးတယ်","တစ်ချိန်တည်းစစ်ဆေးတယ်"],ans:1,why:"Else-If သည် အခြေအနေများကို အပေါ်မှ အောက်သို့ အစဉ်လိုက် စစ်ဆေးပါတယ်။"},
+{group:"Loop",title:"Loop ဆိုတာ ဘာလဲ",sub:"ထပ်ခါထပ်ခါ လုပ်ဆောင်ခြင်း",goal:"Loop ရဲ့ အဓိပ္ပာယ်နဲ့ For/While Loop ကွာခြားချက်ကို နားလည်ရန်။",body:`<h3>Loop ဆိုတာ</h3><p>Loop ဆိုတာ အလုပ်တစ်ခုကို ထပ်ခါထပ်ခါ လုပ်ဆောင်စေတဲ့ စနစ် ဖြစ်ပါတယ်။ တူညီတဲ့အလုပ်ကို ထပ်ရေးစရာမလိုဘဲ Loop နဲ့ တစ်ကြိမ်တည်း ရေးနိုင်ပါတယ်။</p><h3>For Loop</h3><p>ဘယ်နှစ်ကြိမ် လုပ်ရမယ်ဆိုတာ သိထားတဲ့အခါ For Loop ကို သုံးပါတယ်။ ဥပမာ ၁ ကနေ ၅ အထိ ပုံနှိပ်ရန်။</p><div class="example"><b>ဥပမာ – For Loop</b><br>for (i = 1; i <= 5; i++) {<br>&nbsp;&nbsp;print(i)<br>}<br><br>ရလဒ်: 1 2 3 4 5</div><h3>While Loop</h3><p>အခြေအနေတစ်ခု မှန်နေသမျှ ထပ်လုပ်ရမယ့်အခါ While Loop ကို သုံးပါတယ်။ ဘယ်နှစ်ကြိမ်လုပ်ရမယ်ဆိုတာ ကြိုမသိတဲ့အခါ အသုံးဝင်ပါတယ်။</p><div class="tip">Loop မှာ ရပ်တန့်ဖို့ အခြေအနေ မှန်ကန်အောင် သတ်မှတ်ဖို့ အရေးကြီးပါတယ်။ မဟုတ်ရင် Loop က အဆုံးမရှိ ဆက်လုပ်နေနိုင်ပါတယ်။</div>`,demo:"loop",task:"၁ ကနေ ၁၀ အထိ ပုံနှိပ်ဖို့ For Loop ကို စာရွက်ပေါ်မှာ ရေးပါ။",q:"ဘယ်နှစ်ကြိမ်လုပ်ရမယ်ဆိုတာ သိထားတဲ့အခါ ဘယ် Loop ကို သုံးသင့်သလဲ။",opts:["For Loop","While Loop","If-Else"],ans:0,why:"For Loop သည် ကြိုသိထားသော အကြိမ်အရေအတွက်အတွက် သင့်တော်ပါတယ်။"},
+{group:"Array",title:"Array ဆိုတာ ဘာလဲ",sub:"တန်ဖိုးများစွာကို စုစည်းသိမ်းဆည်းခြင်း",goal:"Array ရဲ့ အဓိပ္ပာယ်နဲ့ Index အသုံးပြုပုံကို နားလည်ရန်။",body:`<h3>Array ဆိုတာ</h3><p>Array ဆိုတာ တန်ဖိုးများစွာကို တစ်နေရာတည်းမှာ အစဉ်လိုက် သိမ်းဆည်းထားတဲ့ နေရာ ဖြစ်ပါတယ်။ Variable တစ်ခုက တန်ဖိုးတစ်ခုပဲ သိမ်းနိုင်ပေမယ့် Array က တန်ဖိုးများစွာကို သိမ်းနိုင်ပါတယ်။</p><div class="example"><b>ဥပမာ</b><br>marks = [80, 65, 90, 72, 88]<br><br>ဒီမှာ marks ဆိုတဲ့ Array ထဲမှာ အမှတ် ၅ ခု သိမ်းထားပါတယ်။</div><h3>Index ဆိုတာ</h3><p>Array ထဲက တန်ဖိုးတစ်ခုချင်းစီကို ရှာဖို့ Index (နေရာအမှတ်) ကို အသုံးပြုပါတယ်။ အများအားဖြင့် Index က 0 ကနေ စတင်ပါတယ်။</p><div class="example">marks[0] = 80<br>marks[1] = 65<br>marks[2] = 90<br>marks[3] = 72<br>marks[4] = 88</div><div class="tip">Array နဲ့ Loop ကို ပေါင်းသုံးရင် အလွန်အသုံးဝင်ပါတယ်။ Loop နဲ့ Array ထဲက တန်ဖိုးတွေကို တစ်ခုချင်း ထုတ်ယူနိုင်ပါတယ်။</div>`,demo:"array",task:"နှစ်သက်ရာ အစားအစာ ၅ မျိုးကို Array တစ်ခုအဖြစ် ရေးပြီး Index နဲ့ ထုတ်ကြည့်ပါ။",q:"Array ထဲက ပထမဆုံးတန်ဖိုးရဲ့ Index က ဘယ်လောက်လဲ။",opts:["0","1","2"],ans:0,why:"အများအားဖြင့် Array ၏ ပထမဆုံး Index သည် 0 ဖြစ်ပါတယ်။"},
+{group:"Concept",title:"အားလုံးပေါင်းစပ်အသုံးချခြင်း",sub:"Variable + If-Else + Loop + Array",goal:"အခြေခံအယူအဆများကို ပေါင်းစပ်အသုံးချနိုင်ရန်။",body:`<h3>ပေါင်းစပ်အသုံးချခြင်း</h3><p>Variable, If-Else, Loop, Array တို့ဟာ တစ်ခုချင်းစီ သီးသန့်မဟုတ်ဘဲ ပေါင်းစပ်အသုံးချတဲ့အခါ ပိုပြီးအစွမ်းထက်ပါတယ်။</p><div class="example"><b>ဥပမာ – ကျောင်းသားအမှတ်စာရင်း</b><br>marks = [80, 65, 90, 72, 88]<br>total = 0<br><br>for (i = 0; i < 5; i++) {<br>&nbsp;&nbsp;total = total + marks[i]<br>}<br><br>if (total >= 400) {<br>&nbsp;&nbsp;print("ကောင်းမွန်သည်")<br>} else {<br>&nbsp;&nbsp;print("ပိုမိုကြိုးစားပါ")<br>}</div><p>ဒီမှာ <b>Array</b> နဲ့ အမှတ်တွေကို သိမ်းထားပြီး <b>Loop</b> နဲ့ ပေါင်းကာ <b>Variable</b> ထဲမှာ သိမ်းပြီး <b>If-Else</b> နဲ့ ဆုံးဖြတ်ပါတယ်။</p><h3>3D Animation ဖြင့် ကြည့်ရှုခြင်း</h3><p>အောက်က 3D Cube ဟာ Loop တစ်ခုလို အဆက်မပြတ် လှည့်ပတ်နေပါတယ်။ Programming ထဲက Loop တွေဟာလည်း ဒီလိုပဲ အခြေအနေတစ်ခု မှန်နေသမျှ ထပ်ခါထပ်ခါ လုပ်ဆောင်နေပါတယ်။</p><div class="demo"><h4>3D Loop Animation</h4><div class="stage3d"><div class="ground"></div><div class="cube" id="cube3d"><div class="face f1">LOOP</div><div class="face f2">LOOP</div><div class="face f3">LOOP</div><div class="face f4">LOOP</div><div class="face f5">LOOP</div><div class="face f6">LOOP</div></div></div><div class="row" style="margin-top:10px"><button class="chip-btn primary" onclick="toggleCube()">▶ ရပ်/လှည့်</button></div><p>Cube က ဆက်လှည့်နေတာ = Loop က ဆက်လုပ်နေတာ။ ရပ်လိုက်တာ = Loop ရပ်သွားတာ။</p></div>`,demo:null,task:"Variable, If-Else, Loop, Array လေးမျိုးလုံးပါဝင်တဲ့ ကိုယ်ပိုင်ဥပမာတစ်ခု စာရွက်ပေါ်မှာ ရေးပါ။",q:"Array ထဲက တန်ဖိုးတွေကို တစ်ခုချင်းထုတ်ယူဖို့ ဘာနဲ့ ပေါင်းသုံးလေ့ရှိသလဲ။",opts:["Loop","Printer","Monitor"],ans:0,why:"Loop နှင့် Array ကို ပေါင်းသုံး၍ တန်ဖိုးများကို တစ်ခုချင်း ထုတ်ယူနိုင်ပါတယ်။"}
+];
+
+let current=0;
+let completed=JSON.parse(localStorage.getItem("hab_prog_concept_done")||"[]");
+const list=document.getElementById("lessonList");
+function renderList(){
+ list.innerHTML="";
+ lessons.forEach((l,i)=>{
+  const b=document.createElement("button");
+  b.className="lesson-btn"+(i===current?" active":"")+(completed.includes(i)?" done":"");
+  b.textContent=String(i+1).padStart(2,"0")+" · "+l.title;
+  b.onclick=()=>showLesson(i);
+  list.appendChild(b);
+ });
+ updateProgress();
+}
+function updateProgress(){
+ document.getElementById("progressBar").style.width=(completed.length/lessons.length*100)+"%";
+ document.getElementById("progressText").textContent=`ပြီးဆုံးမှု ${completed.length} / ${lessons.length} (${Math.round(completed.length/lessons.length*100)}%)`;
+}
+/* ===== Interactive demos ===== */
+function demoHTML(type){
+ if(type==="variable"){
+  return `<div class="demo"><h4>Interactive Variable Demo</h4>
+  <p>တန်ဖိုးထည့်ပြီး Variable ဘယ်လိုပြောင်းလဲသလဲ ကြည့်ပါ။</p>
+  <div class="row">
+   <div class="var-box"><small>name</small><b id="vName">Aung</b></div>
+   <div class="var-box"><small>score</small><b id="vScore">80</b></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+   <button class="chip-btn" onclick="setVar('name','Aung')">name = "Aung"</button>
+   <button class="chip-btn" onclick="setVar('name','Su')">name = "Su"</button>
+   <button class="chip-btn" onclick="setVar('score',80)">score = 80</button>
+   <button class="chip-btn" onclick="setVar('score',95)">score = 95</button>
+  </div>
+  <div class="out" id="varOut">Variable ကို နှိပ်ကြည့်ပါ…</div></div>`;
+ }
+ if(type==="ifelse"){
+  return `<div class="demo"><h4>Interactive If-Else Demo</h4>
+  <p>အမှတ်တစ်ခုရွေးပြီး If-Else ဘယ်လိုဆုံးဖြတ်သလဲ ကြည့်ပါ။</p>
+  <div class="row">
+   <button class="chip-btn primary" onclick="runIf(75)">score = 75</button>
+   <button class="chip-btn primary" onclick="runIf(45)">score = 45</button>
+   <button class="chip-btn primary" onclick="runIf(90)">score = 90</button>
+  </div>
+  <div class="if-flow" style="margin-top:14px">
+   <div class="if-node" id="ifCond">if (score >= 50)</div>
+   <div class="if-arrow"></div>
+   <div class="if-branch">
+    <div class="col"><div class="if-label">မှန်ရင် (True)</div><div class="if-node" id="ifTrue">print("အောင်ပါတယ်")</div></div>
+    <div class="col"><div class="if-label">မှားရင် (False)</div><div class="if-node" id="ifFalse">print("မအောင်ပါဘူး")</div></div>
+   </div>
+  </div>
+  <div class="out" id="ifOut">အမှတ်တစ်ခုကို နှိပ်ကြည့်ပါ…</div></div>`;
+ }
+ if(type==="loop"){
+  return `<div class="demo"><h4>Interactive Loop Demo</h4>
+  <p>For Loop က ၁ ကနေ ၅ အထိ ဘယ်လိုပုံနှိပ်သလဲ ကြည့်ပါ။</p>
+  <div class="row">
+   <button class="chip-btn primary" onclick="runLoop()">▶ Loop စတင်</button>
+   <button class="chip-btn" onclick="resetLoop()">↺ ပြန်စ</button>
+  </div>
+  <div class="loop-cells" id="loopCells"></div>
+  <div class="out" id="loopOut">Loop စတင်ရန် နှိပ်ပါ…</div></div>`;
+ }
+ if(type==="array"){
+  return `<div class="demo"><h4>Interactive Array Demo</h4>
+  <p>Array ထဲက တန်ဖိုးတွေကို Index နဲ့ ထုတ်ကြည့်ပါ။</p>
+  <div class="arr" id="arrBox"></div>
+  <div class="row" style="margin-top:12px">
+   <button class="chip-btn primary" onclick="runArray()">▶ Loop နဲ့ ထုတ်ကြည့်</button>
+   <button class="chip-btn" onclick="resetArray()">↺ ပြန်စ</button>
+  </div>
+  <div class="out" id="arrOut">Array ထုတ်ကြည့်ရန် နှိပ်ပါ…</div></div>`;
+ }
+ return "";
+}
+function showLesson(i){
+ current=i;const l=lessons[i];renderList();
+ document.getElementById("lessonContent").innerHTML=`
+ <div class="lesson-no">${l.group.toUpperCase()} · LESSON ${String(i+1).padStart(2,"0")}</div>
+ <h2>${l.title}</h2>
+ <p class="lead">${l.sub}</p>
+ <div class="panel"><b>ဒီသင်ခန်းစာပြီးရင်</b><br>${l.goal}</div>
+ <h3>သင်ခန်းစာအကြောင်းအရာ</h3>${l.body}
+ ${l.demo?demoHTML(l.demo):""}
+ <div class="task"><b>လက်တွေ့လေ့ကျင့်ရန်</b><p style="margin-bottom:0">${l.task}</p></div>
+ <div class="quiz"><b>ကိုယ်တိုင်စစ်ဆေးရန်</b><p>${l.q}</p>
+ ${l.opts.map((o,k)=>`<label><input type="radio" name="q" value="${k}"> ${o}</label>`).join("")}
+ <button class="btn" onclick="checkAnswer()">အဖြေစစ်မည်</button><div class="feedback" id="feedback"></div></div>
+ <div class="navrow"><button class="btn secondary" ${i===0?"disabled":""} onclick="showLesson(${i-1})">← အရင်သင်ခန်းစာ</button>
+ <button class="btn" onclick="markDone(${i})">${completed.includes(i)?"ပြီးဆုံးပြီး ✓":"သင်ခန်းစာပြီးဆုံးပြီ"}</button>
+ <button class="btn secondary" ${i===lessons.length-1?"disabled":""} onclick="showLesson(${i+1})">နောက်သင်ခန်းစာ →</button></div>`;
+ window.scrollTo({top:0,behavior:"smooth"});
+ initDemo(l.demo);
+}
+function checkAnswer(){
+ const selected=document.querySelector('input[name="q"]:checked');const f=document.getElementById("feedback");
+ if(!selected){f.style.color="#b45309";f.textContent="အဖြေတစ်ခုကို အရင်ရွေးပါ။";return;}
+ const l=lessons[current];
+ if(Number(selected.value)===l.ans){f.style.color="#0f766e";f.textContent="မှန်ပါတယ်။ "+l.why;}
+ else{f.style.color="#b45309";f.textContent="ထပ်စဉ်းစားကြည့်ပါ။ "+l.why;}
+}
+function markDone(i){
+ if(!completed.includes(i)){completed.push(i);localStorage.setItem("hab_prog_concept_done",JSON.stringify(completed));}
+ renderList();
+ const b=document.querySelector(".navrow .btn:not(.secondary)");
+ if(b)b.textContent="ပြီးဆုံးပြီး ✓";
+}
+function resetProgress(){
+ if(confirm("သင်ခန်းစာပြီးဆုံးမှု မှတ်တမ်းအားလုံးကို ပြန်စမလား။")){
+  completed=[];localStorage.removeItem("hab_prog_concept_done");renderList();showLesson(0);
+ }
+}
+/* ===== Demo logic ===== */
+function initDemo(type){
+ if(type==="loop"){
+  const box=document.getElementById("loopCells");
+  box.innerHTML="";
+  for(let n=1;n<=5;n++){const c=document.createElement("div");c.className="loop-cell";c.id="lc"+n;c.textContent=n;box.appendChild(c);}
+ }
+ if(type==="array"){
+  const box=document.getElementById("arrBox");
+  const vals=[80,65,90,72,88];
+  box.innerHTML="";
+  vals.forEach((v,idx)=>{
+   const d=document.createElement("div");d.className="arr-item";d.id="ai"+idx;
+   d.innerHTML=`<div class="idx">[${idx}]</div><div class="val">${v}</div>`;
+   box.appendChild(d);
+  });
+ }
+}
+function setVar(key,val){
+ if(key==="name"){document.getElementById("vName").textContent=val;}
+ else{document.getElementById("vScore").textContent=val;}
+ document.getElementById("varOut").textContent=`${key} = ${typeof val==="string"?'"'+val+'"':val}\n→ Variable ထဲက တန်ဖိုး ပြောင်းလဲသွားပါပြီ။`;
+}
+let ifTimers=[];
+function runIf(score){
+ ifTimers.forEach(t=>clearTimeout(t));ifTimers=[];
+ const cond=document.getElementById("ifCond"),t=document.getElementById("ifTrue"),f=document.getElementById("ifFalse"),out=document.getElementById("ifOut");
+ cond.classList.remove("active");t.classList.remove("active");f.classList.remove("active");
+ out.textContent=`score = ${score}\nစစ်ဆေးနေသည်…`;
+ ifTimers.push(setTimeout(()=>{cond.classList.add("active");},300));
+ const isTrue=score>=50;
+ ifTimers.push(setTimeout(()=>{
+  if(isTrue){t.classList.add("active");out.textContent=`score = ${score}\nscore >= 50 → True\nရလဒ်: အောင်ပါတယ်`;}
+  else{f.classList.add("active");out.textContent=`score = ${score}\nscore >= 50 → False\nရလဒ်: မအောင်ပါဘူး`;}
+ },900));
+}
+let loopTimers=[];
+function runLoop(){
+ loopTimers.forEach(t=>clearTimeout(t));loopTimers=[];
+ resetLoop(true);
+ const out=document.getElementById("loopOut");
+ out.textContent="for (i = 1; i <= 5; i++)\n";
+ for(let n=1;n<=5;n++){
+  loopTimers.push(setTimeout(()=>{
+   const c=document.getElementById("lc"+n);if(c)c.classList.add("on");
+   out.textContent+=`i = ${n} → print(${n})\n`;
+  },n*450));
+ }
+ loopTimers.push(setTimeout(()=>{out.textContent+="Loop ပြီးဆုံးပါပြီ။";},5*450+300));
+}
+function resetLoop(silent){
+ loopTimers.forEach(t=>clearTimeout(t));loopTimers=[];
+ for(let n=1;n<=5;n++){const c=document.getElementById("lc"+n);if(c)c.classList.remove("on");}
+ if(!silent){const out=document.getElementById("loopOut");if(out)out.textContent="Loop စတင်ရန် နှိပ်ပါ…";}
+}
+let arrTimers=[];
+function runArray(){
+ arrTimers.forEach(t=>clearTimeout(t));arrTimers=[];
+ resetArray(true);
+ const out=document.getElementById("arrOut");
+ const vals=[80,65,90,72,88];
+ out.textContent="marks = [80, 65, 90, 72, 88]\nfor (i = 0; i < 5; i++)\n";
+ vals.forEach((v,idx)=>{
+  arrTimers.push(setTimeout(()=>{
+   const el=document.getElementById("ai"+idx);if(el)el.classList.add("hit");
+   out.textContent+=`marks[${idx}] = ${v}\n`;
+  },idx*450));
+ });
+ arrTimers.push(setTimeout(()=>{out.textContent+="Array ထုတ်ယူခြင်း ပြီးဆုံးပါပြီ။";},5*450+300));
+}
+function resetArray(silent){
+ arrTimers.forEach(t=>clearTimeout(t));arrTimers=[];
+ for(let idx=0;idx<5;idx++){const el=document.getElementById("ai"+idx);if(el)el.classList.remove("hit");}
+ if(!silent){const out=document.getElementById("arrOut");if(out)out.textContent="Array ထုတ်ကြည့်ရန် နှိပ်ပါ…";}
+}
+function toggleCube(){
+ const c=document.getElementById("cube3d");if(c)c.classList.toggle("paused");
+}
+renderList();showLesson(0);
+</script>
+</body>
+</html>
