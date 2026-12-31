@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HAB Computer Applications - Microsoft Word, Excel, PowerPoint အခြေခံမှ စတင်လေ့လာရန် အခမဲ့သင်ခန်းစာ။">
+<title>Hsu Academic Boost · Computer Applications</title>
+<link rel="icon" type="image/png" href="LogoHAB-removebg-preview.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--ink:#101827;--muted:#657381;--teal:#14b8a6;--teal2:#5eead4;--paper:#fff;--bg:#172335;--line:#e3e9eb;--soft:#eaf7f5;--shadow:0 10px 30px rgba(20,40,50,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Myanmar","Myanmar Text",sans-serif;line-height:1.8}
+button{font:inherit;cursor:pointer}.top{background:#13252b;color:white;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:800;letter-spacing:.2px}.brand span{color:#5eead4}.top small{color:#c5d3d6}.back-btn{background:#ffffff1a;color:#fff;border:1px solid #ffffff33;border-radius:10px;padding:8px 14px;font-weight:700}
+.wrap{max-width:1180px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px}
+.sidebar,.content{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.sidebar{padding:18px;height:max-content;position:sticky;top:18px}.side-title{font-weight:800;font-size:17px;margin-bottom:5px}.muted{color:var(--muted);font-size:13px}.progress{height:8px;background:#e8eeee;border-radius:20px;overflow:hidden;margin:12px 0 5px}.progress>div{height:100%;width:0;background:var(--teal2);transition:.2s}.progress-text{font-size:12px;color:var(--muted)}
+.lesson-list{display:grid;gap:5px;margin-top:15px}.lesson-btn{width:100%;text-align:left;border:0;background:transparent;padding:9px 10px;border-radius:10px;color:#34434b;font-size:13px;line-height:1.5}.lesson-btn:hover{background:#f0f7f6}.lesson-btn.active{background:var(--soft);color:#075e57;font-weight:750}.lesson-btn.done:after{content:" ✓";color:var(--teal);font-weight:800}
+.content{padding:clamp(20px,4vw,42px);min-height:650px}.hero{background:linear-gradient(135deg,#12343a,#0f766e);color:white;border-radius:15px;padding:25px;margin-bottom:25px}.tag{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#99f6e4;font-weight:800}.hero h1{font-size:clamp(25px,4vw,36px);line-height:1.35;margin:7px 0}.hero p{margin:5px 0;color:#d7eeeb}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.chip{font-size:12px;padding:5px 10px;border:1px solid #ffffff45;border-radius:30px}
+h2{font-size:23px;line-height:1.5;margin:8px 0 14px}h3{font-size:17px;margin:20px 0 8px;color:#145b58}.lead{font-size:16px;color:#34434b}.lesson-no{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:1px}.panel{background:#f7faf9;border:1px solid var(--line);padding:16px;border-radius:12px;margin:13px 0}.tip{border-left:4px solid var(--teal2);background:var(--soft);padding:12px 15px;border-radius:8px;margin:14px 0}.example{background:#fff9eb;border:1px solid #f4e6c2;padding:13px 15px;border-radius:10px;margin:12px 0}.list{padding-left:22px;margin:7px 0}.list li{margin:5px 0}.task{background:#f4f7ff;border:1px solid #dfe7fa;padding:14px;border-radius:12px}.quiz{border:1px solid var(--line);padding:16px;border-radius:12px;margin-top:18px}.quiz label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:9px;margin:7px 0;cursor:pointer}.quiz label:hover{background:#f6faf9}.quiz input{margin-right:8px}.feedback{font-weight:700;margin-top:8px}.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--teal);color:white;font-weight:700}.btn.secondary{background:#edf2f3;color:#30414a}.btn:disabled{opacity:.4;cursor:not-allowed}.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.mini{background:#ffffff17;border:1px solid #ffffff2b;border-radius:10px;padding:10px}.mini b{display:block;font-size:19px}.mini small{font-size:12px;color:#d6e9e7}.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}.mobile-menu{display:none}
+@media(max-width:800px){.wrap{grid-template-columns:1fr;margin:14px auto}.sidebar{position:static}.lesson-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:230px;overflow:auto}.content{min-height:0}.top small{display:none}}
+@media(max-width:480px){.lesson-list{grid-template-columns:1fr}.intro-grid{grid-template-columns:1fr}.top{padding:13px 16px}.wrap{padding:0 10px}.content{padding:18px}.hero{padding:19px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="header-content">
+    <div class="brand">HAB <span>Learning</span></div>
+    <small>Learn Smart. Build Strong Future.</small>
+  </div>
+  <button onclick="history.back()" class="back-btn">← Back Home</button>
+</header>
+<div class="wrap">
+<aside class="sidebar">
+  <div class="side-title">Computer Applications</div>
+  <div class="muted">Microsoft Word · Excel · PowerPoint</div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="progress-text" id="progressText">ပြီးဆုံးမှု ၀ / ၁၅</div>
+  <div class="lesson-list" id="lessonList"></div>
+  <button class="btn secondary" style="width:100%;margin-top:14px" onclick="resetProgress()">တိုးတက်မှု ပြန်စမည်</button>
+</aside>
+<main class="content">
+<section class="hero">
+ <div class="tag">Hsu Academic Boost · Free Course</div>
+ <h1>Computer Applications</h1>
+ <p>Microsoft Word · Microsoft Excel · Microsoft PowerPoint</p>
+ <div class="chips"><span class="chip">အခြေခံမှ စတင်သူများအတွက်</span><span class="chip">မြန်မာဘာသာ</span><span class="chip">သင်ခန်းစာ ၁၅ ခု</span><span class="chip">ကိုယ်တိုင်လေ့လာနိုင်သည်</span></div>
+ <div class="intro-grid"><div class="mini"><b>၃ ပိုင်း</b><small>Word · Excel · PowerPoint</small></div><div class="mini"><b>၁၅</b><small>သင်ခန်းစာ</small></div><div class="mini"><b>၁</b><small>နောက်ဆုံးစမ်းသပ်မှု</small></div></div>
+</section>
+<div id="lessonContent"></div>
+<div class="footer">© Hsu Academic Boost · Computer Applications<br>သင်ယူမှုကို တစ်ဆင့်ချင်း ဆက်လက်လေ့ကျင့်ပါ။</div>
+</main>
+</div>
+<script>
+const lessons = [
+{group:"Word",title:"Microsoft Word ဆိုတာဘာလဲ",sub:"စာရွက်စာတမ်းတွေ ဖန်တီးဖို့ အသုံးပြုတဲ့ Application",goal:"Word ကို ဘာအတွက်အသုံးပြုသလဲ၊ ဘယ်လိုစာရွက်စာတမ်းတွေ ဖန်တီးနိုင်သလဲ သိရှိရန်။",body:`<h3>၁။ Microsoft Word ဆိုတာဘာလဲ။</h3><p>Microsoft Word ဆိုတာ စာရိုက်ခြင်း၊ စာတည်းဖြတ်ခြင်း၊ စာမျက်နှာပုံစံပြင်ဆင်ခြင်းနဲ့ စာရွက်စာတမ်းတွေ ဖန်တီးခြင်းအတွက် အသုံးပြုတဲ့ Word Processing Application တစ်ခုဖြစ်ပါတယ်။</p><p>ဥပမာ - စာစီစာကုံး၊ CV၊ အစီရင်ခံစာ၊ လျှောက်လွှာ၊ စာမေးပွဲမေးခွန်းနဲ့ မှတ်စုတွေ ရေးသားနိုင်ပါတယ်။</p><h3>၂။ Word ကို ဘယ်နေရာမှာ အသုံးပြုနိုင်သလဲ။</h3><ul class="list"><li>ကျောင်းစာနဲ့ Assignment ရေးရန်</li><li>အလုပ်လျှောက်ဖို့ CV ပြုလုပ်ရန်</li><li>စာတမ်းနဲ့ Report ရေးရန်</li><li>စာရွက်စာတမ်းကို PDF အဖြစ် သိမ်းရန်</li></ul><div class="tip"><b>မှတ်ထားရန်</b><br>Word = စာရွက်စာတမ်းရေးသား၊ ပြင်ဆင်၊ ပုံစံချရန် အသုံးပြုသော Software ဖြစ်သည်။</div>`,task:"ကိုယ့်အကြောင်း မိတ်ဆက်စာ ၃ ကြောင်းကို စာရွက်တစ်ခုမှာ ရေးမယ်လို့ စိတ်ကူးပြီး ခေါင်းစဉ်နဲ့ စာပိုဒ်ခွဲပုံကို စီစဉ်ကြည့်ပါ။",q:"Microsoft Word ကို အဓိက ဘာအတွက်အသုံးပြုသလဲ။",opts:["ဗီဒီယိုတည်းဖြတ်ရန်","စာရွက်စာတမ်းရေးသားရန်","ဂိမ်းကစားရန်"],ans:1,why:"Word သည် စာရွက်စာတမ်းရေးသားရန် အသုံးပြုသော Word Processing Application ဖြစ်ပါတယ်။"},
+{group:"Word",title:"Word Window နဲ့ အခြေခံအစိတ်အပိုင်းများ",sub:"Ribbon, Tabs, Document Area, Status Bar",goal:"Word ဖွင့်လိုက်တဲ့အခါ မြင်ရတဲ့ အဓိကအစိတ်အပိုင်းတွေကို သိရှိရန်။",body:`<h3>၁။ Document Area</h3><p>စာရိုက်တဲ့ အဖြူရောင်စာမျက်နှာနေရာကို Document Area လို့ခေါ်ပါတယ်။</p><h3>၂။ Ribbon</h3><p>အပေါ်ဘက်မှာရှိတဲ့ Command တွေစုထားတဲ့နေရာဖြစ်ပါတယ်။ Font ပြောင်းတာ၊ ပုံထည့်တာ၊ စာမျက်နှာပုံစံပြင်တာတွေ လုပ်နိုင်ပါတယ်။</p><h3>၃။ Tabs</h3><p>Home, Insert, Layout, Review, View စတဲ့ အုပ်စုခေါင်းစဉ်တွေဖြစ်ပါတယ်။ Tab တစ်ခုစီမှာ သက်ဆိုင်ရာ Tools တွေရှိပါတယ်။</p><h3>၄။ Status Bar</h3><p>စာမျက်နှာအရေအတွက်၊ စကားလုံးအရေအတွက်နဲ့ Zoom စတာတွေကို ပြပေးပါတယ်။</p><div class="tip">Word Version အလိုက် ခလုတ်နေရာနဲ့ ပုံစံ အနည်းငယ်ကွာနိုင်ပါတယ်။</div>`,task:"Word ကိုဖွင့်ပြီး Home, Insert နဲ့ Layout Tab တို့ကို တစ်ခုချင်းနှိပ်ကြည့်ပါ။",q:"စာရိုက်တဲ့ အဓိကနေရာကို ဘာလို့ခေါ်သလဲ။",opts:["Document Area","Taskbar","Desktop"],ans:0,why:"Document Area သည် စာရိုက်ပြီး တည်းဖြတ်ရာ အဓိကနေရာဖြစ်ပါတယ်။"},
+{group:"Word",title:"စာရိုက်ခြင်းနှင့် စာတည်းဖြတ်ခြင်း",sub:"Select, Delete, Copy, Paste, Undo",goal:"စာသားရိုက်ခြင်းနဲ့ အခြေခံပြင်ဆင်မှုတွေ လုပ်နိုင်ရန်။",body:`<h3>စာရိုက်ခြင်း</h3><p>Document Area ကိုနှိပ်ပြီး Keyboard နဲ့ စာရိုက်နိုင်ပါတယ်။ Enter ကိုနှိပ်ရင် စာပိုဒ်အသစ်တစ်ခု စတင်ပါတယ်။ Spacebar က စကားလုံးကြား အကွာအဝေးထည့်ပေးပါတယ်။</p><h3>အရေးကြီးတဲ့ Shortcut များ</h3><ul class="list"><li><b>Ctrl + A</b> – စာအားလုံးရွေးရန်</li><li><b>Ctrl + C</b> – Copy ကူးရန်</li><li><b>Ctrl + X</b> – Cut လုပ်ရန်</li><li><b>Ctrl + V</b> – Paste လုပ်ရန်</li><li><b>Ctrl + Z</b> – နောက်ဆုံးလုပ်ဆောင်ချက်ကို ပြန်ဖျက်ရန်</li><li><b>Ctrl + S</b> – Save လုပ်ရန်</li></ul><p>Mac မှာ Ctrl အစား အများအားဖြင့် Command (⌘) ကို အသုံးပြုပါတယ်။</p>`,task:"စာကြောင်း ၃ ကြောင်းရေးပါ။ စာကြောင်းတစ်ကြောင်းကို Copy/Paste လုပ်ပြီး Undo ကို စမ်းကြည့်ပါ။",q:"နောက်ဆုံးလုပ်ခဲ့တဲ့အရာကို ပြန်ဖျက်ဖို့ ဘယ် Shortcut ကိုသုံးသလဲ။",opts:["Ctrl + P","Ctrl + Z","Ctrl + S"],ans:1,why:"Ctrl + Z သည် Undo အတွက်ဖြစ်ပြီး နောက်ဆုံးလုပ်ဆောင်ချက်ကို ပြန်ဖျက်ပေးပါတယ်။"},
+{group:"Word",title:"စာလုံးပုံစံနှင့် Paragraph ပြင်ဆင်ခြင်း",sub:"Font, Size, Bold, Alignment, Line Spacing",goal:"စာသားကို ဖတ်ရလွယ်ကူအောင် ပုံစံချနိုင်ရန်။",body:`<h3>Font နဲ့ Font Size</h3><p>Font က စာလုံးပုံစံဖြစ်ပြီး Font Size က စာလုံးအရွယ်အစားဖြစ်ပါတယ်။ ခေါင်းစဉ်ကို ပိုကြီးအောင်၊ အကြောင်းအရာကို ပုံမှန်အရွယ်အစားထားနိုင်ပါတယ်။</p><h3>စာလုံးအလေးပေးခြင်း</h3><ul class="list"><li><b>B (Bold)</b> – စာလုံးထူစေသည်။</li><li><i>I (Italic)</i> – စာလုံးစောင်းစေသည်။</li><li><u>U (Underline)</u> – အောက်မျဉ်းတားသည်။</li></ul><h3>Alignment</h3><p>Left – ဘယ်ညှိ၊ Center – အလယ်ညှိ၊ Right – ညာညှိ၊ Justify – ဘေးနှစ်ဖက်ညီအောင်ညှိခြင်း ဖြစ်ပါတယ်။</p>`,task:"ခေါင်းစဉ်တစ်ခုရေးပြီး Bold + Center လုပ်ပါ။ အောက်မှာ စာပိုဒ်တစ်ပိုဒ်ရေးပြီး Left Alignment ထားပါ။",q:"စာသားကို အလယ်တည့်တည့်ထားရန် ဘာကိုရွေးမလဲ။",opts:["Center Alignment","Right Alignment","Underline"],ans:0,why:"Center Alignment သည် စာသားကို အလယ်တည့်တည့်ထားပေးပါတယ်။"},
+{group:"Word",title:"ပုံ၊ Table ထည့်ခြင်းနှင့် ဖိုင်သိမ်းခြင်း",sub:"Insert Picture, Table, Save, Export PDF",goal:"Word Document ထဲ ပုံနဲ့ဇယားထည့်ပြီး ဖိုင်သိမ်းနိုင်ရန်။",body:`<h3>ပုံထည့်ခြင်း</h3><p>Insert Tab ကိုဖွင့်ပြီး Pictures ကိုရွေးပါ။ ကိုယ့်စက်ထဲက ပုံတစ်ပုံကို ရွေးထည့်နိုင်ပါတယ်။</p><h3>ဇယားထည့်ခြင်း</h3><p>Insert → Table ကိုရွေးပြီး လိုအပ်တဲ့ Column နဲ့ Row အရေအတွက် သတ်မှတ်ပါ။ ဥပမာ ကျောင်းသားအမည်နဲ့ အမှတ်စာရင်း ပြုလုပ်နိုင်ပါတယ်။</p><h3>ဖိုင်သိမ်းခြင်း</h3><ul class="list"><li>Save – လက်ရှိဖိုင်ကို သိမ်းရန်။</li><li>Save As – နာမည်အသစ် သို့မဟုတ် နေရာအသစ်မှာ သိမ်းရန်။</li><li>Export/Save as PDF – PDF ဖိုင်အဖြစ် ထုတ်ရန်။</li></ul><div class="tip">ဖိုင်နာမည်ကို ရှင်းလင်းစွာပေးပါ။ ဥပမာ My_First_Document.docx</div>`,task:"'My First Document' ဆိုတဲ့ ဖိုင်တစ်ခုဖန်တီးပြီး ခေါင်းစဉ်၊ စာပိုဒ်နဲ့ ၂ ကော်လံပါ Table တစ်ခုထည့်ပါ။",q:"Word ဖိုင်ကို PDF အဖြစ် ထုတ်ချင်ရင် ဘာလုပ်ရမလဲ။",opts:["Export သို့မဟုတ် Save as PDF","Rename Desktop","Close Window"],ans:0,why:"Export သို့မဟုတ် Save as PDF ဖြင့် Word ဖိုင်ကို PDF အဖြစ် ထုတ်နိုင်ပါတယ်။"},
+{group:"Excel",title:"Microsoft Excel ဆိုတာဘာလဲ",sub:"အချက်အလက်နဲ့ ကိန်းဂဏန်းတွေကို စီမံရန်",goal:"Excel ရဲ့ အသုံးဝင်ပုံနဲ့ Spreadsheet အယူအဆကို နားလည်ရန်။",body:`<h3>Excel ဆိုတာဘာလဲ။</h3><p>Microsoft Excel ဟာ Spreadsheet Application ဖြစ်ပါတယ်။ အချက်အလက်တွေကို ဇယားပုံစံနဲ့ ထည့်သွင်း၊ စီစဉ်၊ တွက်ချက်၊ ခွဲခြမ်းစိတ်ဖြာနိုင်ပါတယ်။</p><p>ဥပမာ - ကျောင်းသားအမှတ်စာရင်း၊ လစဉ်အသုံးစရိတ်၊ ပစ္စည်းစာရင်း၊ အရောင်းစာရင်းတွေ ပြုလုပ်နိုင်ပါတယ်။</p><h3>Spreadsheet ဆိုတာ</h3><p>Row နဲ့ Column တွေ ပေါင်းစပ်ထားတဲ့ Cell အကွက်များပါဝင်သော စာရွက်ပုံစံဖြစ်ပါတယ်။</p><div class="tip">Excel = Data ကို စနစ်တကျသိမ်းဆည်းပြီး တွက်ချက်ဖို့ အသုံးပြုတဲ့ Spreadsheet Software ဖြစ်သည်။</div>`,task:"ကိုယ့်တစ်နေ့တာ အသုံးစရိတ် ၃ မျိုးကို Excel ဇယားထဲထည့်မယ်လို့ စိတ်ကူးပြီး အမည်နဲ့ ငွေပမာဏကို စီစဉ်ပါ။",q:"Excel ကို အဓိက ဘာအတွက်အသုံးပြုသလဲ။",opts:["စာအုပ်ဖတ်ရန်သာ","Data စီစဉ်ခြင်းနှင့် တွက်ချက်ခြင်း","ဓာတ်ပုံရိုက်ရန်"],ans:1,why:"Excel သည် Data များကို ဇယားပုံစံဖြင့် စီစဉ်တွက်ချက်ရန် အသုံးပြုသော Spreadsheet Software ဖြစ်ပါတယ်။"},
+{group:"Excel",title:"Workbook, Worksheet, Row, Column, Cell",sub:"Excel ဇယားရဲ့ အခြေခံဖွဲ့စည်းပုံ",goal:"Excel ထဲက Workbook, Worksheet, Row, Column နဲ့ Cell တို့ကို ခွဲခြားရန်။",body:`<h3>Workbook</h3><p>Excel ဖိုင်တစ်ခုလုံးကို Workbook လို့ခေါ်ပါတယ်။</p><h3>Worksheet</h3><p>Workbook အတွင်းရှိ Sheet တစ်ရွက်ချင်းစီ ဖြစ်ပါတယ်။</p><h3>Row နဲ့ Column</h3><p>Row က အလျားလိုက်တန်းဖြစ်ပြီး 1, 2, 3 လို့ နံပါတ်ပေးထားပါတယ်။ Column က ဒေါင်လိုက်တိုင်ဖြစ်ပြီး A, B, C လို့ အက္ခရာပေးထားပါတယ်။</p><h3>Cell</h3><p>Row နဲ့ Column ဆုံတဲ့ အကွက်ကို Cell လို့ခေါ်ပါတယ်။ ဥပမာ A1 ဆိုတာ Column A နဲ့ Row 1 ဆုံတဲ့ Cell ဖြစ်ပါတယ်။</p>`,task:"Excel မှာ A1, B1, A2, B2 Cell တွေထဲ စာနဲ့ ကိန်းဂဏန်းတွေ ထည့်ကြည့်ပါ။",q:"Column B နဲ့ Row 3 ဆုံတဲ့ Cell ကို ဘယ်လိုရေးသလဲ။",opts:["3B","B3","BB"],ans:1,why:"Cell ကို Column အက္ခရာနှင့် Row နံပါတ် ပေါင်းစပ်၍ B3 ဟု ရေးပါတယ်။"},
+{group:"Excel",title:"Data ထည့်ခြင်းနှင့် Cell ပုံစံပြင်ခြင်း",sub:"Text, Number, Date, Format",goal:"Cell ထဲ Data ထည့်ပြီး အခြေခံပုံစံပြင်နိုင်ရန်။",body:`<h3>Data အမျိုးအစား</h3><ul class="list"><li>Text – အမည်၊ ခေါင်းစဉ်</li><li>Number – 25, 100, 3.5</li><li>Date – 31/12/2026 ကဲ့သို့ ရက်စွဲ</li></ul><h3>Cell Format</h3><p>Cell တွေကို ရွေးပြီး Font, Fill Color, Border, Alignment နဲ့ Number Format ပြင်နိုင်ပါတယ်။</p><p>Column အကျယ်ကို Column ခေါင်းစဉ်နှစ်ခုကြား နယ်နိမိတ်ကို ဆွဲပြီး ချိန်ညှိနိုင်ပါတယ်။</p>`,task:"Name, Subject, Mark ဆိုတဲ့ Column ၃ ခုနဲ့ ကျောင်းသား ၃ ယောက်ရဲ့ အချက်အလက်ထည့်ပါ။",q:"Excel မှာ ကျောင်းသားအမည်လို အချက်အလက်ကို ဘယ်အမျိုးအစားအဖြစ် ထည့်သလဲ။",opts:["Text","Formula","Chart"],ans:0,why:"အမည်ကဲ့သို့ စာသားအချက်အလက်ကို Text အမျိုးအစားအဖြစ် ထည့်ပါတယ်။"},
+{group:"Excel",title:"Formula နှင့် အခြေခံတွက်ချက်မှု",sub:"ပေါင်း၊ နုတ်၊ မြှောက်၊ စား",goal:"Formula တွေကို = သင်္ကေတနဲ့ စတင်ရေးသားနိုင်ရန်။",body:`<h3>Formula ဆိုတာ</h3><p>Excel မှာ အလိုအလျောက်တွက်ချက်ဖို့ Formula ကို အသုံးပြုပါတယ်။ Formula တိုင်းကို အများအားဖြင့် = သင်္ကေတနဲ့ စတင်ရေးရပါတယ်။</p><div class="example"><b>ဥပမာ</b><br>=A1+B1 &nbsp; ပေါင်းခြင်း<br>=A1-B1 &nbsp; နုတ်ခြင်း<br>=A1*B1 &nbsp; မြှောက်ခြင်း<br>=A1/B1 &nbsp; စားခြင်း</div><p>Cell တစ်ခုထဲက တန်ဖိုးပြောင်းလဲရင် Formula ရလဒ်လည်း အလိုအလျောက် ပြောင်းလဲနိုင်ပါတယ်။</p>`,task:"A1 ထဲ 10၊ B1 ထဲ 5 ထည့်ပြီး C1 မှာ =A1+B1 ရေးကြည့်ပါ။",q:"Excel Formula ကို ဘယ်သင်္ကေတနဲ့ စတင်ရေးသလဲ။",opts:["#","=","@"],ans:1,why:"Excel Formula တိုင်းကို = သင်္ကေတနဲ့ စတင်ရေးရပါတယ်။"},
+{group:"Excel",title:"SUM, AVERAGE နှင့် Chart",sub:"စုစုပေါင်း၊ ပျမ်းမျှနှင့် ဇယားပုံ",goal:"အခြေခံ Function နှစ်ခုနဲ့ Chart ကို မိတ်ဆက်သိရှိရန်။",body:`<h3>SUM Function</h3><p>ကိန်းဂဏန်းတွေကို ပေါင်းဖို့ အသုံးပြုပါတယ်။ <b>=SUM(B2:B5)</b> ဆိုရင် B2 ကနေ B5 အထိ တန်ဖိုးတွေကို ပေါင်းပေးပါတယ်။</p><h3>AVERAGE Function</h3><p>ပျမ်းမျှတန်ဖိုးတွက်ဖို့ အသုံးပြုပါတယ်။ <b>=AVERAGE(B2:B5)</b></p><h3>Chart</h3><p>Data တွေကို မြင်သာအောင် Column Chart, Bar Chart, Pie Chart စတဲ့ ပုံစံတွေနဲ့ ပြနိုင်ပါတယ်။ Data ကိုရွေးပြီး Insert Tab မှ Chart အမျိုးအစားရွေးပါ။</p>`,task:"ဘာသာရပ် ၃ ခုရဲ့ အမှတ်တွေထည့်ပြီး SUM နဲ့ AVERAGE ကို စမ်းပါ။",q:"အမှတ်တွေရဲ့ ပျမ်းမျှကိုတွက်ဖို့ ဘယ် Function ကိုသုံးသလဲ။",opts:["SUM","AVERAGE","COUNTIF"],ans:1,why:"AVERAGE Function သည် ပျမ်းမျှတန်ဖိုးကို တွက်ချက်ပေးပါတယ်။"},
+{group:"PowerPoint",title:"Microsoft PowerPoint ဆိုတာဘာလဲ",sub:"Slide Presentation ပြုလုပ်ခြင်း",goal:"PowerPoint ကို ဘာအတွက်သုံးသလဲ နားလည်ရန်။",body:`<h3>PowerPoint ဆိုတာ</h3><p>Microsoft PowerPoint ဟာ Slide တွေကို အသုံးပြုပြီး အကြောင်းအရာတစ်ခုကို ပရိသတ်ရှေ့မှာ တင်ပြနိုင်ဖို့ Presentation ပြုလုပ်တဲ့ Application ဖြစ်ပါတယ်။</p><p>ကျောင်း Project၊ သင်ခန်းစာ၊ အလုပ်အစီရင်ခံစာ၊ စီးပွားရေးအကြံပြုချက်တွေကို တင်ပြနိုင်ပါတယ်။</p><h3>Slide ဆိုတာ</h3><p>Presentation ထဲက စာမျက်နှာတစ်မျက်နှာချင်းစီကို Slide လို့ခေါ်ပါတယ်။ Slide တစ်ခုမှာ စာ၊ ပုံ၊ ဇယား၊ ဗီဒီယိုနဲ့ ပုံကြမ်းတွေ ထည့်နိုင်ပါတယ်။</p>`,task:"'ကျွန်ုပ်အကြောင်း' ဆိုတဲ့ Presentation အတွက် Slide ၃ ခုမှာ ဘာတွေထည့်မလဲ စီစဉ်ပါ။",q:"PowerPoint ကို အဓိက ဘာအတွက်အသုံးပြုသလဲ။",opts:["Presentation ပြုလုပ်ရန်","Virus ဖယ်ရှားရန်","File Compression"],ans:0,why:"PowerPoint သည် Slide များဖြင့် Presentation တင်ပြရန် အသုံးပြုသော Application ဖြစ်ပါတယ်။"},
+{group:"PowerPoint",title:"Slide ဖန်တီးခြင်းနှင့် Layout ရွေးခြင်း",sub:"New Slide, Layout, Placeholder",goal:"Slide အသစ်ထည့်ပြီး သင့်တော်တဲ့ Layout ရွေးနိုင်ရန်။",body:`<h3>New Slide</h3><p>Home Tab မှ New Slide ကိုနှိပ်ပြီး Slide အသစ်ထည့်နိုင်ပါတယ်။</p><h3>Layout</h3><p>Layout က Slide ပေါ်မှာ Title နဲ့ Content တွေ ဘယ်နေရာမှာထားမလဲဆိုတာ သတ်မှတ်ပေးပါတယ်။ Title Slide, Title and Content, Two Content စတာတွေရှိပါတယ်။</p><h3>Placeholder</h3><p>'Click to add title' လို စာထည့်ဖို့ သတ်မှတ်ထားတဲ့ နေရာကို Placeholder လို့ခေါ်ပါတယ်။</p>`,task:"Title Slide တစ်ခုနဲ့ Title and Content Layout ပါတဲ့ Slide နှစ်ခု ဖန်တီးကြည့်ပါ။",q:"Slide အသစ်ထည့်ဖို့ ဘယ် Command ကိုသုံးသလဲ။",opts:["New Slide","New Folder","New Workbook"],ans:0,why:"Home Tab ရှိ New Slide Command ဖြင့် Slide အသစ်ထည့်နိုင်ပါတယ်။"},
+{group:"PowerPoint",title:"စာသား၊ ပုံနှင့် Design ထည့်ခြင်း",sub:"Readable Slides and Visual Design",goal:"Slide တွေကို ရှင်းလင်းဖတ်ရလွယ်ကူအောင် ဒီဇိုင်းပြင်နိုင်ရန်။",body:`<h3>စာသားထည့်ခြင်း</h3><p>Placeholder ကိုနှိပ်ပြီး ခေါင်းစဉ်နဲ့ အဓိကအချက်တွေကို ရေးပါ။ Slide တစ်ခုမှာ စာအများကြီးမထည့်ဘဲ အချက်တိုတိုနဲ့ ရှင်းလင်းစွာရေးပါ။</p><h3>ပုံထည့်ခြင်း</h3><p>Insert → Pictures ကိုသုံးပြီး သက်ဆိုင်ရာပုံထည့်ပါ။ ပုံဟာ အကြောင်းအရာနဲ့ ဆက်စပ်မှုရှိဖို့လိုပါတယ်။</p><h3>Design</h3><p>Design Tab မှ Theme နဲ့ Background ကိုရွေးနိုင်ပါတယ်။ အရောင် ၂–၃ မျိုးခန့်ကို တစ်သမတ်တည်းသုံးပါ။ စာနဲ့နောက်ခံ အရောင်ကွာခြားမှုကောင်းရပါမယ်။</p><div class="tip">Slide တစ်ခုမှာ အဓိကအကြောင်းအရာတစ်ခုကိုပဲ ဦးစားပေးပါ။</div>`,task:"'Internet Safety' ခေါင်းစဉ်နဲ့ Slide တစ်ခုဖန်တီးပြီး အချက် ၃ ချက်နဲ့ သက်ဆိုင်ရာပုံတစ်ပုံ ထည့်ပါ။",q:"Presentation Slide တစ်ခုမှာ ဘယ်လိုစာသားပမာဏက ပိုသင့်တော်သလဲ။",opts:["စာမျက်နှာအပြည့်","အဓိကအချက်တိုတိုနဲ့ ရှင်းလင်းစွာ","စာပိုဒ် ၁၀ ပိုဒ်"],ans:1,why:"Slide ပေါ်တွင် အဓိကအချက်တိုတိုနှင့် ရှင်းလင်းစွာ ရေးခြင်းက ဖတ်ရလွယ်ကူစေပါတယ်။"},
+{group:"PowerPoint",title:"Transition, Animation နှင့် Slide Show",sub:"တင်ပြမှုကို စနစ်တကျ ပြုလုပ်ခြင်း",goal:"Transition နဲ့ Animation ကွာခြားချက်ကို နားလည်ပြီး Slide Show ပြနိုင်ရန်။",body:`<h3>Transition</h3><p>Slide တစ်ခုကနေ နောက်တစ်ခုကို ပြောင်းသွားတဲ့အခါ အသုံးပြုတဲ့ Effect ဖြစ်ပါတယ်။</p><h3>Animation</h3><p>Slide တစ်ခုအတွင်းရှိ စာသား၊ ပုံ၊ Shape စတဲ့ Object တွေကို ပေါ်လာစေခြင်း၊ ရွေ့လျားစေခြင်းတို့အတွက် အသုံးပြုပါတယ်။</p><h3>Slide Show</h3><p>Presentation ကို ပရိသတ်ရှေ့မှာ အပြည့်မျက်နှာပြင်နဲ့ ပြသတဲ့ Mode ဖြစ်ပါတယ်။ Slide Show Tab မှ From Beginning ကိုရွေးနိုင်ပါတယ်။</p><div class="tip">Effect တွေ အများကြီးသုံးတာထက် ရိုးရှင်းပြီး အကြောင်းအရာကို အာရုံစိုက်နိုင်အောင်လုပ်ပါ။</div>`,task:"Slide ၃ ခုပါ Presentation တစ်ခုမှာ ရိုးရှင်းတဲ့ Transition တစ်မျိုးထည့်ပြီး Slide Show ပြန်ကြည့်ပါ။",q:"Slide တစ်ခုမှ နောက်တစ်ခုသို့ ပြောင်းတဲ့ Effect ကို ဘာလို့ခေါ်သလဲ။",opts:["Transition","Formula","Alignment"],ans:0,why:"Slide တစ်ခုမှ နောက်တစ်ခုသို့ ကူးပြောင်းသည့် Effect ကို Transition ဟု ခေါ်ပါတယ်။"},
+{group:"PowerPoint",title:"Presentation ပြင်ဆင်ခြင်းနှင့် Export",sub:"တင်ပြမှုအတွက် ပြင်ဆင်ခြင်း၊ PDF သိမ်းခြင်း",goal:"Presentation ကို ပြန်စစ်ပြီး ဖိုင်အဖြစ် သိမ်းနိုင်ရန်။",body:`<h3>Presentation မပြခင် စစ်ဆေးရန်</h3><ul class="list"><li>စာလုံးပေါင်းနဲ့ အချက်အလက်မှန်ကန်မှု</li><li>စာသားဖတ်ရလွယ်ကူမှု</li><li>ပုံတွေ ကြည်လင်မှုနဲ့ သက်ဆိုင်မှု</li><li>Slide အစီအစဉ် မှန်ကန်မှု</li><li>အသံထွက်နဲ့ တင်ပြမယ့်အချိန် လေ့ကျင့်မှု</li></ul><h3>ဖိုင်သိမ်းခြင်း</h3><p>Presentation ကို .pptx ဖိုင်အဖြစ် Save လုပ်နိုင်ပါတယ်။ မပြင်စေချင်ဘဲ ဖတ်ရှုရန်မျှဝေမယ်ဆိုရင် PDF အဖြစ် Export လုပ်နိုင်ပါတယ်။</p><div class="tip">တင်ပြသူက Slide ပေါ်ကစာအားလုံးကို ဖတ်ပြတာထက် အဓိကအချက်တွေကို ကိုယ်ပိုင်စကားနဲ့ ရှင်းပြပါ။</div>`,task:"'ကျွန်ုပ်သင်ယူခဲ့သော Digital Skills' ခေါင်းစဉ်နဲ့ Slide ၅ ခုပါ Presentation တစ်ခု ဖန်တီးပါ။",q:"ပြင်ဆင်ရခက်တဲ့ Slide မဟုတ်ဘဲ ဖတ်ရှုရန်မျှဝေချင်ရင် ဘယ် Format ကိုရွေးနိုင်သလဲ။",opts:["PDF","MP3","EXE"],ans:0,why:"PDF သည် မပြင်ဆင်နိုင်ဘဲ ဖတ်ရှုရန်သာ မျှဝေနိုင်သော Format ဖြစ်ပါတယ်။"}
+];
+
+let current=0;
+let completed=JSON.parse(localStorage.getItem("hab_ca_done")||"[]");
+const list=document.getElementById("lessonList");
+function renderList(){
+ list.innerHTML="";
+ lessons.forEach((l,i)=>{
+  const b=document.createElement("button");
+  b.className="lesson-btn"+(i===current?" active":"")+(completed.includes(i)?" done":"");
+  b.textContent=String(i+1).padStart(2,"0")+" · "+l.title;
+  b.onclick=()=>showLesson(i);
+  list.appendChild(b);
+ });
+ updateProgress();
+}
+function updateProgress(){
+ document.getElementById("progressBar").style.width=(completed.length/lessons.length*100)+"%";
+ document.getElementById("progressText").textContent=`ပြီးဆုံးမှု ${completed.length} / ${lessons.length} (${Math.round(completed.length/lessons.length*100)}%)`;
+}
+function showLesson(i){
+ current=i;const l=lessons[i];renderList();
+ document.getElementById("lessonContent").innerHTML=`
+ <div class="lesson-no">${l.group.toUpperCase()} · LESSON ${String(i+1).padStart(2,"0")}</div>
+ <h2>${l.title}</h2>
+ <p class="lead">${l.sub}</p>
+ <div class="panel"><b>ဒီသင်ခန်းစာပြီးရင်</b><br>${l.goal}</div>
+ <h3>သင်ခန်းစာအကြောင်းအရာ</h3>${l.body}
+ <div class="task"><b>လက်တွေ့လေ့ကျင့်ရန်</b><p style="margin-bottom:0">${l.task}</p></div>
+ <div class="quiz"><b>ကိုယ်တိုင်စစ်ဆေးရန်</b><p>${l.q}</p>
+ ${l.opts.map((o,k)=>`<label><input type="radio" name="q" value="${k}"> ${o}</label>`).join("")}
+ <button class="btn" onclick="checkAnswer()">အဖြေစစ်မည်</button><div class="feedback" id="feedback"></div></div>
+ <div class="navrow"><button class="btn secondary" ${i===0?"disabled":""} onclick="showLesson(${i-1})">← အရင်သင်ခန်းစာ</button>
+ <button class="btn" onclick="markDone(${i})">${completed.includes(i)?"ပြီးဆုံးပြီး ✓":"သင်ခန်းစာပြီးဆုံးပြီ"}</button>
+ <button class="btn secondary" ${i===lessons.length-1?"disabled":""} onclick="showLesson(${i+1})">နောက်သင်ခန်းစာ →</button></div>`;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function checkAnswer(){
+ const selected=document.querySelector('input[name="q"]:checked');const f=document.getElementById("feedback");
+ if(!selected){f.style.color="#b45309";f.textContent="အဖြေတစ်ခုကို အရင်ရွေးပါ။";return;}
+ const l=lessons[current];
+ if(Number(selected.value)===l.ans){f.style.color="#0f766e";f.textContent="မှန်ပါတယ်။ "+l.why;}
+ else{f.style.color="#b45309";f.textContent="ထပ်စဉ်းစားကြည့်ပါ။ "+l.why;}
+}
+function markDone(i){
+ if(!completed.includes(i)){completed.push(i);localStorage.setItem("hab_ca_done",JSON.stringify(completed));}
+ renderList();
+ const b=document.querySelector(".navrow .btn:not(.secondary)");
+ if(b)b.textContent="ပြီးဆုံးပြီး ✓";
+}
+function resetProgress(){
+ if(confirm("သင်ခန်းစာပြီးဆုံးမှု မှတ်တမ်းအားလုံးကို ပြန်စမလား။")){
+  completed=[];localStorage.removeItem("hab_ca_done");renderList();showLesson(0);
+ }
+}
+renderList();showLesson(0);
+</script>
+</body>
+</html>

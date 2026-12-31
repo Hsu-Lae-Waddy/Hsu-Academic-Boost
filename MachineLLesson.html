@@ -886,6 +886,4241 @@
     <h3>Summary</h3>
     <p>A Machine Learning workflow guides us from defining a problem to collecting data, training and evaluating a model, deploying it, and monitoring its performance.</p>
   `
+},// ==========================================
+// MODULE 02 · PYTHON PROGRAMMING FOR ML
+// ==========================================
+
+{
+  title: "🟡 Introduction to Python for ML",
+  content: `
+    <h2>🟡 Introduction to Python for Machine Learning</h2>
+
+    <h3>1. What is Python?</h3>
+    <p><strong>Python</strong> is a high-level, general-purpose programming language known for its simple syntax and readability.</p>
+    <p>Python is widely used in web development, automation, data science, Artificial Intelligence, and Machine Learning.</p>
+
+    <h3>2. Why is Python Used in Machine Learning?</h3>
+    <p>Python is one of the most popular programming languages for Machine Learning because it provides powerful libraries and tools that simplify data processing, mathematical calculations, visualization, and model development.</p>
+
+    <ul>
+      <li><strong>Easy to Learn:</strong> Python syntax is relatively simple and readable.</li>
+      <li><strong>Large Library Collection:</strong> It provides libraries for data analysis and Machine Learning.</li>
+      <li><strong>Community Support:</strong> Many developers and researchers use Python.</li>
+      <li><strong>Versatility:</strong> Python can be used for many different types of projects.</li>
+      <li><strong>Automation:</strong> It can automate repetitive tasks and data-processing activities.</li>
+    </ul>
+
+    <h3>3. Python vs. Other Programming Languages</h3>
+    <table>
+      <tr>
+        <th>Language</th>
+        <th>Common Uses</th>
+      </tr>
+      <tr>
+        <td>Python</td>
+        <td>Machine Learning, AI, Data Science, Web Development.</td>
+      </tr>
+      <tr>
+        <td>Java</td>
+        <td>Enterprise applications, Android development, backend systems.</td>
+      </tr>
+      <tr>
+        <td>C++</td>
+        <td>Game development, system programming, high-performance applications.</td>
+      </tr>
+      <tr>
+        <td>JavaScript</td>
+        <td>Web development and interactive websites.</td>
+      </tr>
+    </table>
+
+    <h3>4. Your First Python Program</h3>
+    <p>Before working with Machine Learning, let's start with a simple Python program.</p>
+
+    <div class="code-block">print("Hello, Machine Learning!")</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Hello, Machine Learning! </div>
+
+    <p>The <code>print()</code> function displays information on the screen.</p>
+
+    <h3>5. A Simple Python Calculation</h3>
+    <p>Python can also perform mathematical operations.</p>
+
+    <div class="code-block">students = 30
+average_score = 85
+
+total_score = students * average_score
+
+print("Total score:", total_score) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Total score: 2550</div>
+
+    <h3>6. Where Can You Write Python Code?</h3>
+    <ul>
+      <li><strong>VS Code:</strong> A popular code editor for Python development.</li>
+      <li><strong>Jupyter Notebook:</strong> An interactive environment for writing code, displaying results, and exploring data.</li>
+      <li><strong>Google Colab:</strong> A browser-based notebook environment for running Python code, including many ML experiments.</li>
+      <li><strong>PyCharm:</strong> An integrated development environment for Python programming.</li>
+    </ul>
+
+    <h3>7. Python's Role in a Machine Learning Project</h3>
+    <p>Python helps developers perform different tasks during Machine Learning development.</p>
+    <ol>
+      <li>Collect and load data.</li>
+      <li>Clean and organize datasets.</li>
+      <li>Analyze and visualize information.</li>
+      <li>Train Machine Learning models.</li>
+      <li>Evaluate model performance.</li>
+      <li>Use the trained model to make predictions.</li>
+    </ol>
+
+    <h3>8. Practice Exercise</h3>
+    <p><strong>Exercise 1: My First ML Program</strong></p>
+    <ul>
+      <li>Display the message "Welcome to Machine Learning!"</li>
+      <li>Create a variable called <code>course</code>.</li>
+      <li>Store "Python for ML" in that variable.</li>
+      <li>Display the course name.</li>
+    </ul>
+
+    <p><strong>Exercise 2: Simple Calculation</strong></p>
+    <ul>
+      <li>Create a variable containing the number of students.</li>
+      <li>Create another variable containing the average score.</li>
+      <li>Calculate the total score.</li>
+      <li>Display the result.</li>
+    </ul>
+
+    <h3>9. Knowledge Check</h3>
+    <p><strong>1. What is Python?</strong></p>
+    <p>Answer: A high-level, general-purpose programming language.</p>
+
+    <p><strong>2. Why is Python popular in Machine Learning?</strong></p>
+    <p>Answer: It has readable syntax and powerful libraries for data analysis and model development.</p>
+
+    <p><strong>3. Which Python environment runs code in an interactive notebook?</strong></p>
+    <p>Answer: Jupyter Notebook and Google Colab.</p>
+
+    <p><strong>4. Can Python be used outside Machine Learning?</strong></p>
+    <p>Answer: Yes. It is also used in web development, automation, data science, and many other fields.</p>
+
+    <h3>Summary</h3>
+    <p>Python is a powerful and beginner-friendly programming language used extensively in Machine Learning. Learning Python fundamentals is the first step toward building ML applications.</p>
+  `
+},
+
+{
+  title: "🟡 Python Variables and Data Types",
+  content: `
+    <h2>🟡 Python Variables and Data Types</h2>
+
+    <h3>1. What is a Variable?</h3>
+    <p>A <strong>variable</strong> is a named reference that allows a program to access a value.</p>
+    <p>Think of a variable as a labeled container that helps you store and use information in a program.</p>
+
+    <h3>2. Creating Variables</h3>
+    <p>In Python, you create a variable by giving it a name and assigning a value using the <code>=</code> operator.</p>
+
+    <div class="code-block">name = "Sarah"
+age = 20
+score = 95.5
+
+print(name)
+print(age)
+print(score)</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Sarah
+20
+95.5</div>
+
+    <p>Python automatically determines the data type of each variable based on its assigned value.</p>
+
+    <h3>3. What are Data Types?</h3>
+    <p>A <strong>data type</strong> describes the kind of value a variable refers to. Different data types allow programs to store and work with different kinds of information.</p>
+
+    <h3>4. Common Python Data Types</h3>
+
+    <h4>1. Integer (int)</h4>
+    <p>Integers are whole numbers without decimal points.</p>
+    <div class="code-block">age = 23
+students = 35
+temperature = -5
+
+print(type(age)) </div>
+    <strong>Output:</strong>
+    <div class="code-block">"&lt;class 'int'&gt;"</div>
+
+    <h4>2. Float (float)</h4>
+    <p>Floats are numbers that contain decimal points.</p>
+    <div class="code-block">price = 25.50
+height = 5.3
+average = 87.75
+
+print(type(price)) </div>
+    <strong>Output:</strong>
+    <div class="code-block">"&lt;class 'float'&gt;"</div>
+
+    <h4>3. String (str)</h4>
+    <p>Strings are sequences of characters used to represent text. They are written inside quotation marks.</p>
+    <div class="code-block">name = "Alex"
+course = "Machine Learning"
+
+print(type(name)) </div>
+    <strong>Output:</strong>
+    <div class="code-block">"&lt;class 'str'&gt;"</div>
+
+    <h4>4. Boolean (bool)</h4>
+    <p>Boolean values represent either <code>True</code> or <code>False</code>.</p>
+    <div class="code-block">is_student = True
+is_finished = False
+
+print(type(is_student)) </div>
+    <strong>Output:</strong>
+    <div class="code-block">"&lt;class 'bool'&gt;"</div>
+
+    <h4>5. List (list)</h4>
+    <p>A list stores multiple values in an ordered, changeable collection.</p>
+    <div class="code-block">scores = [80, 90, 75, 95]
+
+print(scores)
+print(type(scores))</div>
+    <strong>Output:</strong>
+    <div class="code-block">[80, 90, 75, 95]
+"&lt;class 'list'&gt;"</div>
+
+    <h4>6. Tuple (tuple)</h4>
+    <p>A tuple stores multiple values in an ordered collection that cannot be changed after creation.</p>
+    <div class="code-block">coordinates = (10, 20)
+
+print(coordinates)
+print(type(coordinates)) </div>
+    <strong>Output:</strong>
+    <div class="code-block">(10, 20)
+    "&lt;class 'tuple&gt;"</div>
+
+    <h4>7. Set (set)</h4>
+    <p>A set stores unique values. It does not maintain a guaranteed positional order.</p>
+    <div class="code-block">numbers = {1, 2, 3, 3, 4}
+
+print(numbers)
+print(type(numbers)) </div>
+    <strong>Possible Output:</strong>
+    <div class="code-block">{1, 2, 3, 4}
+    "&lt;class 'set'&gt;" </div>
+
+    <h4>8. Dictionary (dict)</h4>
+    <p>A dictionary stores information as key-value pairs.</p>
+    <div class="code-block">student = {
+    "name": "Sarah",
+    "age": 20,
+    "score": 95
+}
+
+print(student["name"])
+print(type(student))</div>
+    <strong>Output:</strong>
+    <div class="code-block">Sarah
+    "&lt;class 'dict'&gt;"</div>
+
+    <h3>5. Checking Data Types with type()</h3>
+    <p>The built-in <code>type()</code> function tells us the type of a value.</p>
+
+    <div class="code-block">x = 100
+y = 25.5
+z = "Python"
+a = True
+
+print(type(x))
+print(type(y))
+print(type(z))
+print(type(a)) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">"&lt;class 'int'&gt;"
+      "&lt;class 'float'&gt;"
+      "&lt;class 'str'&gt;"
+      "&lt;class 'bool'&gt;" </div>
+
+    <h3>6. Changing Data Types (Type Conversion)</h3>
+    <p>Sometimes we need to convert a value from one data type to another. This process is called <strong>type conversion</strong>.</p>
+
+    <div class="code-block">age = "23"
+
+age_number = int(age)
+
+print(age_number + 5) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">28</div>
+
+    <p>Common conversion functions include:</p>
+    <ul>
+      <li><code>int()</code> – converts a suitable value to an integer.</li>
+      <li><code>float()</code> – converts a suitable value to a float.</li>
+      <li><code>str()</code> – converts a value to a string.</li>
+      <li><code>bool()</code> – converts a value to a Boolean.</li>
+    </ul>
+
+    <h3>7. Variable Naming Rules</h3>
+    <ul>
+      <li>Variable names can contain letters, numbers, and underscores.</li>
+      <li>They cannot start with a number.</li>
+      <li>They cannot contain spaces.</li>
+      <li>Python variable names are case-sensitive.</li>
+      <li>Reserved Python keywords cannot be used as variable names.</li>
+    </ul>
+
+    <p><strong>Valid:</strong></p>
+    <div class="code-block">student_name = "Alex"
+age2 = 20
+total_score = 95</div>
+
+    <p><strong>Invalid:</strong></p>
+    <div class="code-block">2age = 20
+student name = "Alex"
+class = "Python"</div>
+
+    <h3>8. Why are Data Types Important in ML?</h3>
+    <p>Machine Learning projects work with different types of data.</p>
+    <ul>
+      <li><strong>Integers and floats:</strong> Age, temperature, price, and numerical measurements.</li>
+      <li><strong>Strings:</strong> Names, product descriptions, and text messages.</li>
+      <li><strong>Booleans:</strong> Yes/no conditions and true/false features.</li>
+      <li><strong>Lists and arrays:</strong> Collections of values used in calculations.</li>
+      <li><strong>Dictionaries:</strong> Structured information and configuration settings.</li>
+    </ul>
+
+    <h3>9. Practice Exercises</h3>
+    <p><strong>Exercise 1: Personal Information</strong></p>
+    <ul>
+      <li>Create variables for your name, age, and height.</li>
+      <li>Print each variable.</li>
+      <li>Use <code>type()</code> to check their data types.</li>
+    </ul>
+
+    <p><strong>Exercise 2: Student Scores</strong></p>
+    <ul>
+      <li>Create a list containing five student scores.</li>
+      <li>Create a variable called <code>average_score</code>.</li>
+      <li>Print the list and the average score.</li>
+    </ul>
+
+    <p><strong>Exercise 3: Data Conversion</strong></p>
+    <ul>
+      <li>Create a string variable containing "100".</li>
+      <li>Convert it into an integer.</li>
+      <li>Add 50 and display the result.</li>
+    </ul>
+
+    <h3>10. Knowledge Check</h3>
+    <p><strong>1. Which data type stores whole numbers?</strong></p>
+    <p>Answer: Integer (int).</p>
+
+    <p><strong>2. Which data type stores True or False?</strong></p>
+    <p>Answer: Boolean (bool).</p>
+
+    <p><strong>3. Which function checks a variable's data type?</strong></p>
+    <p>Answer: type().</p>
+
+    <p><strong>4. What is type conversion?</strong></p>
+    <p>Answer: Changing a value from one data type to another.</p>
+
+    <h3>Summary</h3>
+    <p>Variables allow Python programs to work with information. Data types describe the kind of values being used. Understanding them is essential for preparing and processing Machine Learning data.</p>
+  `
+},
+
+{
+  title: "🟡 Lists, Tuples, Sets, and Dictionaries",
+  content: `
+    <h2>🟡 Lists, Tuples, Sets, and Dictionaries in Python</h2>
+
+    <h3>1. Introduction</h3>
+    <p>Python provides four important built-in collection types: lists, tuples, sets, and dictionaries.</p>
+    <p>They allow us to store and organize multiple values in a single variable.</p>
+
+    <h3>2. Lists</h3>
+    <p>A <strong>list</strong> is an ordered and changeable collection that allows duplicate values.</p>
+
+    <div class="code-block">scores = [85, 90, 75, 95]
+
+print(scores)
+print(scores[0])</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">[85, 90, 75, 95]
+85 </div>
+
+    <p>List indexing starts from 0.</p>
+    <table>
+      <tr><th>Index</th><th>Value</th></tr>
+      <tr><td>0</td><td>85</td></tr>
+      <tr><td>1</td><td>90</td></tr>
+      <tr><td>2</td><td>75</td></tr>
+      <tr><td>3</td><td>95</td></tr>
+    </table>
+
+    <h4>Adding Items</h4>
+    <div class="code-block">scores = [85, 90, 75]
+
+scores.append(100)
+
+print(scores) </div>
+    <strong>Output:</strong>
+    <div class="code-block">[85, 90, 75, 100] </div>
+
+    <h4>Removing Items</h4>
+    <div class="code-block">scores = [85, 90, 75, 95]
+
+scores.remove(75)
+
+print(scores)</div>
+    <strong>Output:</strong>
+    <div class="code-block">[85, 90, 95] </div>
+
+    <h3>3. Tuples</h3>
+    <p>A <strong>tuple</strong> is an ordered collection that cannot be changed after it is created. It allows duplicate values.</p>
+
+    <div class="code-block">coordinates = (10, 20, 30)
+
+print(coordinates)
+print(coordinates[0]) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">(10, 20, 30)
+10 </div>
+
+    <p>Tuples are useful when a collection of values should remain fixed.</p>
+
+    <h4>Important Difference</h4>
+    <div class="code-block">numbers = (10, 20, 30)
+
+numbers[0] = 100</div>
+
+    <strong>Error:</strong>
+    <div class="code-block">TypeError: 'tuple' object does not support item assignment</div>
+
+    <h3>4. Sets</h3>
+    <p>A <strong>set</strong> is a collection of unique values. It is unordered and does not support indexing.</p>
+
+    <div class="code-block">numbers = {10, 20, 30, 20, 10}
+
+print(numbers)</div>
+
+    <strong>Output (order may vary):</strong>
+    <div class="code-block">{10, 20, 30} </div>
+
+    <p>Duplicate values are automatically removed.</p>
+
+    <h4>Adding an Item</h4>
+    <div class="code-block">numbers = {10, 20, 30}
+
+numbers.add(40)
+
+print(numbers) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">{10, 20, 30, 40} </div>
+
+    <h4>Set Operations</h4>
+    <p>Sets support mathematical operations such as union and intersection.</p>
+
+    <div class="code-block">A = {1, 2, 3}
+B = {3, 4, 5}
+
+print(A | B)
+print(A & B)</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">{1, 2, 3, 4, 5}
+{3} </div>
+
+    <ul>
+      <li><code>|</code> means union: all unique elements from both sets.</li>
+      <li><code>&</code> means intersection: elements found in both sets.</li>
+    </ul>
+
+    <h3>5. Dictionaries</h3>
+    <p>A <strong>dictionary</strong> stores information using key-value pairs.</p>
+    <p>Each key is used to access its corresponding value.</p>
+
+    <div class="code-block">student = {
+    "name": "Sarah",
+    "age": 20,
+    "grade": "A"
+}
+
+print(student["name"])
+print(student["age"]) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Sarah
+20 </div>
+
+    <h4>Adding or Updating Values</h4>
+    <div class="code-block">student = {
+    "name": "Sarah",
+    "age": 20
+}
+
+student["score"] = 95
+student["age"] = 21
+
+print(student)</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">{'name': 'Sarah', 'age': 21, 'score': 95} </div>
+
+    <h4>Accessing Keys and Values</h4>
+    <div class="code-block">student = {
+    "name": "Sarah",
+    "age": 20
+}
+
+print(student.keys())
+print(student.values())</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">dict_keys(['name', 'age'])
+dict_values(['Sarah', 20]) </div>
+
+    <h3>6. Comparison Table</h3>
+    <table>
+      <tr>
+        <th>Feature</th>
+        <th>List</th>
+        <th>Tuple</th>
+        <th>Set</th>
+        <th>Dictionary</th>
+      </tr>
+      <tr>
+        <td>Syntax</td>
+        <td>[]</td>
+        <td>()</td>
+        <td>{}</td>
+        <td>{key: value}</td>
+      </tr>
+      <tr>
+        <td>Ordered</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td>Changeable</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>Yes</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td>Duplicates</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>Keys: No</td>
+      </tr>
+    </table>
+
+    <p><strong>Note:</strong> An empty dictionary is written as <code>{}</code>. An empty set is written as <code>set()</code>.</p>
+
+    <h3>7. Why are Collections Important in Machine Learning?</h3>
+    <ul>
+      <li><strong>Lists:</strong> Store sequences of values such as scores and measurements.</li>
+      <li><strong>Tuples:</strong> Store fixed groups of values, such as coordinates.</li>
+      <li><strong>Sets:</strong> Find unique categories or remove duplicate values.</li>
+      <li><strong>Dictionaries:</strong> Store structured information using meaningful keys.</li>
+    </ul>
+
+    <p>In real ML projects, libraries such as NumPy and Pandas provide specialized structures for handling large datasets. Python collections remain useful for organizing and processing information.</p>
+
+    <h3>8. Practice Exercises</h3>
+    <p><strong>Exercise 1: Student Scores</strong></p>
+    <ul>
+      <li>Create a list of five student scores.</li>
+      <li>Add another score.</li>
+      <li>Remove one score.</li>
+      <li>Display the updated list.</li>
+    </ul>
+
+    <p><strong>Exercise 2: Unique Numbers</strong></p>
+    <ul>
+      <li>Create a list containing repeated numbers.</li>
+      <li>Convert it into a set.</li>
+      <li>Display the unique values.</li>
+    </ul>
+
+    <p><strong>Exercise 3: Student Profile</strong></p>
+    <ul>
+      <li>Create a dictionary containing name, age, and score.</li>
+      <li>Display the student's name.</li>
+      <li>Update the score.</li>
+      <li>Add a new key called "grade".</li>
+    </ul>
+
+    <h3>9. Knowledge Check</h3>
+    <p><strong>1. Which collection allows duplicates and can be changed?</strong></p>
+    <p>Answer: List.</p>
+
+    <p><strong>2. Which collection cannot be changed after creation?</strong></p>
+    <p>Answer: Tuple.</p>
+
+    <p><strong>3. Which collection stores only unique values?</strong></p>
+    <p>Answer: Set.</p>
+
+    <p><strong>4. Which collection stores key-value pairs?</strong></p>
+    <p>Answer: Dictionary.</p>
+
+    <h3>Summary</h3>
+    <p>Lists, tuples, sets, and dictionaries are important Python collections. They help programmers store, organize, access, and process multiple values.</p>
+  `
+},
+
+{
+  title: "🟡 Conditional Statements",
+  content: `
+    <h2>🟡 Conditional Statements in Python</h2>
+
+    <h3>1. What are Conditional Statements?</h3>
+    <p><strong>Conditional statements</strong> allow a program to make decisions based on whether a condition is True or False.</p>
+
+    <p>Think about a student receiving a grade. The program checks the student's score and decides which grade to display.</p>
+
+    <h3>2. The if Statement</h3>
+    <p>The <code>if</code> statement executes a block of code only when its condition is True.</p>
+
+    <div class="code-block">score = 85
+
+if score >= 50:
+    print("You passed!") </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">You passed!    </div>
+
+    <p>The condition <code>score >= 50</code> is True, so Python executes the indented statement.</p>
+
+    <h3>3. The if-else Statement</h3>
+    <p>The <code>else</code> statement provides an alternative when the <code>if</code> condition is False.</p>
+
+    <div class="code-block">score = 40
+
+if score >= 50:
+    print("You passed!")
+else:
+    print("You failed.") </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">You failed.  </div>
+
+    <h3>4. The if-elif-else Statement</h3>
+    <p>Use <code>elif</code> when you need to check multiple conditions.</p>
+
+    <div class="code-block">score = 85
+
+if score >= 90:
+    print("Grade A")
+elif score >= 80:
+    print("Grade B")
+elif score >= 70:
+    print("Grade C")
+elif score >= 50:
+    print("Grade D")
+else:
+    print("Grade F")</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Grade B</div>
+
+    <p>Python checks the conditions from top to bottom. It executes the first matching branch and skips the remaining branches.</p>
+
+    <h3>5. Comparison Operators</h3>
+    <p>Comparison operators compare two values and produce either True or False.</p>
+
+    <table>
+      <tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td>==</td><td>Equal to</td><td>5 == 5</td></tr>
+      <tr><td>!=</td><td>Not equal to</td><td>5 != 3</td></tr>
+      <tr><td>&gt;</td><td>Greater than</td><td>8 &gt; 5</td></tr>
+      <tr><td>&lt;</td><td>Less than</td><td>3 &lt; 7</td></tr>
+      <tr><td>&gt;=</td><td>Greater than or equal to</td><td>5 &gt;= 5</td></tr>
+      <tr><td>&lt;=</td><td>Less than or equal to</td><td>4 &lt;= 6</td></tr>
+    </table>
+
+    <h3>6. Logical Operators</h3>
+    <p>Logical operators combine or reverse conditions.</p>
+
+    <h4>and</h4>
+    <p>Returns True when both conditions are True.</p>
+    <div class="code-block">age = 20
+has_id = True
+
+if age >= 18 and has_id:
+    print("Access allowed.") </div>
+    <strong>Output:</strong>
+    <div class="code-block">Access allowed. </div>
+
+    <h4>or</h4>
+    <p>Returns True when at least one condition is True.</p>
+    <div class="code-block">is_weekend = False
+is_holiday = True
+
+if is_weekend or is_holiday:
+    print("No school today.") </div>
+    <strong>Output:</strong>
+    <div class="code-block">No school today.    </div>
+
+    <h4>not</h4>
+    <p>Reverses a Boolean condition.</p>
+    <div class="code-block">is_raining = False
+
+if not is_raining:
+    print("Let's go outside!") </div>
+    <strong>Output:</strong>
+    <div class="code-block">Let's go outside!</div>
+
+    <h3>7. Nested if Statements</h3>
+    <p>A nested <code>if</code> statement is an <code>if</code> statement placed inside another <code>if</code> statement.</p>
+
+    <div class="code-block">age = 20
+has_ticket = True
+
+if age >= 18:
+    if has_ticket:
+        print("You can enter.")
+    else:
+        print("Please buy a ticket.")
+else:
+    print("You are too young.") </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">You can enter.   </div>
+
+    <h3>8. Conditional Statements in Machine Learning</h3>
+    <p>Conditional statements are useful for checking data, handling program decisions, and processing model results.</p>
+
+    <div class="code-block">prediction = 0.92
+
+if prediction >= 0.5:
+    print("Prediction: Positive")
+else:
+    print("Prediction: Negative")</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Prediction: Positive </div>
+
+    <p>Here, the program uses a threshold of 0.5 to convert a numerical model score into a positive or negative decision. This is a simplified example; real models may require additional evaluation and threshold selection.</p>
+
+    <h3>9. Practice Exercises</h3>
+    <p><strong>Exercise 1: Pass or Fail</strong></p>
+    <ul>
+      <li>Create a variable called <code>score</code>.</li>
+      <li>If the score is 50 or higher, display "Pass".</li>
+      <li>Otherwise, display "Fail".</li>
+    </ul>
+
+    <p><strong>Exercise 2: Grade Calculator</strong></p>
+    <ul>
+      <li>90–100: Grade A</li>
+      <li>80–89: Grade B</li>
+      <li>70–79: Grade C</li>
+      <li>50–69: Grade D</li>
+      <li>Below 50: Grade F</li>
+    </ul>
+
+    <p><strong>Exercise 3: Positive or Negative</strong></p>
+    <ul>
+      <li>Create a variable containing a number.</li>
+      <li>Check whether it is positive, negative, or zero.</li>
+    </ul>
+
+    <h3>10. Knowledge Check</h3>
+    <p><strong>1. What is the purpose of an if statement?</strong></p>
+    <p>Answer: To execute code when a condition is True.</p>
+
+    <p><strong>2. Which keyword checks another condition?</strong></p>
+    <p>Answer: elif.</p>
+
+    <p><strong>3. Which logical operator requires both conditions to be True?</strong></p>
+    <p>Answer: and.</p>
+
+    <p><strong>4. What happens when every if and elif condition is False and there is an else block?</strong></p>
+    <p>Answer: Python executes the else block.</p>
+
+    <h3>Summary</h3>
+    <p>Conditional statements allow Python programs to make decisions. They are essential for controlling program behavior and processing data.</p>
+  `
+},
+
+{
+  title: "🟡 Loops",
+  content: `
+    <h2>🟡 Loops in Python</h2>
+
+    <h3>1. What is a Loop?</h3>
+    <p>A <strong>loop</strong> is a programming structure that repeats a block of code.</p>
+    <p>Instead of writing the same instruction many times, we can use a loop to perform the task automatically.</p>
+
+    <h3>2. Why Do We Need Loops?</h3>
+    <p>Imagine displaying the scores of 100 students. Writing 100 separate print statements would be inefficient.</p>
+
+    <p>Loops allow us to process many values using a small amount of code.</p>
+
+    <h3>3. The for Loop</h3>
+    <p>A <code>for</code> loop repeats a block of code for each item in a sequence or iterable.</p>
+
+    <div class="code-block">for i in range(5):
+    print("Hello") </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Hello
+Hello
+Hello
+Hello
+Hello</div>
+
+    <p><code>range(5)</code> generates the numbers 0, 1, 2, 3, and 4. Therefore, the loop runs five times.</p>
+
+    <h3>4. Understanding range()</h3>
+    <p>The <code>range()</code> function generates a sequence of integers.</p>
+
+    <div class="code-block">for number in range(1, 6):
+    print(number) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">1
+2
+3
+4
+5</div>
+
+    <p><code>range(1, 6)</code> starts at 1 and stops before 6.</p>
+
+    <h3>5. Looping Through a List</h3>
+    <p>A for loop can process every item in a list.</p>
+
+    <div class="code-block">scores = [85, 90, 75, 95]
+
+for score in scores:
+    print(score) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">85
+90
+75
+95  </div>
+
+    <p>Python assigns each list item to the variable <code>score</code> one at a time.</p>
+
+    <h3>6. The while Loop</h3>
+    <p>A <code>while</code> loop repeats a block of code as long as its condition remains True.</p>
+
+    <div class="code-block">count = 1
+
+while count <= 5:
+    print(count)
+    count += 1</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">1
+2
+3
+4
+5 </div>
+
+    <p><code>count += 1</code> increases the value of count by one each time.</p>
+
+    <p><strong>Important:</strong> If the condition never becomes False, a while loop may run forever. This is called an infinite loop.</p>
+
+    <h3>7. break Statement</h3>
+    <p>The <code>break</code> statement immediately stops the loop.</p>
+
+    <div class="code-block">for number in range(1, 6):
+    if number == 3:
+        break
+
+    print(number) </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">1
+2 </div>
+
+    <h3>8. continue Statement</h3>
+    <p>The <code>continue</code> statement skips the current iteration and moves to the next iteration.</p>
+
+    <div class="code-block">for number in range(1, 6):
+    if number == 3:
+        continue
+
+    print(number)</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">1
+2
+4
+5 </div>
+
+    <h3>9. Nested Loops</h3>
+    <p>A nested loop is a loop placed inside another loop.</p>
+
+    <div class="code-block">for row in range(1, 4):
+    for column in range(1, 3):
+        print(row, column)</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">1 1
+1 2
+2 1
+2 2
+3 1
+3 2 </div>
+
+    <h3>10. Loops in Machine Learning</h3>
+    <p>Loops are useful when processing datasets and repeating calculations.</p>
+
+    <h4>Example: Calculate the Average Score</h4>
+    <div class="code-block">scores = [80, 90, 75, 95, 85]
+
+total = 0
+
+for score in scores:
+    total += score
+
+average = total / len(scores)
+
+print("Average:", average)</div>
+
+    <strong>Output:</strong>
+    <div class="code-block">Average: 85.0 </div>
+
+    <p>The loop visits each score and adds it to the total. Afterward, the program divides the total by the number of scores.</p>
+
+    <h3>11. for vs. while</h3>
+    <table>
+      <tr><th>for Loop</th><th>while Loop</th></tr>
+      <tr><td>Iterates over a sequence or iterable.</td><td>Repeats while a condition is True.</td></tr>
+      <tr><td>Useful when processing collections.</td><td>Useful when repetition depends on a condition.</td></tr>
+      <tr><td>Often used when the items are known.</td><td>Often used when the stopping point depends on changing conditions.</td></tr>
+    </table>
+
+    <h3>12. Practice Exercises</h3>
+    <p><strong>Exercise 1: Count from 1 to 10</strong></p>
+    <ul>
+      <li>Use a for loop.</li>
+      <li>Display numbers from 1 to 10.</li>
+    </ul>
+
+    <p><strong>Exercise 2: Even Numbers</strong></p>
+    <ul>
+      <li>Use a loop to display even numbers from 2 to 20.</li>
+    </ul>
+
+    <p><strong>Exercise 3: Calculate Total</strong></p>
+    <ul>
+      <li>Create a list of five numbers.</li>
+      <li>Use a loop to calculate their total.</li>
+    </ul>
+
+    <p><strong>Exercise 4: Find Passing Scores</strong></p>
+    <ul>
+      <li>Create a list of student scores.</li>
+      <li>Use a loop to display only scores greater than or equal to 50.</li>
+    </ul>
+
+    <h3>13. Knowledge Check</h3>
+    <p><strong>1. What is a loop?</strong></p>
+    <p>Answer: A programming structure that repeats code.</p>
+
+    <p><strong>2. Which loop is commonly used to iterate through a list?</strong></p>
+    <p>Answer: for loop.</p>
+
+    <p><strong>3. Which statement immediately stops a loop?</strong></p>
+    <p>Answer: break.</p>
+
+    <p><strong>4. Which statement skips the current iteration?</strong></p>
+    <p>Answer: continue.</p>
+
+    <h3>Summary</h3>
+    <p>Loops help Python programmers repeat instructions efficiently. They are especially useful when processing large datasets and performing repeated calculations in Machine Learning.</p>
+  `
+},
+
+{
+  title: "🟡 Functions",
+  content: `
+    <h2>🟡 Functions in Python</h2>
+
+    <h3>1. What is a Function?</h3>
+    <p>A <strong>function</strong> is a reusable block of code designed to perform a particular task.</p>
+    <p>Instead of writing the same instructions repeatedly, we can define a function once and call it whenever we need it.</p>
+
+    <h3>2. Why Do We Need Functions?</h3>
+    <ul>
+      <li>Reduce repeated code.</li>
+      <li>Make programs easier to organize.</li>
+      <li>Improve code readability.</li>
+      <li>Make testing and debugging easier.</li>
+      <li>Allow code to be reused in different parts of a program.</li>
+    </ul>
+
+    <h3>3. Creating a Function</h3>
+    <p>Python uses the <code>def</code> keyword to define a function.</p>
+
+    <div class="code-block">
+def greet():
+    print("Hello, welcome to Python!")
+
+greet()
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Hello, welcome to Python!
+    </div>
+
+    <p><code>def</code> defines the function. <code>greet()</code> calls and executes it.</p>
+
+    <h3>4. Functions with Parameters</h3>
+    <p>A <strong>parameter</strong> is a variable listed in a function definition. It allows a function to receive information.</p>
+
+    <div class="code-block">
+def greet(name):
+    print("Hello,", name)
+
+greet("Sarah")
+greet("Alex")
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Hello, Sarah
+Hello, Alex
+    </div>
+
+    <p>Here, <code>name</code> is a parameter, while "Sarah" and "Alex" are arguments supplied when calling the function.</p>
+
+    <h3>5. Multiple Parameters</h3>
+    <p>A function can receive more than one parameter.</p>
+
+    <div class="code-block">
+def introduce(name, age):
+    print("Name:", name)
+    print("Age:", age)
+
+introduce("Sarah", 20)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Name: Sarah
+Age: 20
+    </div>
+
+    <h3>6. The return Statement</h3>
+    <p>The <code>return</code> statement sends a result back to the code that called the function.</p>
+
+    <div class="code-block">
+def add(a, b):
+    return a + b
+
+result = add(10, 20)
+
+print(result)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+30
+    </div>
+
+    <p>The function calculates the sum and returns it. The returned value is stored in the variable <code>result</code>.</p>
+
+    <h3>7. print() vs. return</h3>
+    <table>
+      <tr><th>print()</th><th>return</th></tr>
+      <tr><td>Displays information on the screen.</td><td>Sends a value back to the caller.</td></tr>
+      <tr><td>Does not return the displayed value.</td><td>Can be stored and used in further calculations.</td></tr>
+    </table>
+
+    <div class="code-block">
+def add(a, b):
+    print(a + b)
+
+def multiply(a, b):
+    return a * b
+
+add(5, 3)
+
+result = multiply(5, 3)
+print(result + 10)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+8
+25
+    </div>
+
+    <h3>8. Default Parameters</h3>
+    <p>A default parameter has a value that is used when no argument is provided for it.</p>
+
+    <div class="code-block">
+def greet(name="Student"):
+    print("Hello,", name)
+
+greet()
+greet("Sarah")
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Hello, Student
+Hello, Sarah
+    </div>
+
+    <h3>9. Keyword Arguments</h3>
+    <p>Keyword arguments allow you to specify parameter names when calling a function.</p>
+
+    <div class="code-block">
+def student_info(name, age):
+    print(name, age)
+
+student_info(age=20, name="Alex")
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Alex 20
+    </div>
+
+    <h3>10. Variable-Length Arguments</h3>
+    <p><code>*args</code> allows a function to receive any number of positional arguments.</p>
+
+    <div class="code-block">
+def calculate_total(*numbers):
+    return sum(numbers)
+
+print(calculate_total(10, 20, 30))
+print(calculate_total(5, 10, 15, 20))
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+60
+50
+    </div>
+
+    <p><code>**kwargs</code> allows a function to receive multiple keyword arguments.</p>
+
+    <div class="code-block">
+def show_info(**details):
+    print(details)
+
+show_info(name="Sarah", age=20, grade="A")
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+{'name': 'Sarah', 'age': 20, 'grade': 'A'}
+    </div>
+
+    <h3>11. Lambda Functions</h3>
+    <p>A <strong>lambda function</strong> is a small anonymous function written using the <code>lambda</code> keyword.</p>
+
+    <div class="code-block">
+square = lambda x: x * x
+
+print(square(5))
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+25
+    </div>
+
+    <h3>12. Functions in Machine Learning</h3>
+    <p>Functions help organize repeated operations in ML projects, such as preparing data, calculating values, and evaluating predictions.</p>
+
+    <h4>Example: Calculate Average Score</h4>
+    <div class="code-block">
+def calculate_average(scores):
+    total = sum(scores)
+    average = total / len(scores)
+    return average
+
+student_scores = [80, 90, 85, 95]
+
+result = calculate_average(student_scores)
+
+print("Average:", result)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Average: 87.5
+    </div>
+
+    <h3>13. Practice Exercises</h3>
+    <p><strong>Exercise 1: Greeting Function</strong></p>
+    <ul>
+      <li>Create a function called <code>greet()</code>.</li>
+      <li>Make it display a welcome message.</li>
+    </ul>
+
+    <p><strong>Exercise 2: Calculator Function</strong></p>
+    <ul>
+      <li>Create a function called <code>multiply()</code>.</li>
+      <li>Accept two numbers.</li>
+      <li>Return their product.</li>
+    </ul>
+
+    <p><strong>Exercise 3: Average Calculator</strong></p>
+    <ul>
+      <li>Create a function that accepts a list of scores.</li>
+      <li>Calculate and return the average.</li>
+    </ul>
+
+    <h3>14. Knowledge Check</h3>
+    <p><strong>1. Which keyword defines a function?</strong></p>
+    <p>Answer: def.</p>
+
+    <p><strong>2. What is a parameter?</strong></p>
+    <p>Answer: A variable listed in a function definition that receives a value.</p>
+
+    <p><strong>3. What does return do?</strong></p>
+    <p>Answer: Sends a result back to the caller.</p>
+
+    <p><strong>4. What is a lambda function?</strong></p>
+    <p>Answer: A small anonymous function defined using the lambda keyword.</p>
+
+    <h3>Summary</h3>
+    <p>Functions make Python programs reusable, organized, and easier to maintain. They are essential for structuring Machine Learning applications.</p>
+  `
+},
+
+{
+  title: "🟡 Object-Oriented Programming",
+  content: `
+    <h2>🟡 Object-Oriented Programming (OOP) in Python</h2>
+
+    <h3>1. What is Object-Oriented Programming?</h3>
+    <p><strong>Object-Oriented Programming (OOP)</strong> is a programming approach that organizes code using classes and objects.</p>
+    <p>It helps developers structure larger applications by combining related data and behavior.</p>
+
+    <h3>2. What is a Class?</h3>
+    <p>A <strong>class</strong> is a blueprint or template used to create objects.</p>
+
+    <h3>3. What is an Object?</h3>
+    <p>An <strong>object</strong> is an instance of a class. It can contain data (attributes) and behavior (methods).</p>
+
+    <h3>4. Creating a Class and Object</h3>
+    <div class="code-block">
+class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def introduce(self):
+        print("My name is", self.name)
+        print("I am", self.age, "years old.")
+
+student1 = Student("Sarah", 20)
+
+student1.introduce()
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+My name is Sarah
+I am 20 years old.
+    </div>
+
+    <p>In this example:</p>
+    <ul>
+      <li><code>class Student</code> defines a class.</li>
+      <li><code>__init__()</code> initializes an object's attributes.</li>
+      <li><code>self.name</code> and <code>self.age</code> store object data.</li>
+      <li><code>introduce()</code> is an object method.</li>
+      <li><code>student1</code> is an object of the Student class.</li>
+    </ul>
+
+    <h3>5. The Four Main Principles of OOP</h3>
+
+    <h4>1. Encapsulation</h4>
+    <p>Encapsulation groups data and methods together and controls how internal data is accessed or modified.</p>
+
+    <div class="code-block">
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance
+
+    def get_balance(self):
+        return self.__balance
+
+account = BankAccount(1000)
+
+print(account.get_balance())
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+1000
+    </div>
+
+    <h4>2. Inheritance</h4>
+    <p>Inheritance allows a child class to reuse and extend features from a parent class.</p>
+
+    <div class="code-block">
+class Animal:
+    def speak(self):
+        print("Animal makes a sound")
+
+class Dog(Animal):
+    pass
+
+dog = Dog()
+dog.speak()
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Animal makes a sound
+    </div>
+
+    <h4>3. Polymorphism</h4>
+    <p>Polymorphism allows different objects to respond to the same method call in different ways.</p>
+
+    <div class="code-block">
+class Cat:
+    def speak(self):
+        print("Meow")
+
+class Dog:
+    def speak(self):
+        print("Woof")
+
+animals = [Cat(), Dog()]
+
+for animal in animals:
+    animal.speak()
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Meow
+Woof
+    </div>
+
+    <h4>4. Abstraction</h4>
+    <p>Abstraction hides unnecessary implementation details and exposes essential operations.</p>
+
+    <div class="code-block">
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+class Rectangle(Shape):
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+rectangle = Rectangle(5, 4)
+
+print(rectangle.area())
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+20
+    </div>
+
+    <h3>6. Why is OOP Useful in Machine Learning?</h3>
+    <p>Machine Learning projects often contain many related components, including data processors, models, and evaluation tools.</p>
+
+    <p>OOP helps organize these components into reusable classes.</p>
+
+    <ul>
+      <li>Organize model-related code.</li>
+      <li>Reuse common functionality.</li>
+      <li>Represent datasets and models as objects.</li>
+      <li>Make larger projects easier to maintain.</li>
+    </ul>
+
+    <h3>7. Practical Example: Simple ML Model Class</h3>
+    <p>This example demonstrates how a class can organize a simple prediction rule. It is not a trained Machine Learning model.</p>
+
+    <div class="code-block">
+class SimpleModel:
+    def __init__(self, threshold):
+        self.threshold = threshold
+
+    def predict(self, value):
+        if value >= self.threshold:
+            return "Positive"
+        return "Negative"
+
+model = SimpleModel(50)
+
+print(model.predict(75))
+print(model.predict(30))
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Positive
+Negative
+    </div>
+
+    <h3>8. Knowledge Check</h3>
+    <p><strong>1. What is a class?</strong></p>
+    <p>Answer: A blueprint for creating objects.</p>
+
+    <p><strong>2. What is an object?</strong></p>
+    <p>Answer: An instance of a class.</p>
+
+    <p><strong>3. What are the four main principles of OOP?</strong></p>
+    <p>Answer: Encapsulation, Inheritance, Polymorphism, and Abstraction.</p>
+
+    <p><strong>4. How can OOP help Machine Learning projects?</strong></p>
+    <p>Answer: It helps organize code into reusable and maintainable components.</p>
+
+    <h3>Summary</h3>
+    <p>OOP organizes Python programs around classes and objects. It provides a useful structure for building and maintaining larger Machine Learning applications.</p>
+  `
+},
+
+{
+  title: "🟡 Python Libraries for Machine Learning",
+  content: `
+    <h2>🟡 Python Libraries for Machine Learning</h2>
+
+    <h3>1. What is a Python Library?</h3>
+    <p>A <strong>Python library</strong> is a collection of reusable code that provides functions, classes, and tools for performing specific tasks.</p>
+
+    <p>Instead of writing every operation from the beginning, programmers can use existing libraries to save time and simplify development.</p>
+
+    <h3>2. Why Do We Need Libraries for ML?</h3>
+    <p>Machine Learning projects involve working with numbers, processing large datasets, creating visualizations, and training models.</p>
+
+    <p>Python libraries provide specialized tools for these tasks.</p>
+
+    <h3>3. Four Important Python Libraries</h3>
+
+    <h4>1. NumPy</h4>
+    <p><strong>NumPy</strong> is a Python library for numerical computing. It provides powerful multidimensional arrays and mathematical operations.</p>
+
+    <p><strong>Common uses:</strong></p>
+    <ul>
+      <li>Working with numerical arrays.</li>
+      <li>Performing mathematical calculations.</li>
+      <li>Working with matrices.</li>
+      <li>Supporting scientific computing and ML operations.</li>
+    </ul>
+
+    <p><strong>Example:</strong></p>
+    <div class="code-block">
+import numpy as np
+
+numbers = np.array([10, 20, 30, 40])
+
+print(numbers)
+print(numbers.mean())
+print(numbers.sum())
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+[10 20 30 40]
+25.0
+100
+    </div>
+
+    <p><code>np.array()</code> creates a NumPy array, <code>mean()</code> calculates the average, and <code>sum()</code> calculates the total.</p>
+
+    <h4>2. Pandas</h4>
+    <p><strong>Pandas</strong> is a Python library for data manipulation and analysis.</p>
+
+    <p>It allows us to work with structured data in rows and columns, similar to a spreadsheet or database table.</p>
+
+    <p><strong>Common uses:</strong></p>
+    <ul>
+      <li>Loading CSV and Excel files.</li>
+      <li>Organizing datasets.</li>
+      <li>Cleaning missing or incorrect data.</li>
+      <li>Filtering and analyzing information.</li>
+    </ul>
+
+    <p><strong>Example:</strong></p>
+    <div class="code-block">
+import pandas as pd
+
+data = {
+    "Name": ["Sarah", "Alex", "John"],
+    "Age": [20, 21, 19],
+    "Score": [90, 85, 95]
+}
+
+df = pd.DataFrame(data)
+
+print(df)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+    Name  Age  Score
+0  Sarah   20     90
+1   Alex   21     85
+2   John   19     95
+    </div>
+
+    <p><code>pd.DataFrame()</code> creates a table-like data structure called a DataFrame.</p>
+
+    <h4>3. Matplotlib</h4>
+    <p><strong>Matplotlib</strong> is a Python library used to create graphs and visualizations.</p>
+
+    <p><strong>Common uses:</strong></p>
+    <ul>
+      <li>Creating line graphs.</li>
+      <li>Creating bar charts.</li>
+      <li>Creating scatter plots.</li>
+      <li>Visualizing patterns in datasets.</li>
+    </ul>
+
+    <p><strong>Example:</strong></p>
+    <div class="code-block">
+import matplotlib.pyplot as plt
+
+months = ["Jan", "Feb", "Mar", "Apr"]
+sales = [100, 150, 120, 200]
+
+plt.plot(months, sales)
+
+plt.title("Monthly Sales")
+plt.xlabel("Month")
+plt.ylabel("Sales")
+
+plt.show()
+    </div>
+
+    <p><strong>Result:</strong> A line graph showing monthly sales values.</p>
+
+    <h4>4. Scikit-learn</h4>
+    <p><strong>Scikit-learn</strong> is a Python library that provides tools for building and evaluating traditional Machine Learning models.</p>
+
+    <p><strong>Common uses:</strong></p>
+    <ul>
+      <li>Classification.</li>
+      <li>Regression.</li>
+      <li>Clustering.</li>
+      <li>Data preprocessing.</li>
+      <li>Model evaluation.</li>
+    </ul>
+
+    <p><strong>Example: A Simple Classification Model</strong></p>
+    <div class="code-block">
+from sklearn.tree import DecisionTreeClassifier
+
+# Training data
+X = [[1], [2], [3], [4], [5], [6]]
+y = ["Low", "Low", "Medium", "Medium", "High", "High"]
+
+# Create the model
+model = DecisionTreeClassifier(random_state=42)
+
+# Train the model
+model.fit(X, y)
+
+# Make a prediction
+prediction = model.predict([[5]])
+
+print(prediction)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+['High']
+    </div>
+
+    <p><strong>Understanding the code:</strong></p>
+    <ul>
+      <li><code>X</code> contains the input features.</li>
+      <li><code>y</code> contains the correct labels.</li>
+      <li><code>DecisionTreeClassifier()</code> creates a classification model.</li>
+      <li><code>fit()</code> trains the model using the examples.</li>
+      <li><code>predict()</code> predicts the label for new input.</li>
+    </ul>
+
+    <h3>4. Comparison of ML Libraries</h3>
+    <table>
+      <tr>
+        <th>Library</th>
+        <th>Main Purpose</th>
+        <th>Example</th>
+      </tr>
+      <tr>
+        <td>NumPy</td>
+        <td>Numerical computing</td>
+        <td>Arrays and calculations</td>
+      </tr>
+      <tr>
+        <td>Pandas</td>
+        <td>Data analysis</td>
+        <td>Working with datasets</td>
+      </tr>
+      <tr>
+        <td>Matplotlib</td>
+        <td>Data visualization</td>
+        <td>Graphs and charts</td>
+      </tr>
+      <tr>
+        <td>Scikit-learn</td>
+        <td>Machine Learning</td>
+        <td>Training models</td>
+      </tr>
+    </table>
+
+    <h3>5. Installing Python Libraries</h3>
+    <p>Many Python libraries can be installed using <code>pip</code>, Python's package installer.</p>
+
+    <p>Open a terminal and run:</p>
+    <div class="code-block">
+pip install numpy pandas matplotlib scikit-learn
+    </div>
+
+    <p>After installation, you can import these libraries into your Python programs.</p>
+
+    <h3>6. Importing Libraries</h3>
+    <p>The <code>import</code> statement makes a library or selected parts of it available in your program.</p>
+
+    <div class="code-block">
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.tree import DecisionTreeClassifier
+    </div>
+
+    <p>Common aliases:</p>
+    <ul>
+      <li><code>np</code> refers to NumPy.</li>
+      <li><code>pd</code> refers to Pandas.</li>
+      <li><code>plt</code> refers to Matplotlib's pyplot module.</li>
+    </ul>
+
+    <h3>7. How These Libraries Work Together</h3>
+    <p>Imagine creating a Machine Learning model that predicts student performance.</p>
+
+    <ol>
+      <li><strong>Pandas:</strong> Load and organize student information.</li>
+      <li><strong>NumPy:</strong> Perform numerical operations.</li>
+      <li><strong>Matplotlib:</strong> Create charts to understand the data.</li>
+      <li><strong>Scikit-learn:</strong> Train and evaluate a prediction model.</li>
+    </ol>
+
+    <h3>8. Practical Exercise</h3>
+    <p><strong>Exercise 1: NumPy Calculations</strong></p>
+    <ul>
+      <li>Create a NumPy array containing five numbers.</li>
+      <li>Calculate the total.</li>
+      <li>Calculate the average.</li>
+    </ul>
+
+    <p><strong>Exercise 2: Pandas Student Dataset</strong></p>
+    <ul>
+      <li>Create a DataFrame containing student names and scores.</li>
+      <li>Display the DataFrame.</li>
+      <li>Display only the Score column.</li>
+    </ul>
+
+    <p><strong>Exercise 3: Matplotlib Graph</strong></p>
+    <ul>
+      <li>Create a list of five months.</li>
+      <li>Create a list of five sales values.</li>
+      <li>Display the information in a bar chart.</li>
+    </ul>
+
+    <h3>9. Knowledge Check</h3>
+    <p><strong>1. Which library is mainly used for numerical computing?</strong></p>
+    <p>Answer: NumPy.</p>
+
+    <p><strong>2. Which library is commonly used to work with tabular datasets?</strong></p>
+    <p>Answer: Pandas.</p>
+
+    <p><strong>3. Which library creates graphs and charts?</strong></p>
+    <p>Answer: Matplotlib.</p>
+
+    <p><strong>4. Which library provides tools for traditional Machine Learning models?</strong></p>
+    <p>Answer: Scikit-learn.</p>
+
+    <p><strong>5. What does the fit() method do in Scikit-learn?</strong></p>
+    <p>Answer: It trains or fits a model using training data.</p>
+
+    <h3>Summary</h3>
+    <p>Python libraries provide specialized tools that make Machine Learning development easier.</p>
+    <ul>
+      <li>NumPy: Numerical computing.</li>
+      <li>Pandas: Data analysis.</li>
+      <li>Matplotlib: Data visualization.</li>
+      <li>Scikit-learn: Machine Learning algorithms and tools.</li>
+    </ul>
+
+    <p><strong>Next Step:</strong> In the next module, we will learn how datasets, features, labels, and training data work in Machine Learning.</p>
+  `
+},// ==========================================
+// MODULE 03 · MATHEMATICS FOR MACHINE LEARNING
+// ==========================================
+
+{
+  title: "🟢 Introduction to ML Mathematics",
+  content: `
+    <h2>🟢 Introduction to Mathematics for Machine Learning</h2>
+
+    <p>
+      Mathematics is one of the foundations of Machine Learning (ML).
+      You do not need to become a mathematician to learn Machine Learning,
+      but understanding some important mathematical concepts will help
+      you understand how ML algorithms learn from data and make predictions.
+    </p>
+
+    <h3>1. Why Do We Need Mathematics in Machine Learning?</h3>
+
+    <p>
+      Imagine that you want to build a Machine Learning model that predicts
+      the price of a house.
+    </p>
+
+    <p>The model might need information such as:</p>
+
+    <ul>
+      <li>House size</li>
+      <li>Number of bedrooms</li>
+      <li>Number of bathrooms</li>
+      <li>Location</li>
+      <li>Previous house prices</li>
+    </ul>
+
+    <p>
+      The computer uses mathematical calculations to discover relationships
+      between these features and house prices. It then uses the patterns
+      it learns to predict the price of another house.
+    </p>
+
+    <div class="code-block">
+House size: 1,500 square feet
+Bedrooms: 3
+Bathrooms: 2
+
+Predicted house price: $250,000
+    </div>
+
+    <p>
+      The prediction is not a random guess. A trained model uses mathematical
+      relationships learned from previous examples.
+    </p>
+
+    <h3>2. Four Important Areas of Mathematics for ML</h3>
+
+    <h4>🔹 Algebra</h4>
+    <p>
+      Algebra helps us work with numbers, variables, and equations.
+      It is useful for understanding how models calculate predictions.
+    </p>
+
+    <p>Example:</p>
+    <div class="code-block">
+y = 2x + 5
+
+If x = 3:
+
+y = 2(3) + 5
+y = 6 + 5
+y = 11
+    </div>
+
+    <h4>🔹 Statistics</h4>
+    <p>
+      Statistics helps us understand, summarize, and analyze data.
+      It includes concepts such as mean, median, mode, variance,
+      and standard deviation.
+    </p>
+
+    <p>Example: Student scores</p>
+    <div class="code-block">
+Scores = [60, 70, 80, 90, 100]
+
+Mean = 80
+    </div>
+
+    <h4>🔹 Probability</h4>
+    <p>
+      Probability measures how likely an event is to happen.
+      It is important when ML models make predictions under uncertainty.
+    </p>
+
+    <p>Example:</p>
+    <div class="code-block">
+Probability of getting heads
+when flipping a fair coin = 0.5 = 50%
+    </div>
+
+    <h4>🔹 Linear Algebra</h4>
+    <p>
+      Linear Algebra studies vectors, matrices, and mathematical operations
+      involving them. It is especially important because ML datasets and
+      model calculations often involve large collections of numbers.
+    </p>
+
+    <h3>3. How Mathematics Connects to Machine Learning</h3>
+
+    <table>
+      <tr>
+        <th>Mathematics</th>
+        <th>How It Is Used in ML</th>
+      </tr>
+      <tr>
+        <td>Algebra</td>
+        <td>Calculating predictions and model relationships</td>
+      </tr>
+      <tr>
+        <td>Statistics</td>
+        <td>Understanding and analyzing datasets</td>
+      </tr>
+      <tr>
+        <td>Probability</td>
+        <td>Estimating the likelihood of outcomes</td>
+      </tr>
+      <tr>
+        <td>Linear Algebra</td>
+        <td>Representing and processing numerical data</td>
+      </tr>
+      <tr>
+        <td>Calculus</td>
+        <td>Understanding how models adjust parameters during training</td>
+      </tr>
+    </table>
+
+    <h3>4. Do You Need Advanced Mathematics?</h3>
+
+    <p>
+      No. You can begin learning Machine Learning with basic mathematics.
+      As you study more advanced algorithms, you can gradually learn
+      additional concepts.
+    </p>
+
+    <p>A useful learning order is:</p>
+
+    <ol>
+      <li>Basic arithmetic and algebra</li>
+      <li>Linear equations and functions</li>
+      <li>Statistics</li>
+      <li>Probability</li>
+      <li>Linear algebra</li>
+      <li>Calculus (for more advanced ML topics)</li>
+    </ol>
+
+    <h3>5. A Simple Python Example</h3>
+
+    <p>
+      Python can perform mathematical calculations that are useful
+      when working with Machine Learning data.
+    </p>
+
+    <div class="code-block">
+scores = [60, 70, 80, 90, 100]
+
+total = sum(scores)
+average = total / len(scores)
+
+print("Total:", total)
+print("Average:", average)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Total: 400
+Average: 80.0
+    </div>
+
+    <p>
+      Here, Python calculates the average score. This is a simple example
+      of how mathematical operations can help us understand data.
+    </p>
+
+    <h3>🧠 Knowledge Check</h3>
+
+    <ol>
+      <li>Why is mathematics important in Machine Learning?</li>
+      <li>Which area of mathematics helps us analyze datasets?</li>
+      <li>Which area studies vectors and matrices?</li>
+      <li>Do you need to master advanced mathematics before starting ML?</li>
+    </ol>
+
+    <h3>📝 Practice Activity</h3>
+
+    <p>
+      A student receives these five scores:
+    </p>
+
+    <div class="code-block">
+[70, 80, 90, 60, 100]
+    </div>
+
+    <p>Calculate:</p>
+    <ul>
+      <li>The total score</li>
+      <li>The average score</li>
+      <li>The highest score</li>
+      <li>The lowest score</li>
+    </ul>
+
+    <h3>📌 Lesson Summary</h3>
+
+    <ul>
+      <li>Mathematics helps Machine Learning models process data and make predictions.</li>
+      <li>Algebra helps us understand equations and relationships.</li>
+      <li>Statistics helps us analyze data.</li>
+      <li>Probability helps us understand uncertainty.</li>
+      <li>Linear Algebra helps us work with vectors and matrices.</li>
+    </ul>
+  `
+},
+
+{
+  title: "🟢 Basic Algebra",
+  content: `
+    <h2>🟢 Basic Algebra</h2>
+
+    <p>
+      Algebra is a branch of mathematics that uses letters and symbols
+      to represent numbers. These letters are called <strong>variables</strong>.
+    </p>
+
+    <p>
+      In Machine Learning, algebra helps us understand mathematical
+      relationships between input data and predicted results.
+    </p>
+
+    <h3>1. What Is a Variable in Algebra?</h3>
+
+    <p>
+      A variable is a letter or symbol that represents an unknown
+      or changeable number.
+    </p>
+
+    <p>For example:</p>
+
+    <div class="code-block">
+x = 5
+    </div>
+
+    <p>
+      This means the variable <strong>x</strong> has the value 5.
+    </p>
+
+    <p>Another example:</p>
+
+    <div class="code-block">
+x = 10
+y = 20
+
+result = x + y
+
+print(result)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+30
+    </div>
+
+    <h3>2. Mathematical Operations</h3>
+
+    <p>Algebra uses basic mathematical operations.</p>
+
+    <table>
+      <tr>
+        <th>Operation</th>
+        <th>Symbol</th>
+        <th>Example</th>
+        <th>Answer</th>
+      </tr>
+      <tr>
+        <td>Addition</td>
+        <td>+</td>
+        <td>5 + 3</td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td>Subtraction</td>
+        <td>-</td>
+        <td>5 - 3</td>
+        <td>2</td>
+      </tr>
+      <tr>
+        <td>Multiplication</td>
+        <td>×</td>
+        <td>5 × 3</td>
+        <td>15</td>
+      </tr>
+      <tr>
+        <td>Division</td>
+        <td>÷</td>
+        <td>15 ÷ 3</td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <td>Exponent</td>
+        <td>²</td>
+        <td>5²</td>
+        <td>25</td>
+      </tr>
+    </table>
+
+    <h3>3. Understanding Expressions</h3>
+
+    <p>
+      An algebraic expression is a mathematical combination of numbers,
+      variables, and operations.
+    </p>
+
+    <p>Examples:</p>
+
+    <ul>
+      <li><strong>x + 5</strong> means a number plus 5.</li>
+      <li><strong>2x</strong> means 2 multiplied by x.</li>
+      <li><strong>x - 3</strong> means a number minus 3.</li>
+      <li><strong>3x + 4</strong> means 3 multiplied by x, then add 4.</li>
+    </ul>
+
+    <p>Suppose x = 4.</p>
+
+    <div class="code-block">
+Expression: 3x + 4
+
+Replace x with 4:
+
+3(4) + 4
+12 + 4
+16
+    </div>
+
+    <h3>4. Understanding Equations</h3>
+
+    <p>
+      An equation is a mathematical statement that says two expressions
+      are equal. The equals sign (=) connects the two sides.
+    </p>
+
+    <p>Example:</p>
+
+    <div class="code-block">
+x + 5 = 12
+
+x = 12 - 5
+
+x = 7
+    </div>
+
+    <p>
+      The answer is 7 because 7 + 5 = 12.
+    </p>
+
+    <h3>5. Order of Operations</h3>
+
+    <p>
+      When an expression contains multiple operations, we follow
+      the order of operations.
+    </p>
+
+    <p>A common rule is PEMDAS:</p>
+
+    <ul>
+      <li><strong>P</strong> – Parentheses</li>
+      <li><strong>E</strong> – Exponents</li>
+      <li><strong>M</strong> – Multiplication</li>
+      <li><strong>D</strong> – Division</li>
+      <li><strong>A</strong> – Addition</li>
+      <li><strong>S</strong> – Subtraction</li>
+    </ul>
+
+    <p>Example:</p>
+
+    <div class="code-block">
+result = 2 + 3 * 4
+
+print(result)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+14
+    </div>
+
+    <p>
+      Multiplication happens before addition:
+      3 × 4 = 12, then 2 + 12 = 14.
+    </p>
+
+    <h3>6. Algebra in Machine Learning</h3>
+
+    <p>
+      A simple mathematical model can use an equation to calculate
+      a prediction.
+    </p>
+
+    <p>For example:</p>
+
+    <div class="code-block">
+y = 2x + 10
+    </div>
+
+    <ul>
+      <li><strong>x</strong> = input value</li>
+      <li><strong>y</strong> = calculated output</li>
+      <li><strong>2</strong> = multiplier</li>
+      <li><strong>10</strong> = additional value</li>
+    </ul>
+
+    <p>If x = 5:</p>
+
+    <div class="code-block">
+y = 2(5) + 10
+y = 10 + 10
+y = 20
+    </div>
+
+    <p>
+      This is a simple linear relationship. A real ML model may learn
+      the values of its parameters from training data instead of
+      receiving them in advance.
+    </p>
+
+    <h3>7. Python and Algebra</h3>
+
+    <div class="code-block">
+x = 5
+y = 2 * x + 10
+
+print("Prediction:", y)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Prediction: 20
+    </div>
+
+    <h3>🧠 Knowledge Check</h3>
+
+    <ol>
+      <li>What is a variable in algebra?</li>
+      <li>What does 3x mean?</li>
+      <li>What is the value of 2x + 5 when x = 4?</li>
+      <li>What does the equals sign represent?</li>
+      <li>Why is algebra useful in Machine Learning?</li>
+    </ol>
+
+    <h3>📝 Practice Activity</h3>
+
+    <p>Solve these problems:</p>
+
+    <ol>
+      <li>x + 8 = 15</li>
+      <li>2x = 20</li>
+      <li>3x + 5 = 20</li>
+      <li>Calculate 4x + 3 when x = 6.</li>
+      <li>Calculate 2x² when x = 3.</li>
+    </ol>
+
+    <h3>📌 Lesson Summary</h3>
+
+    <ul>
+      <li>Variables represent numbers.</li>
+      <li>Expressions combine numbers, variables, and operations.</li>
+      <li>Equations show that two expressions are equal.</li>
+      <li>PEMDAS helps us follow the correct order of operations.</li>
+      <li>Algebra helps us understand mathematical models.</li>
+    </ul>
+  `
+},
+
+{
+  title: "🟢 Linear Equations",
+  content: `
+    <h2>🟢 Linear Equations</h2>
+
+    <p>
+      A linear equation is an equation in which the variables have
+      a power of 1. It represents a straight-line relationship
+      when graphed in two dimensions.
+    </p>
+
+    <p>
+      Linear equations are important in Machine Learning because
+      some algorithms, such as Linear Regression, use linear
+      relationships to make predictions.
+    </p>
+
+    <h3>1. What Does a Linear Equation Look Like?</h3>
+
+    <p>A common form is:</p>
+
+    <div class="code-block">
+y = mx + b
+    </div>
+
+    <p>In this equation:</p>
+
+    <ul>
+      <li><strong>y</strong> = output or dependent variable</li>
+      <li><strong>x</strong> = input or independent variable</li>
+      <li><strong>m</strong> = slope of the line</li>
+      <li><strong>b</strong> = y-intercept</li>
+    </ul>
+
+    <h3>2. Understanding the Slope</h3>
+
+    <p>
+      The slope describes how much y changes when x increases by one unit.
+    </p>
+
+    <p>Consider this equation:</p>
+
+    <div class="code-block">
+y = 2x + 1
+    </div>
+
+    <p>Here, the slope is 2.</p>
+
+    <p>Let's calculate some values:</p>
+
+    <table>
+      <tr>
+        <th>x</th>
+        <th>Calculation</th>
+        <th>y</th>
+      </tr>
+      <tr>
+        <td>0</td>
+        <td>2(0) + 1</td>
+        <td>1</td>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>2(1) + 1</td>
+        <td>3</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>2(2) + 1</td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>2(3) + 1</td>
+        <td>7</td>
+      </tr>
+    </table>
+
+    <p>
+      Every time x increases by 1, y increases by 2.
+    </p>
+
+    <h3>3. Understanding the Y-Intercept</h3>
+
+    <p>
+      The y-intercept is the value of y when x = 0.
+    </p>
+
+    <p>For example:</p>
+
+    <div class="code-block">
+y = 3x + 5
+
+When x = 0:
+
+y = 3(0) + 5
+y = 5
+    </div>
+
+    <p>
+      Therefore, the y-intercept is 5.
+    </p>
+
+    <h3>4. Positive, Negative, and Zero Slopes</h3>
+
+    <ul>
+      <li><strong>Positive slope:</strong> The line rises from left to right.</li>
+      <li><strong>Negative slope:</strong> The line falls from left to right.</li>
+      <li><strong>Zero slope:</strong> The line is horizontal.</li>
+    </ul>
+
+    <h3>5. Visualizing Linear Equations</h3>
+
+    <p>
+      Let's compare three simple equations. Notice how changing
+      the slope changes the direction of the line.
+    </p>
+
+    <div class="code-block">
+Positive slope: y = 2x + 1
+
+Negative slope: y = -2x + 1
+
+Zero slope: y = 1
+    </div>
+
+    <h3>6. Linear Equations in Machine Learning</h3>
+
+    <p>
+      Linear Regression is a Machine Learning algorithm that models
+      the relationship between input features and a numerical target.
+    </p>
+
+    <p>Imagine predicting a student's exam score based on study hours.</p>
+
+    <div class="code-block">
+Study hours (x) = 4
+
+Prediction equation:
+
+y = 10x + 40
+
+y = 10(4) + 40
+y = 80
+    </div>
+
+    <p>
+      The predicted score is 80. This is an illustrative equation,
+      not a trained model.
+    </p>
+
+    <p>
+      In actual Linear Regression, the model estimates its slope
+      and intercept from training data.
+    </p>
+
+    <h3>7. Python Example</h3>
+
+    <div class="code-block">
+study_hours = 4
+
+predicted_score = 10 * study_hours + 40
+
+print("Predicted score:", predicted_score)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Predicted score: 80
+    </div>
+
+    <h3>🧠 Knowledge Check</h3>
+
+    <ol>
+      <li>What is a linear equation?</li>
+      <li>What does the slope represent?</li>
+      <li>What is the y-intercept?</li>
+      <li>What happens when the slope is negative?</li>
+      <li>Which ML algorithm uses linear relationships to predict numerical values?</li>
+    </ol>
+
+    <h3>📝 Practice Activity</h3>
+
+    <p>Given the equation:</p>
+
+    <div class="code-block">
+y = 3x + 2
+    </div>
+
+    <ol>
+      <li>Calculate y when x = 1.</li>
+      <li>Calculate y when x = 2.</li>
+      <li>Calculate y when x = 5.</li>
+      <li>Identify the slope.</li>
+      <li>Identify the y-intercept.</li>
+    </ol>
+
+    <h3>📌 Lesson Summary</h3>
+
+    <ul>
+      <li>A linear equation represents a straight-line relationship.</li>
+      <li>The slope describes the rate of change.</li>
+      <li>The y-intercept is the value of y when x = 0.</li>
+      <li>Linear Regression uses a linear equation to predict numerical values.</li>
+    </ul>
+  `
+},
+
+{
+  title: "🟢 Functions and Graphs",
+  content: `
+    <h2>🟢 Functions and Graphs</h2>
+
+    <p>
+      Functions and graphs help us understand how one value changes
+      in relation to another. They are important in Machine Learning
+      because models use mathematical functions to transform inputs
+      into outputs.
+    </p>
+
+    <h3>1. What Is a Function?</h3>
+
+    <p>
+      A function is a mathematical rule that takes an input,
+      performs an operation, and produces an output.
+    </p>
+
+    <p>Think of a function as a machine:</p>
+
+    <div class="code-block">
+Input → Function → Output
+
+   3  →  Multiply by 2  →  6
+    </div>
+
+    <p>
+      If the input is 3 and the function multiplies it by 2,
+      the output is 6.
+    </p>
+
+    <h3>2. Understanding Function Notation</h3>
+
+    <p>A function can be written as:</p>
+
+    <div class="code-block">
+f(x) = 2x + 3
+    </div>
+
+    <p>Here:</p>
+
+    <ul>
+      <li><strong>f</strong> is the name of the function.</li>
+      <li><strong>x</strong> is the input.</li>
+      <li><strong>2x + 3</strong> is the rule.</li>
+      <li><strong>f(x)</strong> is the output for input x.</li>
+    </ul>
+
+    <p>If x = 4:</p>
+
+    <div class="code-block">
+f(4) = 2(4) + 3
+
+f(4) = 8 + 3
+
+f(4) = 11
+    </div>
+
+    <h3>3. What Is a Graph?</h3>
+
+    <p>
+      A graph is a visual representation of mathematical relationships.
+      It helps us see patterns and understand how values change.
+    </p>
+
+    <p>A two-dimensional graph usually has two axes:</p>
+
+    <ul>
+      <li><strong>X-axis:</strong> The horizontal axis.</li>
+      <li><strong>Y-axis:</strong> The vertical axis.</li>
+    </ul>
+
+    <p>
+      A point on a graph is written as (x, y).
+      For example, (2, 5) means x = 2 and y = 5.
+    </p>
+
+    <h3>4. Plotting Points</h3>
+
+    <p>Consider these points:</p>
+
+    <div class="code-block">
+(0, 1)
+(1, 3)
+(2, 5)
+(3, 7)
+    </div>
+
+    <p>
+      These points follow the function y = 2x + 1.
+      When we plot them, they form a straight line.
+    </p>
+
+    <h3>5. Different Types of Functions</h3>
+
+    <h4>Linear Function</h4>
+    <p>Produces a straight-line graph.</p>
+
+    <div class="code-block">
+f(x) = 2x + 1
+    </div>
+
+    <h4>Quadratic Function</h4>
+    <p>Contains a squared variable and produces a parabolic graph.</p>
+
+    <div class="code-block">
+f(x) = x²
+    </div>
+
+    <h4>Exponential Function</h4>
+    <p>
+      The variable appears in the exponent. Exponential functions
+      can describe rapid growth or decay.
+    </p>
+
+    <div class="code-block">
+f(x) = 2ˣ
+    </div>
+
+    <h3>6. Functions in Machine Learning</h3>
+
+    <p>
+      A Machine Learning model can be understood as a function
+      that maps input features to a prediction.
+    </p>
+
+    <div class="code-block">
+Input features
+      ↓
+Machine Learning Model
+      ↓
+Predicted output
+    </div>
+
+    <p>
+      For example, a house-price model receives information about
+      a house and returns an estimated price.
+    </p>
+
+    <p>
+      A model is often written mathematically as:
+    </p>
+
+    <div class="code-block">
+prediction = f(input data)
+    </div>
+
+    <p>
+      The function represents the model's learned relationship
+      between its inputs and its output.
+    </p>
+
+    <h3>7. Python Function Example</h3>
+
+    <div class="code-block">
+def calculate_price(size):
+    price = size * 100
+    return price
+
+house_size = 1500
+
+result = calculate_price(house_size)
+
+print("Estimated price:", result)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Estimated price: 150000
+    </div>
+
+    <p>
+      This is a simple programmed rule. It demonstrates how an input
+      can be transformed into an output; it is not a trained ML model.
+    </p>
+
+    <h3>🧠 Knowledge Check</h3>
+
+    <ol>
+      <li>What is a mathematical function?</li>
+      <li>What does f(x) represent?</li>
+      <li>What are the x-axis and y-axis?</li>
+      <li>What does the point (3, 7) represent?</li>
+      <li>How can a function represent a Machine Learning model?</li>
+    </ol>
+
+    <h3>📝 Practice Activity</h3>
+
+    <p>Given this function:</p>
+
+    <div class="code-block">
+f(x) = 3x + 2
+    </div>
+
+    <ol>
+      <li>Calculate f(1).</li>
+      <li>Calculate f(2).</li>
+      <li>Calculate f(4).</li>
+      <li>Write the coordinates when x = 2.</li>
+      <li>Identify whether this is a linear or quadratic function.</li>
+    </ol>
+
+    <h3>📌 Lesson Summary</h3>
+
+    <ul>
+      <li>A function takes an input and produces an output.</li>
+      <li>Function notation is commonly written as f(x).</li>
+      <li>Graphs visually represent mathematical relationships.</li>
+      <li>ML models can be represented as functions that map inputs to predictions.</li>
+    </ul>
+  `
+},
+
+{
+  title: "🟢 Introduction to Statistics",
+  content: `
+    <h2>🟢 Introduction to Statistics</h2>
+
+    <p>
+      Statistics is the branch of mathematics concerned with collecting,
+      organizing, analyzing, interpreting, and presenting data.
+    </p>
+
+    <p>
+      Machine Learning depends on data. Statistics helps us understand
+      that data before, during, and after building a model.
+    </p>
+
+    <h3>1. What Is Data?</h3>
+
+    <p>
+      Data is a collection of facts, observations, or measurements.
+      It can be numbers, words, images, or other information.
+    </p>
+
+    <p>For example, a school collects student information:</p>
+
+    <table>
+      <tr>
+        <th>Student</th>
+        <th>Age</th>
+        <th>Exam Score</th>
+      </tr>
+      <tr>
+        <td>Alex</td>
+        <td>15</td>
+        <td>85</td>
+      </tr>
+      <tr>
+        <td>Maria</td>
+        <td>16</td>
+        <td>92</td>
+      </tr>
+      <tr>
+        <td>John</td>
+        <td>15</td>
+        <td>75</td>
+      </tr>
+      <tr>
+        <td>Sarah</td>
+        <td>17</td>
+        <td>88</td>
+      </tr>
+    </table>
+
+    <p>
+      This table is a dataset. Each row represents an observation,
+      and each column contains a feature or piece of information.
+    </p>
+
+    <h3>2. What Is a Dataset?</h3>
+
+    <p>
+      A dataset is an organized collection of related data.
+      Machine Learning algorithms use datasets to identify patterns.
+    </p>
+
+    <p>For example, a house-price dataset may contain:</p>
+
+    <ul>
+      <li>House size</li>
+      <li>Number of bedrooms</li>
+      <li>Number of bathrooms</li>
+      <li>House location</li>
+      <li>House price</li>
+    </ul>
+
+    <h3>3. Population and Sample</h3>
+
+    <p>
+      In statistics, a <strong>population</strong> is the complete group
+      we want to study. A <strong>sample</strong> is a smaller group
+      selected from that population.
+    </p>
+
+    <p>Example:</p>
+
+    <ul>
+      <li><strong>Population:</strong> All 1,000 students in a school.</li>
+      <li><strong>Sample:</strong> 100 students selected for a survey.</li>
+    </ul>
+
+    <p>
+      We often study a sample because collecting information from
+      every member of a population can be expensive or time-consuming.
+    </p>
+
+    <h3>4. Two Main Branches of Statistics</h3>
+
+    <h4>🔹 Descriptive Statistics</h4>
+
+    <p>
+      Descriptive statistics summarizes and describes the data
+      we have collected.
+    </p>
+
+    <p>Examples include:</p>
+
+    <ul>
+      <li>Mean</li>
+      <li>Median</li>
+      <li>Mode</li>
+      <li>Variance</li>
+      <li>Standard deviation</li>
+    </ul>
+
+    <h4>🔹 Inferential Statistics</h4>
+
+    <p>
+      Inferential statistics uses information from a sample to make
+      estimates or conclusions about a larger population.
+    </p>
+
+    <p>
+      For example, researchers may survey 500 people to estimate
+      the opinions of a much larger population.
+    </p>
+
+    <h3>5. Why Is Statistics Important in ML?</h3>
+
+    <p>Statistics helps us:</p>
+
+    <ul>
+      <li>Understand the characteristics of a dataset.</li>
+      <li>Find patterns and relationships.</li>
+      <li>Identify unusual values and possible errors.</li>
+      <li>Measure how spread out data values are.</li>
+      <li>Evaluate how well a model performs.</li>
+      <li>Understand uncertainty in predictions.</li>
+    </ul>
+
+    <h3>6. A Simple Example</h3>
+
+    <p>
+      Imagine that a teacher wants to understand the performance
+      of five students.
+    </p>
+
+    <div class="code-block">
+scores = [70, 80, 90, 60, 100]
+
+average = sum(scores) / len(scores)
+
+print("Number of students:", len(scores))
+print("Average score:", average)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Number of students: 5
+Average score: 80.0
+    </div>
+
+    <p>
+      The average gives us a quick summary of the scores.
+      However, the average alone does not tell us everything
+      about how the students performed.
+    </p>
+
+    <h3>7. Statistics and Machine Learning</h3>
+
+    <p>
+      Before training a Machine Learning model, data scientists
+      often perform Exploratory Data Analysis (EDA).
+    </p>
+
+    <p>EDA means examining a dataset to understand:</p>
+
+    <ul>
+      <li>How many records it contains.</li>
+      <li>Which features are available.</li>
+      <li>Whether some values are missing.</li>
+      <li>How values are distributed.</li>
+      <li>Whether relationships exist between features.</li>
+    </ul>
+
+    <p>
+      Statistics provides many of the tools used during this process.
+    </p>
+
+    <h3>🧠 Knowledge Check</h3>
+
+    <ol>
+      <li>What is statistics?</li>
+      <li>What is a dataset?</li>
+      <li>What is the difference between a population and a sample?</li>
+      <li>What is descriptive statistics?</li>
+      <li>Why do Machine Learning developers analyze data before training a model?</li>
+    </ol>
+
+    <h3>📝 Practice Activity</h3>
+
+    <p>Consider the following dataset:</p>
+
+    <div class="code-block">
+[65, 75, 85, 95, 80]
+    </div>
+
+    <p>Answer these questions:</p>
+
+    <ol>
+      <li>How many observations are there?</li>
+      <li>What is the highest value?</li>
+      <li>What is the lowest value?</li>
+      <li>Calculate the average.</li>
+      <li>Is this a dataset or a single observation?</li>
+    </ol>
+
+    <h3>📌 Lesson Summary</h3>
+
+    <ul>
+      <li>Statistics helps us understand and analyze data.</li>
+      <li>A dataset contains organized observations.</li>
+      <li>A population is the complete group being studied.</li>
+      <li>A sample is a smaller group selected from a population.</li>
+      <li>Descriptive and inferential statistics are two major branches of statistics.</li>
+      <li>Statistics is essential for understanding Machine Learning datasets.</li>
+    </ul>
+  `
+},
+
+{
+  title: "🟢 Mean, Median, and Mode",
+  content: `
+    <h2>🟢 Mean, Median, and Mode</h2>
+
+    <p>
+      Mean, median, and mode are three common measures of central tendency.
+      They help us describe the center or typical value of a dataset.
+    </p>
+
+    <p>
+      Imagine that you want to understand the exam performance
+      of a group of students. Instead of looking at every score
+      separately, you can use these three measures to summarize
+      the scores.
+    </p>
+
+    <h3>1. Mean (Average)</h3>
+
+    <p>
+      The mean is calculated by adding all the values together
+      and dividing the total by the number of values.
+    </p>
+
+    <p><strong>Formula:</strong></p>
+
+    <div class="code-block">
+Mean = Sum of all values / Number of values
+    </div>
+
+    <p>Example:</p>
+
+    <div class="code-block">
+Scores = [60, 70, 80, 90, 100]
+
+Step 1: Add all scores
+
+60 + 70 + 80 + 90 + 100 = 400
+
+Step 2: Count the values
+
+There are 5 scores.
+
+Step 3: Divide
+
+Mean = 400 / 5
+
+Mean = 80
+    </div>
+
+    <p>
+      The mean score is 80.
+    </p>
+
+    <h3>2. Median</h3>
+
+    <p>
+      The median is the middle value when the data is arranged
+      in numerical order.
+    </p>
+
+    <p>Example with an odd number of values:</p>
+
+    <div class="code-block">
+Data = [10, 20, 30, 40, 50]
+
+Middle value = 30
+
+Median = 30
+    </div>
+
+    <p>
+      What happens if there is an even number of values?
+    </p>
+
+    <p>
+      We find the two middle values and calculate their average.
+    </p>
+
+    <div class="code-block">
+Data = [10, 20, 30, 40]
+
+Middle values = 20 and 30
+
+Median = (20 + 30) / 2
+
+Median = 25
+    </div>
+
+    <h3>3. Mode</h3>
+
+    <p>
+      The mode is the value that appears most frequently in a dataset.
+    </p>
+
+    <p>Example:</p>
+
+    <div class="code-block">
+Data = [10, 20, 20, 30, 40]
+
+20 appears twice.
+
+Mode = 20
+    </div>
+
+    <p>
+      A dataset can have more than one mode if multiple values
+      share the highest frequency. It can also have no mode
+      when no value occurs more frequently than the others.
+    </p>
+
+    <h3>4. Compare Mean, Median, and Mode</h3>
+
+    <table>
+      <tr>
+        <th>Measure</th>
+        <th>Meaning</th>
+        <th>How to Find It</th>
+      </tr>
+      <tr>
+        <td>Mean</td>
+        <td>Average value</td>
+        <td>Add all values and divide by their count</td>
+      </tr>
+      <tr>
+        <td>Median</td>
+        <td>Middle value</td>
+        <td>Arrange values and find the middle</td>
+      </tr>
+      <tr>
+        <td>Mode</td>
+        <td>Most frequent value</td>
+        <td>Find the value that occurs most often</td>
+      </tr>
+    </table>
+
+    <h3>5. Why Can These Measures Be Different?</h3>
+
+    <p>Consider these values:</p>
+
+    <div class="code-block">
+[10, 20, 20, 30, 120]
+    </div>
+
+    <p>
+      The mean is affected by the unusually large value, 120.
+      The median is less affected by that extreme value.
+    </p>
+
+    <div class="code-block">
+Mean = (10 + 20 + 20 + 30 + 120) / 5
+Mean = 40
+
+Median = 20
+
+Mode = 20
+    </div>
+
+    <p>
+      This is why it is useful to examine more than one measure
+      when analyzing data.
+    </p>
+
+    <h3>6. Why Are They Important in Machine Learning?</h3>
+
+    <p>
+      Mean, median, and mode are commonly used during data analysis
+      and data preprocessing.
+    </p>
+
+    <ul>
+      <li><strong>Mean:</strong> Helps summarize numerical data.</li>
+      <li><strong>Median:</strong> Helps describe the center when extreme values exist.</li>
+      <li><strong>Mode:</strong> Helps identify the most common value or category.</li>
+    </ul>
+
+    <p>
+      For example, if a dataset contains missing numerical values,
+      a data scientist may choose to replace them with the mean
+      or median. For categorical data, the mode may be useful.
+      The appropriate choice depends on the dataset and the problem.
+    </p>
+
+    <h3>7. Calculate Them Using Python</h3>
+
+    <p>Python can calculate the mean and median with the statistics module.</p>
+
+    <div class="code-block">
+import statistics
+
+scores = [60, 70, 80, 90, 100]
+
+mean_value = statistics.mean(scores)
+median_value = statistics.median(scores)
+mode_value = statistics.mode([10, 20, 20, 30, 40])
+
+print("Mean:", mean_value)
+print("Median:", median_value)
+print("Mode:", mode_value)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Mean: 80
+Median: 80
+Mode: 20
+    </div>
+
+    <h3>🧠 Knowledge Check</h3>
+
+    <ol>
+      <li>What is the mean?</li>
+      <li>How do you calculate the median?</li>
+      <li>What does the mode represent?</li>
+      <li>Which measure is less affected by extreme values: mean or median?</li>
+      <li>Can a dataset have more than one mode?</li>
+    </ol>
+
+    <h3>📝 Practice Activity</h3>
+
+    <p>Calculate the mean, median, and mode of each dataset.</p>
+
+    <ol>
+      <li>[2, 4, 6, 8, 10]</li>
+      <li>[5, 5, 10, 15, 20]</li>
+      <li>[10, 20, 30, 40]</li>
+      <li>[3, 3, 5, 5, 7, 7]</li>
+    </ol>
+
+    <h3>📌 Lesson Summary</h3>
+
+    <ul>
+      <li>Mean is the average of all values.</li>
+      <li>Median is the middle value after sorting.</li>
+      <li>Mode is the most frequently occurring value.</li>
+      <li>These measures help summarize and understand datasets.</li>
+      <li>They are commonly used in Machine Learning data analysis and preprocessing.</li>
+    </ul>
+  `
+},
+
+{
+  title: "🟢 Variance and Standard Deviation",
+  content: `
+    <h2>🟢 Variance and Standard Deviation</h2>
+
+    <p>
+      Mean tells us the average value of a dataset.
+      But does it tell us whether the values are close together
+      or spread far apart?
+    </p>
+
+    <p>
+      No. To understand how spread out the values are,
+      we use <strong>variance</strong> and <strong>standard deviation</strong>.
+    </p>
+
+    <h3>1. Why Do We Need to Measure Spread?</h3>
+
+    <p>Imagine two groups of students:</p>
+
+    <div class="code-block">
+Group A:
+[48, 49, 50, 51, 52]
+
+Group B:
+[10, 30, 50, 70, 90]
+    </div>
+
+    <p>
+      Both groups have a mean of 50, but their scores are very different.
+    </p>
+
+    <ul>
+      <li>Group A scores are close to the average.</li>
+      <li>Group B scores are spread much farther apart.</li>
+    </ul>
+
+    <p>
+      This shows that the mean alone does not describe the entire dataset.
+    </p>
+
+    <h3>2. What Is Variance?</h3>
+
+    <p>
+      Variance measures how far the data values are spread out
+      from their mean.
+    </p>
+
+    <p>
+      It is calculated by finding the difference between each value
+      and the mean, squaring those differences, and calculating
+      their average.
+    </p>
+
+    <p><strong>Population variance formula:</strong></p>
+
+    <div class="code-block">
+σ² = Σ(x - μ)² / N
+    </div>
+
+    <p>Where:</p>
+
+    <ul>
+      <li><strong>σ²</strong> = population variance</li>
+      <li><strong>x</strong> = each data value</li>
+      <li><strong>μ</strong> = population mean</li>
+      <li><strong>N</strong> = total number of values</li>
+      <li><strong>Σ</strong> = sum of the values that follow</li>
+    </ul>
+
+    <h3>3. Step-by-Step Variance Calculation</h3>
+
+    <p>Consider this small dataset:</p>
+
+    <div class="code-block">
+Data = [2, 4, 6]
+    </div>
+
+    <strong>Step 1: Calculate the mean.</strong>
+
+    <div class="code-block">
+Mean = (2 + 4 + 6) / 3
+Mean = 4
+    </div>
+
+    <strong>Step 2: Calculate each deviation from the mean.</strong>
+
+    <div class="code-block">
+2 - 4 = -2
+4 - 4 = 0
+6 - 4 = 2
+    </div>
+
+    <strong>Step 3: Square each deviation.</strong>
+
+    <div class="code-block">
+(-2)² = 4
+0² = 0
+2² = 4
+    </div>
+
+    <strong>Step 4: Calculate the average of the squared deviations.</strong>
+
+    <div class="code-block">
+Variance = (4 + 0 + 4) / 3
+
+Variance = 8 / 3
+
+Variance ≈ 2.67
+    </div>
+
+    <p>
+      The population variance is approximately 2.67.
+    </p>
+
+    <h3>4. What Is Standard Deviation?</h3>
+
+    <p>
+      Standard deviation measures how spread out data values are
+      around the mean. It is the square root of the variance.
+    </p>
+
+    <p><strong>Population standard deviation formula:</strong></p>
+
+    <div class="code-block">
+σ = √σ²
+    </div>
+
+    <p>Using our previous example:</p>
+
+    <div class="code-block">
+Variance ≈ 2.67
+
+Standard deviation = √2.67
+
+Standard deviation ≈ 1.63
+    </div>
+
+    <p>
+      The standard deviation is approximately 1.63.
+    </p>
+
+    <h3>5. Variance vs. Standard Deviation</h3>
+
+    <table>
+      <tr>
+        <th>Variance</th>
+        <th>Standard Deviation</th>
+      </tr>
+      <tr>
+        <td>Measures squared deviations from the mean.</td>
+        <td>Measures spread using the square root of variance.</td>
+      </tr>
+      <tr>
+        <td>Uses squared units.</td>
+        <td>Uses the same units as the original data.</td>
+      </tr>
+      <tr>
+        <td>Useful in statistical calculations.</td>
+        <td>Often easier to interpret in the original measurement units.</td>
+      </tr>
+    </table>
+
+    <h3>6. Understanding High and Low Standard Deviation</h3>
+
+    <p><strong>Low standard deviation:</strong></p>
+
+    <ul>
+      <li>Values are relatively close to the mean.</li>
+      <li>The dataset has less spread.</li>
+    </ul>
+
+    <p><strong>High standard deviation:</strong></p>
+
+    <ul>
+      <li>Values are more spread out from the mean.</li>
+      <li>The dataset has greater variability.</li>
+    </ul>
+
+    <p>
+      Remember: a high standard deviation does not automatically mean
+      that data is bad. It tells us that the values vary more.
+    </p>
+
+    <h3>7. Population vs. Sample Variance</h3>
+
+    <p>
+      There are two commonly used variance calculations.
+    </p>
+
+    <ul>
+      <li>
+        <strong>Population variance:</strong> Divide the sum of squared
+        deviations by N when the data represents the entire population.
+      </li>
+      <li>
+        <strong>Sample variance:</strong> Divide by n - 1 when estimating
+        population variance from a sample.
+      </li>
+    </ul>
+
+    <p><strong>Sample variance formula:</strong></p>
+
+    <div class="code-block">
+s² = Σ(x - x̄)² / (n - 1)
+    </div>
+
+    <p>
+      The sample formula uses n - 1 because it corrects for the tendency
+      of a sample to underestimate the population variance.
+    </p>
+
+    <h3>8. Python Example</h3>
+
+    <div class="code-block">
+import statistics
+
+scores = [2, 4, 6]
+
+population_variance = statistics.pvariance(scores)
+population_std = statistics.pstdev(scores)
+
+sample_variance = statistics.variance(scores)
+sample_std = statistics.stdev(scores)
+
+print("Population variance:", round(population_variance, 2))
+print("Population standard deviation:", round(population_std, 2))
+
+print("Sample variance:", round(sample_variance, 2))
+print("Sample standard deviation:", round(sample_std, 2))
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Population variance: 2.67
+Population standard deviation: 1.63
+
+Sample variance: 4
+Sample standard deviation: 2.0
+    </div>
+
+    <h3>9. Why Are They Important in Machine Learning?</h3>
+
+    <p>Variance and standard deviation help us:</p>
+
+    <ul>
+      <li>Understand how numerical features are distributed.</li>
+      <li>Identify features with very different levels of variation.</li>
+      <li>Detect unusual or extreme observations.</li>
+      <li>Understand the spread of prediction errors.</li>
+      <li>Prepare numerical features for certain ML algorithms.</li>
+    </ul>
+
+    <p>
+      For example, standardization often uses the mean and standard
+      deviation to transform numerical features onto a comparable scale.
+    </p>
+
+    <h3>🧠 Knowledge Check</h3>
+
+    <ol>
+      <li>What does variance measure?</li>
+      <li>What is standard deviation?</li>
+      <li>How are variance and standard deviation related?</li>
+      <li>What does a low standard deviation indicate?</li>
+      <li>Why does sample variance use n - 1?</li>
+    </ol>
+
+    <h3>📝 Practice Activity</h3>
+
+    <p>Given this dataset:</p>
+
+    <div class="code-block">
+[4, 6, 8]
+    </div>
+
+    <ol>
+      <li>Calculate the mean.</li>
+      <li>Calculate each deviation from the mean.</li>
+      <li>Square each deviation.</li>
+      <li>Calculate the population variance.</li>
+      <li>Calculate the population standard deviation.</li>
+    </ol>
+
+    <h3>📌 Lesson Summary</h3>
+
+    <ul>
+      <li>Variance measures the spread of values around the mean using squared deviations.</li>
+      <li>Standard deviation is the square root of variance.</li>
+      <li>Low standard deviation means values are relatively close to the mean.</li>
+      <li>High standard deviation means values are more spread out.</li>
+      <li>Both measures help us understand numerical data in Machine Learning.</li>
+    </ul>
+  `
+},
+
+{
+  title: "🟢 Probability Fundamentals",
+  content: `
+    <h2>🟢 Probability Fundamentals</h2>
+
+    <p>
+      Probability is the branch of mathematics that measures
+      how likely an event is to happen.
+    </p>
+
+    <p>
+      Machine Learning often deals with uncertainty.
+      A model may estimate how likely an email is to be spam
+      or how likely a customer is to purchase a product.
+    </p>
+
+    <h3>1. What Is Probability?</h3>
+
+    <p>
+      Probability describes the chance of an event occurring.
+      Its value ranges from 0 to 1.
+    </p>
+
+    <table>
+      <tr>
+        <th>Probability</th>
+        <th>Meaning</th>
+      </tr>
+      <tr>
+        <td>0</td>
+        <td>Impossible event</td>
+      </tr>
+      <tr>
+        <td>0.25</td>
+        <td>25% chance</td>
+      </tr>
+      <tr>
+        <td>0.5</td>
+        <td>50% chance</td>
+      </tr>
+      <tr>
+        <td>0.75</td>
+        <td>75% chance</td>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>Certain event</td>
+      </tr>
+    </table>
+
+    <h3>2. Basic Probability Formula</h3>
+
+    <p>
+      When all outcomes are equally likely, the probability of an event
+      can be calculated using:
+    </p>
+
+    <div class="code-block">
+P(Event) =
+Number of favorable outcomes
+----------------------------
+Total number of possible outcomes
+    </div>
+
+    <p>Example: Rolling a fair six-sided die.</p>
+
+    <p>
+      A die has six possible outcomes:
+      1, 2, 3, 4, 5, and 6.
+    </p>
+
+    <p>What is the probability of rolling a 3?</p>
+
+    <div class="code-block">
+Favorable outcomes = 1
+
+Total outcomes = 6
+
+P(rolling a 3) = 1 / 6
+
+P(rolling a 3) ≈ 0.167
+
+Percentage ≈ 16.7%
+    </div>
+
+    <h3>3. Experiment, Outcome, and Event</h3>
+
+    <ul>
+      <li><strong>Experiment:</strong> An action or process that produces an outcome.</li>
+      <li><strong>Outcome:</strong> One possible result of an experiment.</li>
+      <li><strong>Event:</strong> A particular outcome or collection of outcomes we are interested in.</li>
+    </ul>
+
+    <p>Example: Tossing a coin.</p>
+
+    <ul>
+      <li>Experiment: Toss a coin.</li>
+      <li>Possible outcomes: Heads or tails.</li>
+      <li>Event: Getting heads.</li>
+    </ul>
+
+    <h3>4. Complementary Events</h3>
+
+    <p>
+      The complement of an event means that the event does not happen.
+    </p>
+
+    <p>For example:</p>
+
+    <div class="code-block">
+P(Heads) = 0.5
+
+P(Not Heads) = 1 - 0.5
+
+P(Not Heads) = 0.5
+    </div>
+
+    <p>
+      The probability of an event and its complement always add up to 1.
+    </p>
+
+    <h3>5. Independent Events</h3>
+
+    <p>
+      Two events are independent when the result of one event
+      does not change the probability of the other event.
+    </p>
+
+    <p>
+      Example: Tossing a fair coin twice. The first toss does not
+      change the probability of heads on the second toss.
+    </p>
+
+    <p>For independent events:</p>
+
+    <div class="code-block">
+P(A and B) = P(A) × P(B)
+    </div>
+
+    <p>Probability of getting heads twice:</p>
+
+    <div class="code-block">
+P(Heads and Heads) = 0.5 × 0.5
+
+= 0.25
+
+= 25%
+    </div>
+
+    <h3>6. Conditional Probability</h3>
+
+    <p>
+      Conditional probability measures the probability of one event
+      happening when we already know that another event has happened.
+    </p>
+
+    <p>It is written as:</p>
+
+    <div class="code-block">
+P(A | B)
+    </div>
+
+    <p>
+      This means the probability of event A given that event B has occurred.
+    </p>
+
+    <p>
+      For example, imagine a group of students. We want to know
+      the probability that a student passed an exam, given that
+      the student attended extra classes.
+    </p>
+
+    <p>
+      The extra information changes the group we are considering.
+    </p>
+
+    <h3>7. Probability in Machine Learning</h3>
+
+    <p>
+      Many ML models produce probabilities to represent their confidence
+      or estimated likelihood for different outcomes.
+    </p>
+
+    <p>Example: An email classification model.</p>
+
+    <div class="code-block">
+Email: "You have won a free prize!"
+
+Probability of Spam: 0.92
+Probability of Not Spam: 0.08
+    </div>
+
+    <p>
+      The model estimates a 92% probability that the email belongs
+      to the spam category.
+    </p>
+
+    <p>
+      A probability is not a guarantee that the prediction is correct.
+      It is an estimate produced by the model.
+    </p>
+
+    <h3>8. Python Probability Example</h3>
+
+    <div class="code-block">
+favorable_outcomes = 1
+total_outcomes = 6
+
+probability = favorable_outcomes / total_outcomes
+
+print("Probability:", probability)
+print("Percentage:", probability * 100, "%")
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Probability: 0.16666666666666666
+Percentage: 16.666666666666664 %
+    </div>
+
+    <h3>🧠 Knowledge Check</h3>
+
+    <ol>
+      <li>What does probability measure?</li>
+      <li>What does a probability of 0 mean?</li>
+      <li>What does a probability of 1 mean?</li>
+      <li>What is an independent event?</li>
+      <li>What does P(A | B) mean?</li>
+      <li>Why do Machine Learning models use probability?</li>
+    </ol>
+
+    <h3>📝 Practice Activity</h3>
+
+    <ol>
+      <li>A fair coin is tossed. What is the probability of getting tails?</li>
+      <li>A six-sided die is rolled. What is the probability of getting an even number?</li>
+      <li>A bag contains 3 red balls and 7 blue balls. What is the probability of selecting a red ball?</li>
+      <li>What is the probability of not getting heads when tossing a fair coin?</li>
+      <li>What is the probability of getting heads twice in two independent fair coin tosses?</li>
+    </ol>
+
+    <h3>📌 Lesson Summary</h3>
+
+    <ul>
+      <li>Probability measures the likelihood of an event.</li>
+      <li>Probability ranges from 0 to 1.</li>
+      <li>Independent events do not affect each other's probabilities.</li>
+      <li>Conditional probability uses information about another event.</li>
+      <li>Machine Learning uses probability to represent uncertainty and estimate outcomes.</li>
+    </ul>
+  `
+},
+
+{
+  title: "🟢 Introduction to Linear Algebra",
+  content: `
+    <h2>🟢 Introduction to Linear Algebra</h2>
+
+    <p>
+      Linear Algebra is a branch of mathematics that studies vectors,
+      matrices, and linear transformations.
+    </p>
+
+    <p>
+      It is one of the most important mathematical foundations
+      of Machine Learning and Deep Learning.
+    </p>
+
+    <h3>1. Why Do We Need Linear Algebra?</h3>
+
+    <p>
+      Imagine that you are building a Machine Learning model
+      to predict house prices.
+    </p>
+
+    <p>Each house may have several features:</p>
+
+    <ul>
+      <li>Size</li>
+      <li>Number of bedrooms</li>
+      <li>Number of bathrooms</li>
+      <li>Age of the house</li>
+    </ul>
+
+    <p>
+      A dataset may contain thousands or millions of houses.
+      Working with each number separately would be inconvenient.
+    </p>
+
+    <p>
+      Linear Algebra provides efficient ways to organize and calculate
+      with large collections of numbers.
+    </p>
+
+    <h3>2. What Is a Scalar?</h3>
+
+    <p>
+      A scalar is a single numerical value.
+    </p>
+
+    <p>Examples:</p>
+
+    <div class="code-block">
+5
+10
+3.14
+-2
+    </div>
+
+    <p>
+      In Machine Learning, a scalar could represent one house's price,
+      one student's age, or one model parameter.
+    </p>
+
+    <h3>3. What Is a Vector?</h3>
+
+    <p>
+      A vector is an ordered collection of numbers.
+      It can represent several features belonging to one observation.
+    </p>
+
+    <p>Example: Information about one house.</p>
+
+    <div class="code-block">
+House = [1500, 3, 2, 10]
+    </div>
+
+    <p>This vector contains:</p>
+
+    <ul>
+      <li>1500 = house size</li>
+      <li>3 = number of bedrooms</li>
+      <li>2 = number of bathrooms</li>
+      <li>10 = house age</li>
+    </ul>
+
+    <p>
+      Instead of treating these values as separate pieces of information,
+      we can represent them together as one vector.
+    </p>
+
+    <h3>4. What Is a Matrix?</h3>
+
+    <p>
+      A matrix is a rectangular arrangement of numbers in rows and columns.
+    </p>
+
+    <p>Example: A dataset containing three houses.</p>
+
+    <div class="code-block">
+[
+  [1500, 3, 2],
+  [1800, 4, 2],
+  [1200, 2, 1]
+]
+    </div>
+
+    <p>
+      Each row represents one house, and each column represents
+      a feature.
+    </p>
+
+    <h3>5. Understanding Matrix Dimensions</h3>
+
+    <p>
+      The dimensions of a matrix describe its number of rows
+      and columns.
+    </p>
+
+    <p>For example:</p>
+
+    <div class="code-block">
+[
+  [1, 2, 3],
+  [4, 5, 6]
+]
+    </div>
+
+    <p>
+      This matrix has 2 rows and 3 columns.
+      Its dimensions are 2 × 3.
+    </p>
+
+    <h3>6. What Is a Linear Transformation?</h3>
+
+    <p>
+      A linear transformation is a mathematical operation that
+      transforms vectors while preserving important linear relationships.
+    </p>
+
+    <p>
+      In Machine Learning, matrix operations can transform input
+      features into new numerical representations.
+    </p>
+
+    <p>
+      For example, a model may multiply input values by learned weights
+      and combine the results to calculate an output.
+    </p>
+
+    <h3>7. Linear Algebra in Machine Learning</h3>
+
+    <p>Linear Algebra is used in:</p>
+
+    <ul>
+      <li>Representing datasets as numerical matrices.</li>
+      <li>Calculating predictions using model weights.</li>
+      <li>Processing images as numerical arrays.</li>
+      <li>Representing words and other information as vectors.</li>
+      <li>Building neural networks.</li>
+      <li>Performing efficient mathematical calculations.</li>
+    </ul>
+
+    <h3>8. A Simple Python Example</h3>
+
+    <p>
+      Python lists can represent vectors and matrices.
+      NumPy provides more powerful numerical tools for working with them.
+    </p>
+
+    <div class="code-block">
+import numpy as np
+
+# A vector
+house = np.array([1500, 3, 2])
+
+# A matrix
+houses = np.array([
+    [1500, 3, 2],
+    [1800, 4, 2],
+    [1200, 2, 1]
+])
+
+print("Vector:", house)
+print("Matrix:")
+print(houses)
+
+print("Matrix shape:", houses.shape)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Vector: [1500    3    2]
+
+Matrix:
+[[1500    3    2]
+ [1800    4    2]
+ [1200    2    1]]
+
+Matrix shape: (3, 3)
+    </div>
+
+    <h3>🧠 Knowledge Check</h3>
+
+    <ol>
+      <li>What is Linear Algebra?</li>
+      <li>What is a scalar?</li>
+      <li>What is a vector?</li>
+      <li>What is a matrix?</li>
+      <li>What does a matrix dimension describe?</li>
+      <li>Why is Linear Algebra important in Machine Learning?</li>
+    </ol>
+
+    <h3>📝 Practice Activity</h3>
+
+    <p>Consider this matrix:</p>
+
+    <div class="code-block">
+[
+  [2, 4, 6],
+  [1, 3, 5],
+  [7, 8, 9]
+]
+    </div>
+
+    <ol>
+      <li>How many rows does it have?</li>
+      <li>How many columns does it have?</li>
+      <li>What are its dimensions?</li>
+      <li>What is the second row?</li>
+      <li>What is the value in the third row and first column?</li>
+    </ol>
+
+    <h3>📌 Lesson Summary</h3>
+
+    <ul>
+      <li>Linear Algebra studies vectors, matrices, and linear transformations.</li>
+      <li>A scalar is a single number.</li>
+      <li>A vector is an ordered collection of numbers.</li>
+      <li>A matrix is a rectangular arrangement of numbers.</li>
+      <li>Linear Algebra provides essential tools for representing and processing ML data.</li>
+    </ul>
+  `
+},
+
+{
+  title: "🟢 Vectors and Matrices",
+  content: `
+    <h2>🟢 Vectors and Matrices</h2>
+
+    <p>
+      In the previous lesson, we learned that vectors and matrices
+      are important parts of Linear Algebra.
+    </p>
+
+    <p>
+      Now let's learn how to create them, access their values,
+      and perform basic mathematical operations.
+    </p>
+
+    <h3>1. Creating a Vector</h3>
+
+    <p>
+      A vector is an ordered collection of numerical values.
+      In Python, we can represent a vector using a list or a NumPy array.
+    </p>
+
+    <p>Example:</p>
+
+    <div class="code-block">
+import numpy as np
+
+scores = np.array([70, 80, 90, 100])
+
+print(scores)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+[ 70  80  90 100]
+    </div>
+
+    <h3>2. Accessing Vector Elements</h3>
+
+    <p>
+      Each element in a vector has an index.
+      Python and NumPy use zero-based indexing.
+    </p>
+
+    <div class="code-block">
+import numpy as np
+
+scores = np.array([70, 80, 90, 100])
+
+print(scores[0])
+print(scores[1])
+print(scores[3])
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+70
+80
+100
+    </div>
+
+    <h3>3. Vector Operations</h3>
+
+    <p>
+      NumPy allows us to perform mathematical operations on
+      all elements of a vector.
+    </p>
+
+    <div class="code-block">
+import numpy as np
+
+numbers = np.array([1, 2, 3])
+
+print(numbers + 5)
+print(numbers * 2)
+print(numbers ** 2)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+[6 7 8]
+[2 4 6]
+[1 4 9]
+    </div>
+
+    <p>
+      Notice that NumPy applies the operation to every element.
+      This is called element-wise operation.
+    </p>
+
+    <h3>4. Creating a Matrix</h3>
+
+    <p>
+      A matrix contains rows and columns of numbers.
+    </p>
+
+    <div class="code-block">
+import numpy as np
+
+matrix = np.array([
+    [1, 2, 3],
+    [4, 5, 6]
+])
+
+print(matrix)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+[[1 2 3]
+ [4 5 6]]
+    </div>
+
+    <h3>5. Accessing Matrix Elements</h3>
+
+    <p>
+      To access a matrix element, use its row index and column index.
+    </p>
+
+    <div class="code-block">
+import numpy as np
+
+matrix = np.array([
+    [1, 2, 3],
+    [4, 5, 6]
+])
+
+print(matrix[0, 0])
+print(matrix[0, 2])
+print(matrix[1, 1])
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+1
+3
+5
+    </div>
+
+    <p>
+      For example, matrix[1, 1] accesses the second row
+      and second column because indexing starts at zero.
+    </p>
+
+    <h3>6. Matrix Dimensions and Shape</h3>
+
+    <p>
+      The shape property tells us the number of rows and columns.
+    </p>
+
+    <div class="code-block">
+import numpy as np
+
+matrix = np.array([
+    [1, 2, 3],
+    [4, 5, 6]
+])
+
+print(matrix.shape)
+print(matrix.ndim)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+(2, 3)
+2
+    </div>
+
+    <p>
+      The matrix has 2 rows, 3 columns, and 2 dimensions.
+    </p>
+
+    <h3>7. Matrix Addition</h3>
+
+    <p>
+      Two matrices with the same dimensions can be added
+      by adding their corresponding elements.
+    </p>
+
+    <div class="code-block">
+import numpy as np
+
+A = np.array([
+    [1, 2],
+    [3, 4]
+])
+
+B = np.array([
+    [5, 6],
+    [7, 8]
+])
+
+result = A + B
+
+print(result)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+[[ 6  8]
+ [10 12]]
+    </div>
+
+    <h3>8. Matrix Multiplication</h3>
+
+    <p>
+      Matrix multiplication is different from ordinary
+      element-wise multiplication.
+    </p>
+
+    <p>
+      For matrix multiplication, the number of columns in the first
+      matrix must equal the number of rows in the second matrix.
+    </p>
+
+    <p>Example:</p>
+
+    <div class="code-block">
+import numpy as np
+
+A = np.array([
+    [1, 2],
+    [3, 4]
+])
+
+B = np.array([
+    [5, 6],
+    [7, 8]
+])
+
+result = A @ B
+
+print(result)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+[[19 22]
+ [43 50]]
+    </div>
+
+    <p>
+      Let's understand the first result, 19:
+    </p>
+
+    <div class="code-block">
+(1 × 5) + (2 × 7)
+
+= 5 + 14
+
+= 19
+    </div>
+
+    <p>
+      The @ operator performs matrix multiplication in NumPy.
+      The * operator performs element-wise multiplication instead.
+    </p>
+
+    <h3>9. Dot Product of Two Vectors</h3>
+
+    <p>
+      The dot product multiplies corresponding elements of two vectors
+      and then adds the results.
+    </p>
+
+    <div class="code-block">
+import numpy as np
+
+A = np.array([1, 2, 3])
+B = np.array([4, 5, 6])
+
+result = np.dot(A, B)
+
+print(result)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+32
+    </div>
+
+    <p>Calculation:</p>
+
+    <div class="code-block">
+(1 × 4) + (2 × 5) + (3 × 6)
+
+= 4 + 10 + 18
+
+= 32
+    </div>
+
+    <h3>10. How Are Vectors and Matrices Used in ML?</h3>
+
+    <p>
+      Machine Learning algorithms frequently represent numerical
+      information using vectors and matrices.
+    </p>
+
+    <ul>
+      <li>One vector can represent the features of one observation.</li>
+      <li>A matrix can represent many observations and their features.</li>
+      <li>Model weights can be represented as vectors or matrices.</li>
+      <li>Matrix multiplication helps calculate model outputs efficiently.</li>
+      <li>Image data can be represented as numerical arrays.</li>
+    </ul>
+
+    <h3>11. Mini Machine Learning Example</h3>
+
+    <p>
+      Imagine a simple model that predicts a result using two input features:
+      study hours and practice tests completed.
+    </p>
+
+    <div class="code-block">
+import numpy as np
+
+# Input features
+student = np.array([4, 3])
+
+# Model weights
+weights = np.array([10, 5])
+
+# Calculate weighted result
+prediction = np.dot(student, weights)
+
+print("Prediction:", prediction)
+    </div>
+
+    <strong>Output:</strong>
+    <div class="code-block">
+Prediction: 55
+    </div>
+
+    <p>
+      Calculation:
+    </p>
+
+    <div class="code-block">
+(4 × 10) + (3 × 5)
+
+= 40 + 15
+
+= 55
+    </div>
+
+    <p>
+      This is a simplified mathematical illustration of a weighted
+      calculation. A real ML model learns its weights from training data
+      and may also include a bias term.
+    </p>
+
+    <h3>🧠 Knowledge Check</h3>
+
+    <ol>
+      <li>What is a vector?</li>
+      <li>What is a matrix?</li>
+      <li>How do you access the first element of a NumPy vector?</li>
+      <li>What does the shape property tell us?</li>
+      <li>What is the difference between * and @ in NumPy?</li>
+      <li>What is a dot product?</li>
+      <li>Why are matrices useful in Machine Learning?</li>
+    </ol>
+
+    <h3>📝 Practice Activity</h3>
+
+    <p>Complete these activities using NumPy.</p>
+
+    <ol>
+      <li>Create a vector containing [10, 20, 30, 40].</li>
+      <li>Multiply every vector element by 3.</li>
+      <li>Create a 2 × 2 matrix containing the values 1, 2, 3, and 4.</li>
+      <li>Print the shape of your matrix.</li>
+      <li>Access the element in the second row and first column.</li>
+      <li>Create two 2 × 2 matrices and add them together.</li>
+      <li>Calculate the dot product of [2, 3] and [4, 5].</li>
+    </ol>
+
+    <h3>📌 Lesson Summary</h3>
+
+    <ul>
+      <li>Vectors organize numerical values in an ordered collection.</li>
+      <li>Matrices organize values into rows and columns.</li>
+      <li>NumPy makes vector and matrix operations easier.</li>
+      <li>Matrix multiplication and dot products are important mathematical operations.</li>
+      <li>Machine Learning uses vectors and matrices to represent data and calculate predictions.</li>
+    </ul>
+  `
 },
     ];
 
