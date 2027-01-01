@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hsu Academic Boost · Computer Applications</title>
+<link rel="icon" type="image/png" href="LogoHAB-removebg-preview.png">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-dark: #101827;
+    --bg-deep: #172335;
+    --bg-card: #1c3042;
+    --teal: #14b8a6;
+    --teal-dark: #0f766e;
+    --teal-light: #5eead4;
+    --text: #ffffff;
+    --text-dim: #ffffff;
+    --orange: #f59e0b;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #101827;
+    color: var(--text);
+    font-weight: 700;
+    min-height: 100vh;
+    padding: 0 0 80px;
+    overflow-x: hidden;
+  }
+
+  /* ===== Top Header ===== */
+  header.top {
+    width: 100%;
+    background: #0d1f26;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .header-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .brand {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.2px;
+    line-height: 1.2;
+  }
+  .brand span {
+    color: #5eead4;
+  }
+  header.top small {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #cbd5e1;
+  }
+  .back-btn {
+    background: #2f3b42;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .back-btn:hover {
+    background: #3d4c54;
+  }
+
+  .main-wrap {
+    padding: 28px 20px 0;
+  }
+
+  /* ===== Language Switch ===== */
+  .lang-switch-wrap {
+    max-width: 1300px;
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: #1c3042;
+    border: 1px solid #14b8a6;
+    border-radius: 50px;
+    padding: 4px;
+  }
+  .lang-switch button {
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    font-family: inherit;
+  }
+  .lang-switch button.active {
+    background: var(--teal);
+    color: #101827;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 50px;
+    font-size: 1rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 28px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: #1c3042;
+    border: 1px solid rgba(20, 184, 166, 0.35);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+  }
+
+  .card h2 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: #ffffff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card h2 .num {
+    background: var(--teal);
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: #101827;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .card p {
+    color: #ffffff;
+    font-weight: 700;
+    line-height: 1.7;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+  }
+  .card p.mm { font-size: 0.9rem; line-height: 1.9; font-weight: 700; color: #ffffff; }
+
+  .card .example {
+    background: #101827;
+    border-left: 3px solid var(--teal);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-top: 10px;
+    overflow-x: auto;
+  }
+  .card .example .kw { color: var(--teal-light); font-weight: 700; }
+  .card .example .val { color: var(--orange); font-weight: 700; }
+
+  /* ===== Demo Area ===== */
+  .demo {
+    margin-top: 16px;
+    padding: 16px;
+    background: #172335;
+    border: 1px solid rgba(20, 184, 166, 0.3);
+    border-radius: 12px;
+  }
+  .demo h4 {
+    font-size: 0.88rem;
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+  .demo > p {
+    font-size: 0.8rem !important;
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 12px !important;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .chip-btn {
+    background: #1c3042;
+    border: 1px solid rgba(20,184,166,0.5);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-family: 'Consolas', monospace;
+  }
+  .chip-btn:hover {
+    background: var(--teal-dark);
+    color: #ffffff;
+  }
+  .chip-btn.primary {
+    background: var(--teal);
+    color: #101827;
+    border-color: transparent;
+    font-weight: 700;
+  }
+  .chip-btn.primary:hover {
+    background: var(--teal-light);
+    color: #101827;
+  }
+
+  .out {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #101827;
+    border-radius: 8px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #ffffff;
+    min-height: 38px;
+    border-left: 3px solid var(--teal);
+  }
+
+  /* Variable demo */
+  .var-box {
+    background: #1c3042;
+    border: 1px solid rgba(20,184,166,0.4);
+    border-radius: 8px;
+    padding: 8px 14px;
+    text-align: center;
+    min-width: 90px;
+  }
+  .var-box small { display: block; font-size: 0.65rem; color: #ffffff; font-weight: 700; margin-bottom: 2px; }
+  .var-box b { font-family: 'Consolas', monospace; color: #ffffff; font-weight: 700; font-size: 1rem; }
+
+  /* If-Else demo */
+  .if-flow { font-family: 'Consolas', monospace; font-size: 0.75rem; }
+  .if-node {
+    background: #1c3042;
+    border: 1px solid rgba(20,184,166,0.4);
+    border-radius: 6px;
+    padding: 6px 12px;
+    display: inline-block;
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .if-node.active {
+    background: var(--teal);
+    color: #101827;
+  }
+  .if-arrow {
+    width: 2px; height: 14px;
+    background: var(--teal);
+    margin: 4px 0 4px 20px;
+    position: relative;
+  }
+  .if-arrow::after {
+    content: '▼';
+    position: absolute;
+    left: -5px; bottom: -8px;
+    color: var(--teal);
+    font-size: 0.6rem;
+  }
+  .if-branch { display: flex; gap: 10px; flex-wrap: wrap; }
+  .if-branch .col { flex: 1; min-width: 130px; }
+  .if-label { font-size: 0.65rem; color: #ffffff; font-weight: 700; margin-bottom: 4px; }
+
+  /* Array demo */
+  .arr { display: flex; gap: 6px; flex-wrap: wrap; }
+  .arr-cell {
+    width: 44px; height: 44px;
+    background: #1c3042;
+    border: 1px solid rgba(20,184,166,0.4);
+    border-radius: 8px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-family: 'Consolas', monospace;
+  }
+  .arr-cell .idx { font-size: 0.55rem; color: #ffffff; font-weight: 700; }
+  .arr-cell .val { font-size: 0.82rem; color: #ffffff; font-weight: 700; }
+  .arr-cell.active {
+    background: var(--teal);
+  }
+  .arr-cell.active .idx { color: #101827; }
+  .arr-cell.active .val { color: #101827; }
+
+  /* Loop demo */
+  .loop-track {
+    position: relative;
+    height: 44px;
+    background: #101827;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(20,184,166,0.3);
+    margin-bottom: 10px;
+  }
+  .loop-ball {
+    position: absolute;
+    top: 50%; left: 8px;
+    width: 26px; height: 26px;
+    margin-top: -13px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+  .loop-ball.orange {
+    background: var(--orange);
+  }
+
+  /* Function demo */
+  .func-flow {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.78rem;
+    flex-wrap: wrap;
+  }
+  .func-box {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #1c3042;
+    border: 1px solid rgba(20,184,166,0.4);
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .func-box.active {
+    background: var(--teal);
+    color: #101827;
+  }
+  .func-arrow { color: var(--teal); font-size: 1rem; }
+
+  /* OOP demo */
+  .oop-class-box {
+    border: 2px solid var(--teal);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: #101827;
+    display: inline-block;
+  }
+  .oop-object {
+    border: 2px solid var(--orange);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: #101827;
+    display: inline-block;
+    margin-top: 10px;
+  }
+
+  /* Recursion demo */
+  .rec-stack {
+    display: flex; flex-direction: column;
+    gap: 4px; align-items: flex-start;
+    font-family: 'Consolas', monospace;
+    font-size: 0.75rem;
+  }
+  .rec-item {
+    background: #1c3042;
+    border-left: 3px solid var(--teal);
+    padding: 4px 12px;
+    border-radius: 6px;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  /* Algorithm demo */
+  .algo-steps {
+    display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+  }
+  .algo-step {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: #1c3042;
+    border: 1px solid rgba(20,184,166,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .algo-step.active {
+    background: var(--teal);
+    color: #101827;
+  }
+  .algo-arrow { color: var(--teal); font-size: 0.7rem; }
+
+  /* Debug demo */
+  .bug-track {
+    position: relative;
+    height: 40px;
+    background: #101827;
+    border-radius: 8px;
+    border: 1px solid rgba(20,184,166,0.3);
+    overflow: hidden;
+  }
+  .bug {
+    position: absolute;
+    top: 50%; left: 10px;
+    transform: translateY(-50%);
+    font-size: 1.4rem;
+  }
+
+  /* Exception demo */
+  .exc-flow { font-family: 'Consolas', monospace; font-size: 0.75rem; }
+  .exc-node {
+    padding: 6px 12px; border-radius: 8px;
+    display: inline-block;
+    border: 1px solid rgba(20,184,166,0.4);
+    background: #1c3042;
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .exc-node.try { border-color: var(--teal); }
+  .exc-node.catch { border-color: var(--orange); color: var(--orange); }
+  .exc-node.active {
+    background: var(--teal); color: #101827;
+  }
+  .exc-node.catch.active {
+    background: var(--orange); color: #101827;
+  }
+  .exc-arrow { color: var(--teal); margin: 0 6px; }
+
+  /* Hide/show lang */
+  body.lang-en .lang-mm { display: none; }
+  body.lang-mm .lang-en { display: none; }
+
+  footer {
+    text-align: center;
+    margin-top: 60px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 640px) {
+    header.top { padding: 14px 16px; }
+    .brand { font-size: 1.15rem; }
+    header.top small { font-size: 0.8rem; }
+    .back-btn { padding: 8px 14px; font-size: 0.82rem; }
+    .main-wrap { padding: 20px 14px 0; }
+    h1 { font-size: 1.9rem; }
+    .grid { gap: 22px; }
+    .card { padding: 20px; }
+    .lang-switch button { padding: 6px 12px; font-size: 0.75rem; }
+  }
+</style>
+</head>
+<body class="lang-en">
+
+<!-- Header -->
+<header class="top">
+  <div class="header-content">
+    <div class="brand">
+      HAB <span>Learning</span>
+    </div>
+
+    <small>Learn Smart. Build Strong Future.</small>
+  </div>
+
+  <!-- Back Home Button -->
+  <button
+    onclick="history.back()"
+    class="back-btn">
+    ← Back Home
+  </button>
+</header>
+
+<div class="main-wrap">
+
+<!-- Language Switch -->
+<div class="lang-switch-wrap">
+  <div class="lang-switch">
+    <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+    <button id="btn-mm" onclick="setLang('mm')">မြန်မာ</button>
+  </div>
+</div>
+
+<h1><span class="lang-en">Programming Concepts</span><span class="lang-mm">ပရိုဂရမ်မင်း အခြေခံအယူအဆများ</span></h1>
+<p class="subtitle">
+  <span class="lang-en">Fundamental ideas shared by all programming languages — explained with live animations</span>
+  <span class="lang-mm">ဘာသာစကားမရွေး တူညီသော အခြေခံအယူအဆများ — animation များဖြင့် ရှင်းပြထားပါသည်</span>
+</p>
+
+<div class="grid">
+
+  <!-- 1. Variable -->
+  <div class="card">
+    <h2><span class="num">1</span>
+      <span class="lang-en">Variable</span><span class="lang-mm">Variable (ကိန်းရှင်)</span>
+    </h2>
+    <p class="lang-en">A variable is a named container that stores a value in memory. The value can be read and changed while the program runs. Every variable has a name and a data type that tells the computer what kind of value it holds.</p>
+    <p class="lang-mm">Variable ဆိုတာ memory ထဲမှာ တန်ဖိုးတစ်ခုကို သိမ်းဆည်းထားတဲ့ နေရာတစ်ခုပါ။ Program လည်ပတ်နေစဉ် တန်ဖိုးကို ဖတ်နိုင်သလို ပြောင်းလဲနိုင်ပါတယ်။ Variable တစ်ခုမှာ နာမည်နဲ့ data type ရှိပြီး ဘယ်အမျိုးအစား တန်ဖိုးသိမ်းထားလဲဆိုတာ ကွန်ပျူတာကို ပြောပြပါတယ်။</p>
+    <div class="example"><span class="kw">let</span> age = <span class="val">25</span>;</div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Interactive Demo</span><span class="lang-mm">▶ လက်တွေ့စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Click a button and watch the variable change.</p>
+      <p class="lang-mm">Button ကိုနှိပ်ပြီး Variable ဘယ်လိုပြောင်းလဲသွားလဲ ကြည့်ပါ။</p>
+      <div class="row">
+        <div class="var-box"><small>name</small><b id="vName">Aung</b></div>
+        <div class="var-box"><small>score</small><b id="vScore">80</b></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="chip-btn" onclick="setVar('name','Aung')">name = "Aung"</button>
+        <button class="chip-btn" onclick="setVar('name','Su')">name = "Su"</button>
+        <button class="chip-btn" onclick="setVar('score',80)">score = 80</button>
+        <button class="chip-btn" onclick="setVar('score',95)">score = 95</button>
+      </div>
+      <div class="out" id="varOut"><span class="lang-en">Click a button…</span><span class="lang-mm">Button တစ်ခုကို နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 2. Data Type -->
+  <div class="card">
+    <h2><span class="num">2</span>
+      <span class="lang-en">Data Type</span><span class="lang-mm">Data Type (ဒေတာအမျိုးအစား)</span>
+    </h2>
+    <p class="lang-en">A data type defines the kind of value a variable can hold. Common types include integers (whole numbers), floats (decimals), strings (text), booleans (true/false), and characters. The type determines which operations are allowed.</p>
+    <p class="lang-mm">Data Type ဆိုတာ Variable တစ်ခုမှာ ဘယ်အမျိုးအစား တန်ဖိုးထားနိုင်လဲဆိုတာ သတ်မှတ်ပေးပါတယ်။ အဖြစ်များတဲ့ အမျိုးအစားတွေက integer (ကိန်းပြည့်), float (ဒသမ), string (စာသား), boolean (မှန်/မှား) နဲ့ character တို့ ဖြစ်ပါတယ်။ Type က ဘယ် operation တွေ လုပ်နိုင်လဲဆိုတာကို ဆုံးဖြတ်ပေးပါတယ်။</p>
+    <div class="example"><span class="kw">int</span> · <span class="kw">float</span> · <span class="kw">string</span> · <span class="kw">bool</span></div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Type Inspector</span><span class="lang-mm">▶ Type စစ်ကြည့်ပါ</span></h4>
+      <p class="lang-en">Click a value to see its data type.</p>
+      <p class="lang-mm">တန်ဖိုးတစ်ခုကို နှိပ်ပြီး သူ့ရဲ့ data type ကို ကြည့်ပါ။</p>
+      <div class="row">
+        <button class="chip-btn" onclick="showType('42')">42</button>
+        <button class="chip-btn" onclick="showType('3.14')">3.14</button>
+        <button class="chip-btn" onclick="showType('&quot;Hello&quot;')">"Hello"</button>
+        <button class="chip-btn" onclick="showType('true')">true</button>
+      </div>
+      <div class="out" id="typeOut"><span class="lang-en">Click a value…</span><span class="lang-mm">တန်ဖိုးတစ်ခုကို နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 3. Operator -->
+  <div class="card">
+    <h2><span class="num">3</span>
+      <span class="lang-en">Operator</span><span class="lang-mm">Operator (လုပ်ဆောင်ချက်သင်္ကေတ)</span>
+    </h2>
+    <p class="lang-en">Operators are symbols that perform operations on values. Arithmetic operators (+, −, *, /) do math, comparison operators (==, &gt;, &lt;) compare values, and logical operators (AND, OR, NOT) combine conditions.</p>
+    <p class="lang-mm">Operator ဆိုတာ တန်ဖိုးတွေအပေါ် လုပ်ဆောင်ချက်တွေ လုပ်ပေးတဲ့ သင်္ကေတတွေပါ။ Arithmetic operator (+, −, *, /) တွေက သင်္ချာတွက်ချက်ပေးပြီး comparison operator (==, &gt;, &lt;) တွေက တန်ဖိုးတွေကို နှိုင်းယှဉ်ပေးပါတယ်။ logical operator (AND, OR, NOT) တွေကတော့ condition တွေကို ပေါင်းစပ်ပေးပါတယ်။</p>
+    <div class="example">result = <span class="val">10</span> + <span class="val">5</span> * <span class="val">2</span>;</div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Operator Demo</span><span class="lang-mm">▶ Operator စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Click an operator to see the result.</p>
+      <p class="lang-mm">Operator တစ်ခုကို နှိပ်ပြီး ရလဒ်ကို ကြည့်ပါ။</p>
+      <div class="row">
+        <button class="chip-btn" onclick="runOp('+')">10 + 5</button>
+        <button class="chip-btn" onclick="runOp('-')">10 - 5</button>
+        <button class="chip-btn" onclick="runOp('*')">10 * 5</button>
+        <button class="chip-btn" onclick="runOp('/')">10 / 5</button>
+        <button class="chip-btn" onclick="runOp('>')">10 &gt; 5</button>
+      </div>
+      <div class="out" id="opOut"><span class="lang-en">Click an operator…</span><span class="lang-mm">Operator တစ်ခုကို နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 4. Input / Output -->
+  <div class="card">
+    <h2><span class="num">4</span>
+      <span class="lang-en">Input / Output</span><span class="lang-mm">Input / Output (ထည့်သွင်း/ထုတ်ပြန်)</span>
+    </h2>
+    <p class="lang-en">Input is data received by a program (from a user, file, or sensor). Output is data sent out (to a screen, file, or printer). These are the two main ways a program communicates with the outside world.</p>
+    <p class="lang-mm">Input ဆိုတာ program က လက်ခံရရှိတဲ့ ဒေတာပါ (user, file, sensor စသည်တို့ထံမှ)။ Output ဆိုတာ program က ပြင်ပကို ထုတ်ပေးတဲ့ ဒေတာပါ (screen, file, printer စသည်တို့သို့)။ ဒါတွေက program နဲ့ ပြင်ပကမ္ဘာ ဆက်သွယ်တဲ့ အဓိကနည်းလမ်း နှစ်ခုဖြစ်ပါတယ်။</p>
+    <div class="example"><span class="kw">input</span>("Name: ") → <span class="kw">print</span>(name)</div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ I/O Demo</span><span class="lang-mm">▶ I/O စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Type something and press Send to see output.</p>
+      <p class="lang-mm">စာတစ်ခုရိုက်ပြီး Send ကိုနှိပ်ပါ၊ output ကို ကြည့်ပါ။</p>
+      <div class="row">
+        <input id="ioInput" type="text" placeholder="Type here…" style="flex:1;min-width:120px;background:#101827;border:1px solid rgba(20,184,166,0.4);border-radius:8px;padding:8px 12px;color:#ffffff;font-weight:700;font-family:Consolas,monospace;font-size:0.8rem;outline:none;">
+        <button class="chip-btn primary" onclick="runIO()">Send ▶</button>
+      </div>
+      <div class="out" id="ioOut"><span class="lang-en">Output will appear here…</span><span class="lang-mm">Output ဒီမှာ ပေါ်လာပါမယ်…</span></div>
+    </div>
+  </div>
+
+  <!-- 5. If-Else -->
+  <div class="card">
+    <h2><span class="num">5</span>
+      <span class="lang-en">If-Else</span><span class="lang-mm">If-Else (အခြေအနေအလိုက် ဆုံးဖြတ်ခြင်း)</span>
+    </h2>
+    <p class="lang-en">An if-else statement makes a decision based on a condition. If the condition is true, one block of code runs; if false, another block runs. This is how programs choose between different paths.</p>
+    <p class="lang-mm">If-Else statement က condition တစ်ခုအပေါ် မူတည်ပြီး ဆုံးဖြတ်ချက်ချပါတယ်။ Condition မှန်ရင် code block တစ်ခု run ပြီး မှားရင် အခြား block တစ်ခု run ပါတယ်။ ဒါက program တွေ လမ်းကြောင်းအမျိုးမျိုးကြား ရွေးချယ်တဲ့ နည်းလမ်းဖြစ်ပါတယ်။</p>
+    <div class="example"><span class="kw">if</span> (x &gt; 0) { <span class="kw">print</span>("positive"); } <span class="kw">else</span> { <span class="kw">print</span>("not positive"); }</div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ If-Else Demo</span><span class="lang-mm">▶ If-Else စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Pick a score and watch the decision flow.</p>
+      <p class="lang-mm">အမှတ်တစ်ခုရွေးပြီး ဆုံးဖြတ်ချက်စီးဆင်းပုံကို ကြည့်ပါ။</p>
+      <div class="row">
+        <button class="chip-btn primary" onclick="runIf(75)">score = 75</button>
+        <button class="chip-btn primary" onclick="runIf(45)">score = 45</button>
+        <button class="chip-btn primary" onclick="runIf(90)">score = 90</button>
+      </div>
+      <div class="if-flow" style="margin-top:14px">
+        <div class="if-node" id="ifCond">if (score &gt;= 50)</div>
+        <div class="if-arrow"></div>
+        <div class="if-branch">
+          <div class="col"><div class="if-label"><span class="lang-en">True</span><span class="lang-mm">မှန်ရင်</span></div><div class="if-node" id="ifTrue">print("Pass")</div></div>
+          <div class="col"><div class="if-label"><span class="lang-en">False</span><span class="lang-mm">မှားရင်</span></div><div class="if-node" id="ifFalse">print("Fail")</div></div>
+        </div>
+      </div>
+      <div class="out" id="ifOut"><span class="lang-en">Pick a score…</span><span class="lang-mm">အမှတ်တစ်ခုကို နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 6. Switch-Case -->
+  <div class="card">
+    <h2><span class="num">6</span>
+      <span class="lang-en">Switch-Case</span><span class="lang-mm">Switch-Case (ရွေးချယ်မှုများခွဲခြားခြင်း)</span>
+    </h2>
+    <p class="lang-en">A switch statement compares one value against multiple possible cases and runs the matching block. It is a clean alternative to long if-else chains when checking a single variable against many values.</p>
+    <p class="lang-mm">Switch statement က တန်ဖိုးတစ်ခုကို case အမျိုးမျိုးနဲ့ နှိုင်းယှဉ်ပြီး ကိုက်ညီတဲ့ block ကို run ပါတယ်။ Variable တစ်ခုကို တန်ဖိုးများစွာနဲ့ စစ်ဆေးတဲ့အခါ if-else ရှည်ကြီးတွေထက် ပိုရှင်းလင်းတဲ့ နည်းလမ်းဖြစ်ပါတယ်။</p>
+    <div class="example"><span class="kw">switch</span>(day) { <span class="kw">case</span> <span class="val">1</span>: Monday; <span class="kw">break</span>; ... }</div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Switch Demo</span><span class="lang-mm">▶ Switch စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Pick a day number and see which case matches.</p>
+      <p class="lang-mm">ရက်သတ္တပတ် နံပါတ်တစ်ခုရွေးပြီး ဘယ် case ကိုက်ညီလဲ ကြည့်ပါ။</p>
+      <div class="row">
+        <button class="chip-btn" onclick="runSwitch(1)">1</button>
+        <button class="chip-btn" onclick="runSwitch(2)">2</button>
+        <button class="chip-btn" onclick="runSwitch(3)">3</button>
+        <button class="chip-btn" onclick="runSwitch(7)">7</button>
+      </div>
+      <div class="out" id="switchOut"><span class="lang-en">Pick a number…</span><span class="lang-mm">နံပါတ်တစ်ခုကို နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 7. Loop -->
+  <div class="card">
+    <h2><span class="num">7</span>
+      <span class="lang-en">Loop</span><span class="lang-mm">Loop (ထပ်ခါထပ်ခါ လုပ်ခြင်း)</span>
+    </h2>
+    <p class="lang-en">A loop repeats a block of code multiple times. A <em>for</em> loop runs a known number of times, while a <em>while</em> loop runs until a condition becomes false. Loops save you from writing the same code repeatedly.</p>
+    <p class="lang-mm">Loop က code block တစ်ခုကို အကြိမ်ကြိမ် ထပ်လုပ်ပေးပါတယ်။ <em>for</em> loop က သတ်မှတ်ထားတဲ့ အကြိမ်ရေအတိုင်း run ပြီး <em>while</em> loop ကတော့ condition မှားသွားတဲ့အထိ run ပါတယ်။ Loop တွေက ထပ်တူ code တွေကို ထပ်ရေးနေရတာကို သက်သာစေပါတယ်။</p>
+    <div class="example"><span class="kw">for</span> (i = 0; i &lt; 5; i++) { <span class="kw">print</span>(i); }</div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Loop Demo</span><span class="lang-mm">▶ Loop စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Watch the ball move across the track 3 times.</p>
+      <p class="lang-mm">ဘောလုံးက လမ်းကြောင်းပေါ်မှာ ၃ ကြိမ် ရွေ့နေတာကို ကြည့်ပါ။</p>
+      <div class="loop-track"><div class="loop-ball" id="loopBall"></div></div>
+      <div class="row">
+        <button class="chip-btn primary" onclick="runLoop()">▶ Run Loop</button>
+      </div>
+      <div class="out" id="loopOut"><span class="lang-en">Click Run Loop…</span><span class="lang-mm">Run Loop ကို နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 8. Array -->
+  <div class="card">
+    <h2><span class="num">8</span>
+      <span class="lang-en">Array</span><span class="lang-mm">Array (တန်ဖိုးများစုစည်းခြင်း)</span>
+    </h2>
+    <p class="lang-en">An array stores multiple values of the same type in a single ordered collection. Each value is accessed by its index (position), usually starting from 0. Arrays are the simplest way to group related data.</p>
+    <p class="lang-mm">Array က အမျိုးအစားတူ တန်ဖိုးများစွာကို စနစ်တကျ စုစည်းသိမ်းဆည်းပေးပါတယ်။ တန်ဖိုးတစ်ခုစီကို index (နေရာ) နဲ့ ထုတ်ယူပြီး များသောအားဖြင့် 0 ကနေ စတင်ပါတယ်။ Array က ဆက်စပ်နေတဲ့ ဒေတာတွေကို စုစည်းဖို့ အရိုးရှင်းဆုံးနည်းလမ်းဖြစ်ပါတယ်။</p>
+    <div class="example">nums = [<span class="val">10</span>, <span class="val">20</span>, <span class="val">30</span>, <span class="val">40</span>];</div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Array Demo</span><span class="lang-mm">▶ Array စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Click "Loop" to highlight each element by index.</p>
+      <p class="lang-mm">"Loop" ကိုနှိပ်ပြီး element တစ်ခုစီကို index နဲ့ ထုတ်ကြည့်ပါ။</p>
+      <div class="arr" id="arrBox"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="chip-btn primary" onclick="runArray()">▶ Loop</button>
+        <button class="chip-btn" onclick="resetArray()">↺ Reset</button>
+      </div>
+      <div class="out" id="arrOut"><span class="lang-en">Click Loop…</span><span class="lang-mm">Loop ကို နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 9. Function -->
+  <div class="card">
+    <h2><span class="num">9</span>
+      <span class="lang-en">Function</span><span class="lang-mm">Function (လုပ်ဆောင်ချက်)</span>
+    </h2>
+    <p class="lang-en">A function is a reusable block of code that performs a specific task. You give it inputs (parameters), it runs its logic, and it may return a result. Functions make code cleaner, shorter, and easier to maintain.</p>
+    <p class="lang-mm">Function ဆိုတာ သတ်မှတ်ထားတဲ့ အလုပ်တစ်ခုကို လုပ်ဆောင်ပေးတဲ့ ပြန်လည်အသုံးချနိုင်တဲ့ code block တစ်ခုပါ။ Input (parameter) တွေပေးလိုက်ရင် သူ့ရဲ့ logic ကို run ပြီး ရလဒ်တစ်ခု ပြန်ပေးနိုင်ပါတယ်။ Function တွေက code ကို ပိုရှင်းလင်း၊ ပိုတို၊ ထိန်းသိမ်းရပိုလွယ်စေပါတယ်။</p>
+    <div class="example"><span class="kw">function</span> add(a, b) { <span class="kw">return</span> a + b; }</div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Function Demo</span><span class="lang-mm">▶ Function စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Click to see input → function → output flow.</p>
+      <p class="lang-mm">input → function → output စီးဆင်းပုံကို ကြည့်ပါ။</p>
+      <div class="func-flow">
+        <div class="func-box" id="fnIn">a=3, b=4</div>
+        <div class="func-arrow">→</div>
+        <div class="func-box" id="fnFunc">add()</div>
+        <div class="func-arrow">→</div>
+        <div class="func-box" id="fnOut">?</div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="chip-btn primary" onclick="runFunc()">▶ Run add(3,4)</button>
+      </div>
+      <div class="out" id="funcOut"><span class="lang-en">Click Run…</span><span class="lang-mm">Run ကို နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 10. Class & Object -->
+  <div class="card">
+    <h2><span class="num">10</span>
+      <span class="lang-en">Class &amp; Object</span><span class="lang-mm">Class &amp; Object (ပုံစံခွက် နှင့် အရာဝတ္ထု)</span>
+    </h2>
+    <p class="lang-en">A class is a blueprint that defines properties and methods. An object is a real instance created from that class. For example, "Car" is a class, while your own car is an object with its own color and speed.</p>
+    <p class="lang-mm">Class ဆိုတာ properties နဲ့ methods တွေကို သတ်မှတ်ထားတဲ့ ပုံစံခွက်တစ်ခုပါ။ Object ဆိုတာ အဲဒီ class ကနေ ဖန်တီးထားတဲ့ အရာဝတ္ထုတစ်ခုပါ။ ဥပမာ "Car" က class ဖြစ်ပြီး သင့်ကိုယ်ပိုင်ကားက အရောင်၊ အမြန်နှုန်း စတဲ့ ကိုယ်ပိုင်ဂုဏ်သတ္တိတွေရှိတဲ့ object တစ်ခုဖြစ်ပါတယ်။</p>
+    <div class="example"><span class="kw">class</span> Car { } → myCar = <span class="kw">new</span> Car();</div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ OOP Demo</span><span class="lang-mm">▶ OOP စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Click to create objects from the class.</p>
+      <p class="lang-mm">Class ကနေ object တွေ ဖန်တီးကြည့်ပါ။</p>
+      <div class="oop-class-box">class Car { color; speed; }</div>
+      <div class="row" style="margin-top:10px">
+        <button class="chip-btn primary" onclick="createObject('red',120)">new Car("red",120)</button>
+        <button class="chip-btn primary" onclick="createObject('blue',90)">new Car("blue",90)</button>
+      </div>
+      <div id="objOut"></div>
+      <div class="out" id="oopOut"><span class="lang-en">Click to create an object…</span><span class="lang-mm">Object ဖန်တီးရန် နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 11. Inheritance -->
+  <div class="card">
+    <h2><span class="num">11</span>
+      <span class="lang-en">Inheritance</span><span class="lang-mm">Inheritance (အမွေဆက်ခံခြင်း)</span>
+    </h2>
+    <p class="lang-en">Inheritance lets a child class reuse the properties and methods of a parent class. The child can also add new features or override existing ones. This reduces duplication and models real-world "is-a" relationships.</p>
+    <p class="lang-mm">Inheritance က child class တစ်ခုကို parent class ရဲ့ properties နဲ့ methods တွေကို ပြန်လည်အသုံးချခွင့်ပြုပါတယ်။ Child က ဂုဏ်သတ္တိအသစ်တွေ ထပ်ထည့်နိုင်သလို ရှိပြီးသားတွေကိုလည်း override လုပ်နိုင်ပါတယ်။ ဒါက ထပ်နေတဲ့ code တွေကို လျှော့ချပြီး လက်တွေ့ကမ္ဘာရဲ့ "is-a" ဆက်နွယ်မှုကို ပုံဖော်ပေးပါတယ်။</p>
+    <div class="example"><span class="kw">class</span> Dog <span class="kw">extends</span> Animal { ... }</div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Inheritance Demo</span><span class="lang-mm">▶ Inheritance စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Click to see what Dog inherits from Animal.</p>
+      <p class="lang-mm">Dog က Animal ထံမှ ဘာတွေအမွေဆက်ခံလဲ ကြည့်ပါ။</p>
+      <div class="row">
+        <button class="chip-btn primary" onclick="runInherit()">▶ Show Inheritance</button>
+      </div>
+      <div class="out" id="inhOut"><span class="lang-en">Click to run…</span><span class="lang-mm">Run ရန် နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 12. Encapsulation -->
+  <div class="card">
+    <h2><span class="num">12</span>
+      <span class="lang-en">Encapsulation</span><span class="lang-mm">Encapsulation (ဖုံးကွယ်ထိန်းသိမ်းခြင်း)</span>
+    </h2>
+    <p class="lang-en">Encapsulation hides the internal details of an object and exposes only what is necessary. Data is kept private and accessed through public methods, protecting it from accidental changes and keeping code organized.</p>
+    <p class="lang-mm">Encapsulation က object တစ်ခုရဲ့ အတွင်းပိုင်းအသေးစိတ်ကို ဖုံးကွယ်ထားပြီး လိုအပ်တာကိုသာ ပြင်ပကို ဖော်ထုတ်ပြပါတယ်။ ဒေတာကို private ထားပြီး public method တွေကတစ်ဆင့်သာ ဝင်ရောက်ခွင့်ပြုသဖြင့် မတော်တဆ ပြောင်းလဲခြင်းမှ ကာကွယ်ပေးပြီး code ကို စနစ်တကျ ဖြစ်စေပါတယ်။</p>
+    <div class="example"><span class="kw">private</span> balance; <span class="kw">public</span> getBalance() { ... }</div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Encapsulation Demo</span><span class="lang-mm">▶ Encapsulation စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Try to access private data directly — it's blocked!</p>
+      <p class="lang-mm">Private data ကို တိုက်ရိုက်ဝင်ကြည့်ပါ — ပိတ်ထားတာကို တွေ့ရပါမယ်။</p>
+      <div class="row">
+        <button class="chip-btn" onclick="tryPrivate()">account.balance</button>
+        <button class="chip-btn primary" onclick="useGetter()">account.getBalance()</button>
+      </div>
+      <div class="out" id="encOut"><span class="lang-en">Try accessing the data…</span><span class="lang-mm">ဒေတာကို ဝင်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 13. Polymorphism -->
+  <div class="card">
+    <h2><span class="num">13</span>
+      <span class="lang-en">Polymorphism</span><span class="lang-mm">Polymorphism (ပုံစံမျိုးစုံဖြင့် ပြုမူခြင်း)</span>
+    </h2>
+    <p class="lang-en">Polymorphism means "many forms" — the same method name can behave differently depending on the object that calls it. For example, a <em>draw()</em> method might draw a circle for a Circle object and a square for a Square object.</p>
+    <p class="lang-mm">Polymorphism ဆိုတာ "ပုံစံမျိုးစုံ" ဟု အဓိပ္ပာယ်ရပြီး method နာမည်တူတစ်ခုတည်းက ခေါ်သူ object အပေါ်မူတည်ပြီး မတူညီစွာ ပြုမူနိုင်ပါတယ်။ ဥပမာ <em>draw()</em> method က Circle object အတွက် စက်ဝိုင်းဆွဲပြီး Square object အတွက် စတုရန်းဆွဲပေးနိုင်ပါတယ်။</p>
+    <div class="example">shape.draw() <span class="kw">// circle or square</span></div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Polymorphism Demo</span><span class="lang-mm">▶ Polymorphism စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Same method name, different behavior.</p>
+      <p class="lang-mm">Method နာမည်တူ၊ ပြုမူပုံ မတူ။</p>
+      <div class="row">
+        <button class="chip-btn primary" onclick="runPoly('circle')">Circle.draw()</button>
+        <button class="chip-btn primary" onclick="runPoly('square')">Square.draw()</button>
+      </div>
+      <div class="out" id="polyOut"><span class="lang-en">Click a shape…</span><span class="lang-mm">ပုံသဏ္ဌာန်တစ်ခုကို နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 14. Recursion -->
+  <div class="card">
+    <h2><span class="num">14</span>
+      <span class="lang-en">Recursion</span><span class="lang-mm">Recursion (ကိုယ်တိုင် ပြန်လည်ခေါ်ခြင်း)</span>
+    </h2>
+    <p class="lang-en">Recursion is when a function calls itself to solve a smaller version of the same problem. Every recursive function needs a base case to stop the calls. It is often used for tasks like tree traversal and factorials.</p>
+    <p class="lang-mm">Recursion ဆိုတာ function တစ်ခုက ပြဿနာရဲ့ ပိုငယ်တဲ့ဗားရှင်းကို ဖြေရှင်းဖို့ သူ့ကိုယ်သူ ပြန်ခေါ်တာပါ။ Recursive function တိုင်းမှာ ခေါ်တာရပ်ဖို့ base case တစ်ခု လိုပါတယ်။ Tree ဖြတ်သန်းခြင်း၊ factorial တွက်ချက်ခြင်းစတဲ့ လုပ်ငန်းတွေမှာ အသုံးများပါတယ်။</p>
+    <div class="example"><span class="kw">function</span> fact(n) { <span class="kw">if</span> (n==0) <span class="kw">return</span> 1; <span class="kw">return</span> n * fact(n-1); }</div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Recursion Demo</span><span class="lang-mm">▶ Recursion စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Watch fact(4) call itself down to the base case.</p>
+      <p class="lang-mm">fact(4) က base case အထိ သူ့ကိုယ်သူ ခေါ်သွားတာကို ကြည့်ပါ။</p>
+      <div class="row">
+        <button class="chip-btn primary" onclick="runRecursion()">▶ Run fact(4)</button>
+      </div>
+      <div class="rec-stack" id="recStack"></div>
+      <div class="out" id="recOut"><span class="lang-en">Click Run…</span><span class="lang-mm">Run ကို နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 15. Algorithm -->
+  <div class="card">
+    <h2><span class="num">15</span>
+      <span class="lang-en">Algorithm</span><span class="lang-mm">Algorithm (အဆင့်ဆင့်နည်းလမ်း)</span>
+    </h2>
+    <p class="lang-en">An algorithm is a step-by-step procedure for solving a problem. It takes an input, follows a finite set of clear steps, and produces an output. Good algorithms are correct, efficient, and easy to understand.</p>
+    <p class="lang-mm">Algorithm ဆိုတာ ပြဿနာတစ်ခုကို ဖြေရှင်းဖို့ အဆင့်ဆင့် လုပ်ဆောင်ရမယ့် နည်းလမ်းပါ။ Input တစ်ခုကို ယူပြီး ရှင်းလင်းတဲ့ အဆင့်အကန့်အသတ်အတိုင်း လုပ်ဆောင်ကာ output တစ်ခု ထုတ်ပေးပါတယ်။ ကောင်းမွန်တဲ့ algorithm တွေက မှန်ကန်၊ ထိရောက်၊ နားလည်ရလွယ်ကူပါတယ်။</p>
+    <div class="example">1. Start → 2. Read input → 3. Process → 4. Output → 5. End</div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Algorithm Demo</span><span class="lang-mm">▶ Algorithm စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Watch the steps execute one by one.</p>
+      <p class="lang-mm">အဆင့်တစ်ဆင့်ချင်း လုပ်ဆောင်သွားတာကို ကြည့်ပါ။</p>
+      <div class="algo-steps" id="algoSteps">
+        <div class="algo-step">1</div><span class="algo-arrow">→</span>
+        <div class="algo-step">2</div><span class="algo-arrow">→</span>
+        <div class="algo-step">3</div><span class="algo-arrow">→</span>
+        <div class="algo-step">4</div><span class="algo-arrow">→</span>
+        <div class="algo-step">5</div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="chip-btn primary" onclick="runAlgo()">▶ Run Algorithm</button>
+      </div>
+      <div class="out" id="algoOut"><span class="lang-en">Click Run…</span><span class="lang-mm">Run ကို နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 16. Exception Handling -->
+  <div class="card">
+    <h2><span class="num">16</span>
+      <span class="lang-en">Exception Handling</span><span class="lang-mm">Exception Handling (အမှားကိုင်တွယ်ခြင်း)</span>
+    </h2>
+    <p class="lang-en">Exception handling lets a program respond to errors gracefully instead of crashing. Code that might fail is placed in a <em>try</em> block, and if an error occurs, a <em>catch</em> block handles it safely.</p>
+    <p class="lang-mm">Exception handling က program ကို crash မဖြစ်ဘဲ အမှားတွေကို ကောင်းမွန်စွာ တုံ့ပြန်နိုင်စေပါတယ်။ ကျရှုံးနိုင်တဲ့ code ကို <em>try</em> block ထဲမှာ ထားပြီး အမှားဖြစ်လာရင် <em>catch</em> block က လုံခြုံစွာ ကိုင်တွယ်ပေးပါတယ်။</p>
+    <div class="example"><span class="kw">try</span> { risky(); } <span class="kw">catch</span> (e) { <span class="kw">print</span>(e.message); }</div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Exception Demo</span><span class="lang-mm">▶ Exception စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Click to simulate an error and see catch handle it.</p>
+      <p class="lang-mm">အမှားတစ်ခု ဖန်တီးပြီး catch က ဘယ်လိုကိုင်တွယ်လဲ ကြည့်ပါ။</p>
+      <div class="exc-flow">
+        <span class="exc-node try" id="excTry">try { divide(10,0) }</span>
+        <span class="exc-arrow">→</span>
+        <span class="exc-node catch" id="excCatch">catch (e) { }</span>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="chip-btn primary" onclick="runException()">▶ Trigger Error</button>
+      </div>
+      <div class="out" id="excOut"><span class="lang-en">Click to trigger…</span><span class="lang-mm">Trigger လုပ်ရန် နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 17. Debugging -->
+  <div class="card">
+    <h2><span class="num">17</span>
+      <span class="lang-en">Debugging</span><span class="lang-mm">Debugging (အမှားရှာဖွေခြင်း)</span>
+    </h2>
+    <p class="lang-en">Debugging is the process of finding and fixing errors in a program. Errors can be syntax errors (typos), runtime errors (crashes while running), or logic errors (wrong results). Tools like breakpoints and logs help trace them.</p>
+    <p class="lang-mm">Debugging ဆိုတာ program ထဲက အမှားတွေကို ရှာဖွေပြုပြင်တဲ့ လုပ်ငန်းစဉ်ပါ။ အမှားတွေက syntax error (စာလုံးမှား), runtime error (လည်ပတ်စဉ် crash), logic error (ရလဒ်မှား) ဆိုပြီး သုံးမျိုးရှိပါတယ်။ Breakpoint နဲ့ log စတဲ့ ကိရိယာတွေက အမှားကို ခြေရာခံဖို့ ကူညီပါတယ်။</p>
+    <div class="example">console.log(x); <span class="kw">// inspect value</span></div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Debug Demo</span><span class="lang-mm">▶ Debug စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Click to hunt for the bug.</p>
+      <p class="lang-mm">Bug ကို ရှာဖွေဖို့ နှိပ်ကြည့်ပါ။</p>
+      <div class="bug-track"><div class="bug" id="bug">🐛</div></div>
+      <div class="row" style="margin-top:10px">
+        <button class="chip-btn primary" onclick="runDebug()">🔍 Find Bug</button>
+      </div>
+      <div class="out" id="dbgOut"><span class="lang-en">Click to start hunting…</span><span class="lang-mm">ရှာဖွေရန် နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 18. Comment -->
+  <div class="card">
+    <h2><span class="num">18</span>
+      <span class="lang-en">Comment</span><span class="lang-mm">Comment (မှတ်ချက်)</span>
+    </h2>
+    <p class="lang-en">A comment is a note written in the code for humans, ignored by the computer. Comments explain why code does something, making it easier for others (and your future self) to understand and maintain.</p>
+    <p class="lang-mm">Comment ဆိုတာ code ထဲမှာ လူတွေအတွက် ရေးထားတဲ့ မှတ်ချက်ဖြစ်ပြီး ကွန်ပျူတာက လျစ်လျူရှုထားပါတယ်။ Comment တွေက code က ဘာကြောင့် ဒီလိုလုပ်တယ်ဆိုတာ ရှင်းပြပေးသဖြင့် အခြားသူများ (နဲ့ အနာဂတ်ကိုယ်တိုင်) နားလည်ရ၊ ထိန်းသိမ်းရ ပိုလွယ်ကူစေပါတယ်။</p>
+    <div class="example"><span class="kw">// calculate total price</span></div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Comment Demo</span><span class="lang-mm">▶ Comment စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Toggle the comment to see it's ignored by the computer.</p>
+      <p class="lang-mm">Comment ကို toggle လုပ်ကြည့်ပါ — ကွန်ပျူတာက လျစ်လူရှုထားတာကို တွေ့ရပါမယ်။</p>
+      <div class="row">
+        <button class="chip-btn primary" onclick="toggleComment()">Toggle Comment</button>
+      </div>
+      <div class="out" id="cmtOut"><span class="lang-en">Click Toggle…</span><span class="lang-mm">Toggle ကို နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 19. File Handling -->
+  <div class="card">
+    <h2><span class="num">19</span>
+      <span class="lang-en">File Handling</span><span class="lang-mm">File Handling (ဖိုင်ကိုင်တွယ်ခြင်း)</span>
+    </h2>
+    <p class="lang-en">File handling allows a program to read data from files and write data to files. This is how programs save results permanently, load configuration, or process large amounts of data stored on disk.</p>
+    <p class="lang-mm">File handling က program တွေကို ဖိုင်များမှ ဒေတာဖတ်ခြင်းနဲ့ ဖိုင်များထဲသို့ ဒေတာရေးခြင်းကို ခွင့်ပြုပါတယ်။ ဒါက program တွေက ရလဒ်တွေကို အမြဲသိမ်းဆည်းခြင်း၊ configuration ဖတ်ခြင်း၊ disk ပေါ်မှာ သိမ်းထားတဲ့ ဒေတာအမြောက်အမြားကို လုပ်ဆောင်ခြင်းတို့ လုပ်နိုင်တဲ့ နည်းလမ်းဖြစ်ပါတယ်။</p>
+    <div class="example">file = <span class="kw">open</span>("data.txt"); file.<span class="kw">read</span>();</div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ File Demo</span><span class="lang-mm">▶ File စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Simulate writing then reading a file.</p>
+      <p class="lang-mm">ဖိုင်ရေးပြီး ပြန်ဖတ်တာကို ပုံဖော်ကြည့်ပါ။</p>
+      <div class="row">
+        <button class="chip-btn primary" onclick="runFileWrite()">✎ Write</button>
+        <button class="chip-btn primary" onclick="runFileRead()">📖 Read</button>
+      </div>
+      <div class="out" id="fileOut"><span class="lang-en">Click Write or Read…</span><span class="lang-mm">Write သို့မဟုတ် Read ကို နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+  <!-- 20. Syntax -->
+  <div class="card">
+    <h2><span class="num">20</span>
+      <span class="lang-en">Syntax</span><span class="lang-mm">Syntax (ရေးသားပုံစံ)</span>
+    </h2>
+    <p class="lang-en">Syntax is the set of rules that defines how code must be written in a language. Every programming language has its own syntax — like grammar in human language. Breaking the rules causes a syntax error.</p>
+    <p class="lang-mm">Syntax ဆိုတာ ဘာသာစကားတစ်ခုမှာ code ကို ဘယ်လိုရေးရမယ်ဆိုတာ သတ်မှတ်ထားတဲ့ စည်းမျဉ်းအစုအဝေးပါ။ Programming ဘာသာစကားတိုင်းမှာ ကိုယ်ပိုင် syntax ရှိပြီး လူသားဘာသာစကားရဲ့ သဒ္ဒါနဲ့ တူပါတယ်။ စည်းမျဉ်းချိုးဖောက်ရင် syntax error ဖြစ်ပါတယ်။</p>
+    <div class="example">if (x &gt; 0) { ... } <span class="kw">// correct</span></div>
+    <div class="demo">
+      <h4><span class="lang-en">▶ Syntax Demo</span><span class="lang-mm">▶ Syntax စမ်းကြည့်ပါ</span></h4>
+      <p class="lang-en">Click to see correct vs broken syntax.</p>
+      <p class="lang-mm">မှန်ကန်တဲ့ syntax နဲ့ မှားနေတဲ့ syntax ကို နှိုင်းယှဉ်ကြည့်ပါ။</p>
+      <div class="row">
+        <button class="chip-btn primary" onclick="runSyntax(true)">✓ Correct</button>
+        <button class="chip-btn" onclick="runSyntax(false)">✗ Broken</button>
+      </div>
+      <div class="out" id="synOut"><span class="lang-en">Click a button…</span><span class="lang-mm">Button တစ်ခုကို နှိပ်ကြည့်ပါ…</span></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span class="lang-en">Programming Concepts · Built with HTML, CSS 3D transforms &amp; vanilla JS</span>
+  <span class="lang-mm">ပရိုဂရမ်မင်း အခြေခံအယူအဆများ · HTML, CSS 3D နှင့် vanilla JS ဖြင့် တည်ဆောက်ထားသည်</span>
+</footer>
+
+</div>
+
+<script>
+/* ===== Language Switch ===== */
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-mm').classList.toggle('active', lang === 'mm');
+  document.documentElement.lang = lang === 'mm' ? 'my' : 'en';
+}
+
+/* ===== Helper ===== */
+function flash(el) {
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
+}
+
+/* ===== 1. Variable ===== */
+function setVar(key, val) {
+  const el = key === 'name' ? document.getElementById('vName') : document.getElementById('vScore');
+  el.textContent = val;
+  flash(el);
+  document.getElementById('varOut').textContent =
+    `> ${key} = ${typeof val === 'string' ? '"' + val + '"' : val}`;
+}
+
+/* ===== 2. Data Type ===== */
+function showType(val) {
+  let type, desc;
+  if (val === '42') { type = 'int'; desc = 'whole number'; }
+  else if (val === '3.14') { type = 'float'; desc = 'decimal number'; }
+  else if (val === '"Hello"') { type = 'string'; desc = 'text'; }
+  else { type = 'bool'; desc = 'true / false'; }
+  document.getElementById('typeOut').textContent = `> ${val}  →  ${type}  (${desc})`;
+}
+
+/* ===== 3. Operator ===== */
+function runOp(op) {
+  const a = 10, b = 5;
+  let res;
+  if (op === '+') res = a + b;
+  else if (op === '-') res = a - b;
+  else if (op === '*') res = a * b;
+  else if (op === '/') res = a / b;
+  else res = a > b;
+  document.getElementById('opOut').textContent = `> ${a} ${op} ${b}  =  ${res}`;
+}
+
+/* ===== 4. Input / Output ===== */
+function runIO() {
+  const v = document.getElementById('ioInput').value || '(empty)';
+  document.getElementById('ioOut').textContent = `> input: "${v}"  →  output: Hello, ${v}!`;
+}
+
+/* ===== 5. If-Else ===== */
+function runIf(score) {
+  const cond = document.getElementById('ifCond');
+  const t = document.getElementById('ifTrue');
+  const f = document.getElementById('ifFalse');
+  cond.classList.add('active');
+  setTimeout(() => {
+    if (score >= 50) {
+      t.classList.add('active');
+      document.getElementById('ifOut').textContent = `> score = ${score} → true → print("Pass")`;
+    } else {
+      f.classList.add('active');
+      document.getElementById('ifOut').textContent = `> score = ${score} → false → print("Fail")`;
+    }
+    setTimeout(() => {
+      cond.classList.remove('active');
+      t.classList.remove('active');
+      f.classList.remove('active');
+    }, 1800);
+  }, 400);
+}
+
+/* ===== 6. Switch ===== */
+function runSwitch(n) {
+  const days = { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 7: 'Sunday' };
+  const d = days[n] || 'unknown';
+  document.getElementById('switchOut').textContent =
+    `> switch(${n}) → case ${n}: "${d}" → break;`;
+}
+
+/* ===== 7. Loop ===== */
+function runLoop() {
+  const ball = document.getElementById('loopBall');
+  const out = document.getElementById('loopOut');
+  let i = 0;
+  out.textContent = '> loop start…';
+  function step() {
+    if (i >= 3) {
+      out.textContent = '> loop finished (i = 3, condition false)';
+      ball.style.left = '8px';
+      return;
+    }
+    ball.style.left = (i === 0 ? 8 : 8 + i * 100) + 'px';
+    out.textContent = `> iteration ${i + 1}: i = ${i} → print(${i})`;
+    i++;
+    setTimeout(step, 700);
+  }
+  step();
+}
+
+/* ===== 8. Array ===== */
+const arrVals = [10, 20, 30, 40];
+function initArray() {
+  const box = document.getElementById('arrBox');
+  box.innerHTML = arrVals.map((v, i) =>
+    `<div class="arr-cell"><span class="idx">[${i}]</span><span class="val">${v}</span></div>`
+  ).join('');
+}
+function runArray() {
+  const cells = document.querySelectorAll('#arrBox .arr-cell');
+  const out = document.getElementById('arrOut');
+  cells.forEach(c => c.classList.remove('active'));
+  let i = 0;
+  out.textContent = '> looping array…';
+  function step() {
+    if (i >= cells.length) {
+      out.textContent = '> done. Total length: ' + cells.length;
+      return;
+    }
+    cells[i].classList.add('active');
+    out.textContent = `> arr[${i}] = ${arrVals[i]}`;
+    setTimeout(() => cells[i].classList.remove('active'), 600);
+    i++;
+    setTimeout(step, 750);
+  }
+  step();
+}
+function resetArray() {
+  initArray();
+  document.getElementById('arrOut').textContent = '> array reset';
+}
+
+/* ===== 9. Function ===== */
+function runFunc() {
+  const inp = document.getElementById('fnIn');
+  const fn = document.getElementById('fnFunc');
+  const out = document.getElementById('fnOut');
+  const res = document.getElementById('funcOut');
+  inp.classList.add('active');
+  res.textContent = '> passing a=3, b=4 to add()…';
+  setTimeout(() => {
+    inp.classList.remove('active');
+    fn.classList.add('active');
+    res.textContent = '> inside add(): return 3 + 4';
+    setTimeout(() => {
+      fn.classList.remove('active');
+      out.classList.add('active');
+      out.textContent = '7';
+      res.textContent = '> result: 7';
+    }, 700);
+  }, 600);
+}
+
+/* ===== 10. Class & Object ===== */
+function createObject(color, speed) {
+  const html = `<div class="oop-object">myCar → color: "${color}", speed: ${speed}</div>`;
+  document.getElementById('objOut').innerHTML = html;
+  document.getElementById('oopOut').textContent =
+    `> new Car("${color}", ${speed}) → object created`;
+}
+
+/* ===== 11. Inheritance ===== */
+function runInherit() {
+  document.getElementById('inhOut').innerHTML =
+    `> Dog extends Animal<br>> inherits: eat(), sleep(), name<br>> adds: bark()`;
+}
+
+/* ===== 12. Encapsulation ===== */
+function tryPrivate() {
+  document.getElementById('encOut').textContent =
+    '> ✗ Error: balance is private — cannot access directly';
+}
+function useGetter() {
+  document.getElementById('encOut').textContent =
+    '> ✓ account.getBalance() → 1500 (safe access via method)';
+}
+
+/* ===== 13. Polymorphism ===== */
+function runPoly(shape) {
+  const msg = shape === 'circle'
+    ? '> circle.draw() → draws a ⚪ circle'
+    : '> square.draw() → draws a ⬛ square';
+  document.getElementById('polyOut').textContent = msg;
+}
+
+/* ===== 14. Recursion ===== */
+function runRecursion() {
+  const stack = document.getElementById('recStack');
+  const out = document.getElementById('recOut');
+  stack.innerHTML = '';
+  out.textContent = '> calling fact(4)…';
+  const calls = ['fact(4)', 'fact(3)', 'fact(2)', 'fact(1)', 'fact(0) → base case → return 1'];
+  calls.forEach((c, i) => {
+    setTimeout(() => {
+      const div = document.createElement('div');
+      div.className = 'rec-item';
+      div.textContent = c;
+      stack.appendChild(div);
+      if (i === calls.length - 1) {
+        setTimeout(() => {
+          out.textContent = '> unwinding: 1*1=1 → 2*1=2 → 3*2=6 → 4*6=24';
+        }, 500);
+      }
+    }, i * 350);
+  });
+}
+
+/* ===== 15. Algorithm ===== */
+function runAlgo() {
+  const steps = document.querySelectorAll('#algoSteps .algo-step');
+  const out = document.getElementById('algoOut');
+  steps.forEach(s => s.classList.remove('active'));
+  const labels = ['Start', 'Read input', 'Process', 'Output', 'End'];
+  let i = 0;
+  function step() {
+    if (i >= steps.length) {
+      out.textContent = '> algorithm complete ✓';
+      return;
+    }
+    steps[i].classList.add('active');
+    out.textContent = `> step ${i + 1}: ${labels[i]}`;
+    setTimeout(() => steps[i].classList.remove('active'), 500);
+    i++;
+    setTimeout(step, 650);
+  }
+  step();
+}
+
+/* ===== 16. Exception ===== */
+function runException() {
+  const t = document.getElementById('excTry');
+  const c = document.getElementById('excCatch');
+  const out = document.getElementById('excOut');
+  t.classList.add('active');
+  out.textContent = '> inside try: divide(10, 0)…';
+  setTimeout(() => {
+    t.classList.remove('active');
+    c.classList.add('active');
+    out.textContent = '> ⚠ Error: divide by zero → caught safely → program continues';
+    setTimeout(() => c.classList.remove('active'), 2000);
+  }, 900);
+}
+
+/* ===== 17. Debugging ===== */
+function runDebug() {
+  const bug = document.getElementById('bug');
+  const out = document.getElementById('dbgOut');
+  const pos = Math.floor(Math.random() * 70) + 15;
+  bug.style.left = pos + '%';
+  out.textContent = '> tracing… looking for bugs…';
+  setTimeout(() => {
+    bug.classList.add('found');
+    out.textContent = `> 🐛 bug found at position ${pos}% → fixed ✓`;
+    setTimeout(() => bug.classList.remove('found'), 700);
+  }, 850);
+}
+
+/* ===== 18. Comment ===== */
+let cmtOn = false;
+function toggleComment() {
+  cmtOn = !cmtOn;
+  const out = document.getElementById('cmtOut');
+  if (cmtOn) {
+    out.textContent = '// this is a comment — computer ignores it';
+  } else {
+    out.textContent = '> comment removed — code runs normally';
+  }
+}
+
+/* ===== 19. File ===== */
+function runFileWrite() {
+  document.getElementById('fileOut').textContent =
+    '> open("data.txt","w") → write("Hello World") → close() ✓';
+}
+function runFileRead() {
+  document.getElementById('fileOut').textContent =
+    '> open("data.txt","r") → read() → "Hello World" → close() ✓';
+}
+
+/* ===== 20. Syntax ===== */
+function runSyntax(ok) {
+  const out = document.getElementById('synOut');
+  if (ok) {
+    out.textContent = '> if (x > 0) { print("ok"); } → ✓ syntax valid';
+  } else {
+    out.textContent = '> if (x > 0 { print("ok") → ✗ SyntaxError: missing ")"';
+  }
+}
+
+/* ===== Init ===== */
+initArray();
+</script>
+
+</body>
+</html>
