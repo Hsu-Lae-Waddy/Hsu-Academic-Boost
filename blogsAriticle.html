@@ -3,24 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explore Articles | Hsu Academic Boost — Knowledge &amp; Ideas</title>
+   <title>Hsu Academic Boost</title>
+<link rel="icon" type="image/png" href="LogoHAB-removebg-preview.png">
     <meta name="description" content="Discover interesting ideas, technology, programming, and stories from the world of computer science.">
-<meta name="description" content="Hsu Academic Boost is an interactive educational platform for children to learn coding, ICT, computer science, and digital skills through games, quizzes, and creative projects.">
+    <meta property="og:site_name" content="Hsu Academic Boost">
 
-<meta property="og:site_name" content="Hsu Academic Boost">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Hsu Academic Boost",
+      "alternateName": ["HAB", "Hsu Academic Boost - Interactive Learning"],
+      "url": "https://hsuacademicboot.netlify.app/"
+    }
+    </script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Hsu Academic Boost",
-  "alternateName": [
-    "HAB",
-    "Hsu Academic Boost - Interactive Learning"
-  ],
-  "url": "https://hsuacademicboot.netlify.app/"
-}
-</script>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,42 +38,38 @@
     </script>
 
     <style>
-        /* Main background: gradient with solid teal fallback */
+        /* Simple, high-readability background */
         body {
-            background-color: #14b8a6; /* fallback */
-            background-image: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #0f766e 100%);
-            background-attachment: fixed;
-            min-height: 100vh;
+            background-color:#414d5a; /* light slate */
         }
     </style>
 </head>
 
-<body class="font-sans text-slate-100 antialiased selection:bg-teal-500 selection:text-slate-950">
+<body class="font-sans text-slate-800 antialiased">
 
     <!-- ============ NAVBAR ============ -->
-    <!-- Navbar -->
-    <nav class="bg-slate-950 border-b border-slate-800 sticky top-0 z-50">
+    <nav class="bg-black border-b border-slate-200 sticky top-0 z-50 shadow-sm">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <h1 class="text-2xl font-bold text-teal-500">
+            <h1 class="text-2xl font-bold text-teal-600">
                 🎓 Hsu Academic Boost
             </h1>
 
             <button onclick="history.back()"
-                    class="bg-teal-500 hover:bg-teal-600 text-slate-950 font-semibold px-5 py-2 rounded-lg transition">
+                    class="bg-teal-500 hover:bg-teal-600 text-white font-semibold px-5 py-2 rounded-lg transition">
                 Back Home
             </button>
         </div>
     </nav>
 
 
-    <!-- ============ HAB Articles | Image Gallery Style ============ -->
-    <section id="blogs" class="max-w-7xl mx-auto px-6 py-20">
+    <!-- ============ ARTICLES SECTION ============ -->
+    <section id="blogs" class="max-w-7xl mx-auto px-6 py-16">
 
         <!-- Section Heading -->
         <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-10 gap-4">
 
             <div>
-                <p class="text-teal-400 text-sm font-bold tracking-widest uppercase mb-3">
+                <p class="text-teal-600 text-sm font-bold tracking-widest uppercase mb-3">
                     HAB · Knowledge &amp; Ideas
                 </p>
 
@@ -84,14 +77,14 @@
                     Explore Articles
                 </h2>
 
-                <p class="text-slate-400 mt-3 max-w-lg">
+                <p class="text-slate-100 mt-3 max-w-lg">
                     Discover interesting ideas, technology, programming,
                     and stories from the world of computer science.
                 </p>
             </div>
 
             <a href="#blogs"
-               class="text-sm font-semibold text-teal-400 hover:text-teal-300">
+               class="text-sm font-semibold text-teal-600 hover:text-teal-700">
                 Latest Stories →
             </a>
 
@@ -100,62 +93,64 @@
 
         <!-- Featured Article -->
         <a href="blogs/networkWorking.html"
-           class="group relative block w-full h-[320px] md:h-[440px] rounded-2xl overflow-hidden mb-6 ring-1 ring-slate-800">
+           class="group block w-full rounded-2xl overflow-hidden mb-8 border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
 
-            <img src="images/Blogsimage/howNetworkworking.jpg"
-                 alt="How the Internet Works"
-                 loading="lazy"
-                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="relative h-[280px] md:h-[400px]">
+                <img src="images/Blogsimage/howNetworkworking.jpg"
+                     alt="How the Internet Works"
+                     loading="lazy"
+                     class="w-full h-full object-cover">
 
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
 
-            <div class="absolute bottom-0 left-0 p-6 md:p-10 max-w-3xl">
+                <div class="absolute bottom-0 left-0 p-6 md:p-10 max-w-3xl">
 
-                <span class="inline-block text-xs font-semibold tracking-wider text-white bg-teal-600 px-3 py-1 rounded-md mb-4">
-                    FEATURED ARTICLE
-                </span>
+                    <span class="inline-block text-xs font-semibold tracking-wider text-white bg-teal-600 px-3 py-1 rounded-md mb-4">
+                        FEATURED ARTICLE
+                    </span>
 
-                <p class="text-sm text-gray-200 mb-3">
-                    NETWORKING · COMPUTER SCIENCE
-                </p>
+                    <p class="text-sm text-gray-200 mb-3">
+                        NETWORKING · COMPUTER SCIENCE
+                    </p>
 
-                <h3 class="text-2xl md:text-4xl font-bold text-white leading-snug">
-                    အင်တာနက်ကို နေ့တိုင်းသုံးနေပေမယ့် သူ့ရဲ့ အလုပ်လုပ်ပုံတွေကိုရော သိပြီးပြီလား?
-                </h3>
+                    <h3 class="text-2xl md:text-3xl font-bold text-white leading-snug">
+                        အင်တာနက်ကို နေ့တိုင်းသုံးနေပေမယ့် သူ့ရဲ့ အလုပ်လုပ်ပုံတွေကိုရော သိပြီးပြီလား?
+                    </h3>
 
-                <p class="text-white/80 text-sm mt-4 font-medium">
-                    Read Article <span class="inline-block transition-transform group-hover:translate-x-2">→</span>
-                </p>
+                    <p class="text-white/90 text-sm mt-4 font-medium">
+                        Read Article <span class="inline-block transition-transform group-hover:translate-x-2">→</span>
+                    </p>
 
+                </div>
             </div>
         </a>
 
 
-        <!-- Article Image Gallery -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Article Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
             <!-- Article 2 -->
             <a href="blogs/Luddite.html"
-               class="group relative h-72 md:h-80 rounded-xl overflow-hidden ring-1 ring-slate-800">
+               class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
 
-                <img src="images/Blogsimage/Luddite.jpg"
-                     alt="Luddite and Artificial Intelligence"
-                     loading="lazy"
-                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <div class="relative h-48">
+                    <img src="images/Blogsimage/Luddite.jpg"
+                         alt="Luddite and Artificial Intelligence"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+                </div>
 
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-
-                <div class="absolute bottom-0 p-5">
-                    <span class="text-xs font-semibold tracking-wider text-teal-300">
+                <div class="p-5">
+                    <span class="text-xs font-semibold tracking-wider text-teal-600">
                         ARTIFICIAL INTELLIGENCE
                     </span>
 
-                    <h3 class="text-xl font-bold text-white mt-2 leading-snug">
+                    <h3 class="text-lg font-bold text-slate-900 mt-2 leading-snug">
                         Did you know that word "Luddite"?
                         AI ကို ကြောက်တဲ့သူတွေဟာ Luddite တွေလား?
                     </h3>
 
-                    <p class="text-sm text-white/80 mt-3 transition-transform duration-300 group-hover:translate-x-1">
+                    <p class="text-sm text-teal-600 font-medium mt-3 transition-transform duration-300 group-hover:translate-x-1">
                         Read Article →
                     </p>
                 </div>
@@ -164,25 +159,25 @@
 
             <!-- Article 3 -->
             <a href="blogs/virus.html"
-               class="group relative h-72 md:h-80 rounded-xl overflow-hidden ring-1 ring-slate-800">
+               class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
 
-                <img src="images/Blogsimage/virushuman.jpg"
-                     alt="Computer Virus"
-                     loading="lazy"
-                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <div class="relative h-48">
+                    <img src="images/Blogsimage/virushuman.jpg"
+                         alt="Computer Virus"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+                </div>
 
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-
-                <div class="absolute bottom-0 p-5">
-                    <span class="text-xs font-semibold tracking-wider text-teal-300">
+                <div class="p-5">
+                    <span class="text-xs font-semibold tracking-wider text-teal-600">
                         CYBERSECURITY
                     </span>
 
-                    <h3 class="text-xl font-bold text-white mt-2 leading-snug">
+                    <h3 class="text-lg font-bold text-slate-900 mt-2 leading-snug">
                         ⚠️ အန္တရာယ်အများဆုံး Virus က Computer ထဲမှာ မရှိဘူး။
                     </h3>
 
-                    <p class="text-sm text-white/80 mt-3 transition-transform duration-300 group-hover:translate-x-1">
+                    <p class="text-sm text-teal-600 font-medium mt-3 transition-transform duration-300 group-hover:translate-x-1">
                         Read Article →
                     </p>
                 </div>
@@ -191,25 +186,25 @@
 
             <!-- Article 4 -->
             <a href="blogs/ProgrammerWhat.html"
-               class="group relative h-72 md:h-80 rounded-xl overflow-hidden ring-1 ring-slate-800">
+               class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
 
-                <img src="images/Blogsimage/post1.png"
-                     alt="Programming"
-                     loading="lazy"
-                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <div class="relative h-48">
+                    <img src="images/Blogsimage/post1.png"
+                         alt="Programming"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+                </div>
 
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-
-                <div class="absolute bottom-0 p-5">
-                    <span class="text-xs font-semibold tracking-wider text-teal-300">
+                <div class="p-5">
+                    <span class="text-xs font-semibold tracking-wider text-teal-600">
                         PROGRAMMING
                     </span>
 
-                    <h3 class="text-xl font-bold text-white mt-2 leading-snug">
+                    <h3 class="text-lg font-bold text-slate-900 mt-2 leading-snug">
                         💻 Programming ဆိုတာ Code ရေးတတ်ရုံနဲ့ ပြီးသွားတယ် ထင်လား?
                     </h3>
 
-                    <p class="text-sm text-white/80 mt-3 transition-transform duration-300 group-hover:translate-x-1">
+                    <p class="text-sm text-teal-600 font-medium mt-3 transition-transform duration-300 group-hover:translate-x-1">
                         Read Article →
                     </p>
                 </div>
@@ -218,27 +213,27 @@
 
             <!-- Article 5 -->
             <a href="blogs/ILoveyou.html"
-               class="group relative h-72 md:h-80 rounded-xl overflow-hidden ring-1 ring-slate-800">
+               class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
 
-                <img src="blogs/Love2.jpg"
-                     alt="ILOVEYOU Email Virus"
-                     loading="lazy"
-                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <div class="relative h-48">
+                    <img src="blogs/Love2.jpg"
+                         alt="ILOVEYOU Email Virus"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+                </div>
 
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-
-                <div class="absolute bottom-0 p-5">
-                    <span class="text-xs font-semibold tracking-wider text-teal-300">
+                <div class="p-5">
+                    <span class="text-xs font-semibold tracking-wider text-teal-600">
                         VIRUS HISTORY
                     </span>
 
-                    <h3 class="text-xl font-bold text-white mt-2 leading-snug">
+                    <h3 class="text-lg font-bold text-slate-900 mt-2 leading-snug">
                         💌 "ILOVEYOU" ❤️
                         ဒီစာလေးကို Email ထဲမှာ မြင်လိုက်ရရင်...
                         သင် ဖွင့်ကြည့်မိမလား?
                     </h3>
 
-                    <p class="text-sm text-white/80 mt-3 transition-transform duration-300 group-hover:translate-x-1">
+                    <p class="text-sm text-teal-600 font-medium mt-3 transition-transform duration-300 group-hover:translate-x-1">
                         Read Article →
                     </p>
                 </div>
@@ -247,25 +242,25 @@
 
             <!-- Article 6 -->
             <a href="blogs/Trojan.html"
-               class="group relative h-72 md:h-80 rounded-xl overflow-hidden ring-1 ring-slate-800">
+               class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
 
-                <img src="blogs/tro1.jpg"
-                     alt="Trojan Horse"
-                     loading="lazy"
-                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <div class="relative h-48">
+                    <img src="blogs/tro1.jpg"
+                         alt="Trojan Horse"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+                </div>
 
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-
-                <div class="absolute bottom-0 p-5">
-                    <span class="text-xs font-semibold tracking-wider text-teal-300">
+                <div class="p-5">
+                    <span class="text-xs font-semibold tracking-wider text-teal-600">
                         CYBERSECURITY
                     </span>
 
-                    <h3 class="text-xl font-bold text-white mt-2 leading-snug">
+                    <h3 class="text-lg font-bold text-slate-900 mt-2 leading-snug">
                         🐴 အန္တရာယ်ဆိုတာ အမြဲတမ်း ကြောက်စရာကောင်းတဲ့ပုံစံနဲ့ ရောက်လာတာ မဟုတ်ဘူး။
                     </h3>
 
-                    <p class="text-sm text-white/80 mt-3 transition-transform duration-300 group-hover:translate-x-1">
+                    <p class="text-sm text-teal-600 font-medium mt-3 transition-transform duration-300 group-hover:translate-x-1">
                         Read Article →
                     </p>
                 </div>
@@ -274,26 +269,52 @@
 
             <!-- Article 7 -->
             <a href="blogs/b.html"
-               class="group relative h-72 md:h-80 rounded-xl overflow-hidden ring-1 ring-slate-800">
+               class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
 
-                <img src="blogs/coverda.jpg"
-                     alt="How Digital Content Reaches Your Device"
-                     loading="lazy"
-                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <div class="relative h-48">
+                    <img src="blogs/coverda.jpg"
+                         alt="How Digital Content Reaches Your Device"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+                </div>
 
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-
-                <div class="absolute bottom-0 p-5">
-                    <span class="text-xs font-semibold tracking-wider text-teal-300">
+                <div class="p-5">
+                    <span class="text-xs font-semibold tracking-wider text-teal-600">
                         COMPUTER SCIENCE
                     </span>
 
-                    <h3 class="text-xl font-bold text-white mt-2 leading-snug">
+                    <h3 class="text-lg font-bold text-slate-900 mt-2 leading-snug">
                         သင်ဒီစာသားကို ဖတ်နေတယ်… ဒီပုံကို ကြည့်နေတယ်…
                         ဒါပေမယ့် ဒီအရာတွေ အားလုံး ဘယ်လို ကွန်ပျူတာ (သို့) ဖုန်းထဲကို သွားရောက်နေသလဲ? 🤔
                     </h3>
 
-                    <p class="text-sm text-white/80 mt-3 transition-transform duration-300 group-hover:translate-x-1">
+                    <p class="text-sm text-teal-600 font-medium mt-3 transition-transform duration-300 group-hover:translate-x-1">
+                        Read Article →
+                    </p>
+                </div>
+            </a>
+
+            <!-- Article 8 -->
+            <a href="blogs/looppost.html"
+               class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
+
+                <div class="relative h-48">
+                    <img src="images/nestloopwithclockexample.jpg"
+                         alt="🔄 LOOP နဲ့ NESTED LOOP ဆိုတာ ဘာလဲ? ဘယ်လိုအလုပ်လုပ်သလဲ?"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+                </div>
+
+                <div class="p-5">
+                    <span class="text-xs font-semibold tracking-wider text-teal-600">
+                        COMPUTER SCIENCE
+                    </span>
+
+                    <h3 class="text-lg font-bold text-slate-900 mt-2 leading-snug">
+                        "🔄 LOOP နဲ့ NESTED LOOP ဆိုတာ ဘာလဲ? ဘယ်လိုအလုပ်လုပ်သလဲ?"
+                    </h3>
+
+                    <p class="text-sm text-teal-600 font-medium mt-3 transition-transform duration-300 group-hover:translate-x-1">
                         Read Article →
                     </p>
                 </div>
@@ -304,34 +325,31 @@
     </section>
 
 
-  
-
-
     <!-- ============ FOOTER ============ -->
-    <footer id="contact" class="bg-slate-950 border-t border-slate-800">
+    <footer id="contact" class="bg-black border-t border-slate-200 mt-10">
         <div class="max-w-7xl mx-auto px-6 py-14">
 
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
 
                 <div>
-                    <a href="index.html" class="text-teal-500 font-bold text-xl">
+                    <a href="index.html" class="text-teal-600 font-bold text-xl">
                         🎓 Hsu Academic Boost
                     </a>
-                    <p class="text-sm text-slate-400 mt-3 max-w-sm">
+                    <p class="text-sm text-slate-600 mt-3 max-w-sm">
                         Knowledge &amp; Ideas — computer science, networking,
                         cybersecurity and programming, explained in Burmese.
                     </p>
                 </div>
 
-                <ul class="flex flex-wrap items-center gap-6 text-sm font-medium text-slate-400">
-                    <li><a href="index.html" class="hover:text-teal-400 transition-colors">Home</a></li>
-                    <li><a href="#blogs" class="hover:text-teal-400 transition-colors">Articles</a></li>
-                    <li><a href="#about" class="hover:text-teal-400 transition-colors">About</a></li>
-                    <li><a href="mailto:hello@hab.com" class="hover:text-teal-400 transition-colors">Contact</a></li>
+                <ul class="flex flex-wrap items-center gap-6 text-sm font-medium text-slate-600">
+                    <li><a href="index.html" class="hover:text-teal-600 transition-colors">Home</a></li>
+                    <li><a href="#blogs" class="hover:text-teal-600 transition-colors">Articles</a></li>
+                    <li><a href="#about" class="hover:text-teal-600 transition-colors">About</a></li>
+                    <li><a href="mailto:hello@hab.com" class="hover:text-teal-600 transition-colors">Contact</a></li>
                 </ul>
             </div>
 
-            <div class="border-t border-slate-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="border-t border-slate-200 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <p class="text-xs text-slate-500">© <span id="year"></span> Hsu Academic Boost. All rights reserved.</p>
                 <p class="text-xs text-slate-500">A personal space for sharing what I learn — explained simply.</p>
             </div>
@@ -341,7 +359,6 @@
 
     <!-- ============ SCRIPTS ============ -->
     <script>
-        // Auto year
         document.getElementById('year').textContent = new Date().getFullYear();
     </script>
 

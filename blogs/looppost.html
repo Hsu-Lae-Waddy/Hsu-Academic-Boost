@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<style>
+    html, body { height: 100%; margin: 0; background-color: burlywood; }
+    * { font-family: 'Outfit', sans-serif; box-sizing: border-box; }
+    .mono { font-family: 'Space Mono', monospace; }
+
+    li { margin-bottom: 0.4rem; color: #0a0d12; line-height: 2; }
+</style>
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Hsu Academic Boost — Loop & Nested Loop</title>
+    <link rel="icon" type="image/png" href="LogoHAB-removebg-preview.png">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-slate-100">
+
+<!-- Navbar -->
+
+<nav class="bg-slate-950">
+
+<div class="max-w-6xl mx-auto flex justify-between items-center p-5">
+
+<h1 class="text-white text-2xl font-bold">
+
+🎓 Hsu Academic Boost
+
+</h1>
+
+<a href="../index.html#blogs"
+class="bg-teal-500 text-white px-5 py-2 rounded-lg hover:bg-teal-600">
+
+← Back to Blog
+
+</a>
+
+</div>
+
+</nav>
+
+
+<!-- Hero Image -->
+
+<section>
+<p class="m-4"><strong>Image credit:</strong>  Hsu Academic Boost. (2026). Loop and Nested Loop illustration.
+    <br><strong>Source:</strong>  Hsu Academic Boost.</p>
+<img src="../images/nestloop2.png"
+class="w-full h-full object-cover">
+
+
+</section>
+<!-- Article -->
+
+<section class="max-w-4xl mx-auto bg-white shadow-lg rounded-xl p-10 -mt-20 relative ">
+
+<h1 class="text-3xl font-bold mt-6">
+"🔄 LOOP နဲ့ NESTED LOOP ဆိုတာ ဘာလဲ? ဘယ်လိုအလုပ်လုပ်သလဲ?"
+</h1>
+
+<div class="flex gap-40 text-gray-500 mt-5">
+
+<span>🗓 2 January 2027</span>
+
+
+
+<span>👤 Teacher Hsu Lae Waddy</span>
+
+</div>
+
+<hr class="my-8">
+
+<p class="leading-8 text-lg text-gray-700">
+
+Programming ကို စလေ့လာတဲ့အခါ မကြာခဏ တွေ့ရမယ့် Concept တစ်ခုကတော့ Loop နဲ့ Nested Loop ပဲ ဖြစ်ပါတယ်။
+ဒီနှစ်ခုကို နားလည်ထားရင် Pattern Printing, Multiplication Table, Christmas Tree နဲ့ အခြား Programming Problems တွေကို ဖြေရှင်းတဲ့အခါ ပိုပြီးလွယ်ကူလာပါလိမ့်မယ်။
+ဒါဆို အခြေခံကနေ စပြီး နားလည်အောင် လေ့လာကြည့်ရအောင်နော်။ ❤️
+</p>
+
+<h2 class="text-3xl font-bold m-3">
+
+🔄 1. What is a Loop?
+
+</h2>
+
+<p class="leading-8 mt-5 text-gray-700">
+
+Loop ဆိုတာ Programming မှာ တူညီတဲ့ Instruction (အမိန့်ပေးချက်) တစ်ခုကို အကြိမ်ကြိမ် ပြန်လည်လုပ်ဆောင်ပေးတဲ့ Programming Structure တစ်ခု ဖြစ်ပါတယ်။
+</p>
+
+<p class="m-3">
+
+ရိုးရိုးလေးပြောရရင် -
+</p>
+
+<div class="bg-slate-100 rounded-xl p-6 my-4">
+<p class="mono text-lg font-bold text-teal-700">Loop = Do something again and again.</p>
+</div>
+
+<p class="m-3">
+
+ဥပမာ - ကိုယ်က Push-up 5 ကြိမ် လုပ်ရမယ်ဆိုပါစို့။
+</p>
+
+<ul class="list-disc ml-8 mt-5 space-y-2">
+
+<li>Push-up တစ်ကြိမ်လုပ်မယ်။</li>
+<li>နောက်တစ်ကြိမ် ထပ်လုပ်မယ်။</li>
+<li>ဒီလိုနဲ့ 5 ကြိမ်ပြည့်တဲ့အထိ ဆက်လုပ်မယ်။</li>
+
+</ul>
+
+<p class="mt-3">ဒါဟာ Loop ရဲ့ အခြေခံသဘောတရားပါပဲ။</p>
+
+<hr class="my-10">
+
+<h2 class="text-3xl font-bold m-3">
+
+🔄 2. Types of Loop
+
+</h2>
+
+<p class="leading-8 mt-5 text-gray-700">
+
+Loop ကို အလုပ်လုပ်ပုံအရ အဓိကအားဖြင့် နှစ်မျိုး ခွဲပြီး နားလည်နိုင်ပါတယ်။
+</p>
+
+<div class="bg-slate-100 rounded-xl p-6 my-4">
+<h3 class="text-2xl font-bold mb-3">✅ Definite Loop</h3>
+<p class="leading-8 text-gray-700">
+
+Definite Loop ဆိုတာ Loop ကို ဘယ်နှစ်ကြိမ် လုပ်ဆောင်ရမလဲဆိုတာ ကြိုတင်သိထားတဲ့ Loop ဖြစ်ပါတယ်။
+</p>
+<p class="m-3">ဥပမာ -</p>
+<ul class="list-disc ml-8 mt-2 space-y-2">
+<li>Repeat 5 times.</li>
+<li>Print your name 10 times.</li>
+<li>Run a task 20 times.</li>
+</ul>
+<p class="mt-3">ဘယ်နှစ်ကြိမ်လုပ်ရမယ်ဆိုတာ အစကတည်းက သတ်မှတ်ထားတာ ဖြစ်ပါတယ်။</p>
+</div>
+
+<div class="bg-slate-100 rounded-xl p-6 my-4">
+<h3 class="text-2xl font-bold mb-3">❓ Indefinite Loop</h3>
+<p class="leading-8 text-gray-700">
+
+Indefinite Loop ဆိုတာ Loop ကို ဘယ်နှစ်ကြိမ် လုပ်ဆောင်ရမလဲဆိုတာ အတိအကျ ကြိုမသိဘဲ သတ်မှတ်ထားတဲ့ Condition (အခြေအနေ) တစ်ခု ပြည့်မီတဲ့အထိ ဆက်လက်လုပ်ဆောင်တဲ့ Loop ဖြစ်ပါတယ်။
+</p>
+<p class="m-3">ဥပမာ -</p>
+<ul class="list-disc ml-8 mt-2 space-y-2">
+<li>Keep asking for a password until it is correct.</li>
+<li>Keep playing until the game is over.</li>
+<li>Repeat until the task is completed.</li>
+</ul>
+<p class="mt-3">ဒီမှာ အကြိမ်အရေအတွက်ကို ကြိုတင်သတ်မှတ်ထားတာမဟုတ်ဘဲ Condition ပြည့်မှ ရပ်သွားတာ ဖြစ်ပါတယ်။</p>
+</div>
+
+<div class="bg-teal-50 rounded-xl p-6 my-4 border border-teal-200">
+<h3 class="text-2xl font-bold mb-3">📝 Quick Summary</h3>
+<ul class="list-disc ml-8 mt-2 space-y-2">
+<li>🔄 Loop = Instruction တွေကို ထပ်ခါထပ်ခါ လုပ်ဆောင်ခြင်း။</li>
+<li>✅ Definite Loop = အကြိမ်အရေအတွက်ကို ကြိုတင်သိထားခြင်း။</li>
+<li>❓ Indefinite Loop = Condition ပြည့်မီတဲ့အထိ ဆက်လုပ်ဆောင်ခြင်း။</li>
+</ul>
+</div>
+
+<hr class="my-10">
+
+<h2 class="text-3xl font-bold m-3">
+
+🔄🔄 3. What is a Nested Loop?
+
+</h2>
+
+<p class="leading-8 mt-5 text-gray-700">
+
+ဒီနေရာမှာ နောက်ထပ် စိတ်ဝင်စားစရာကောင်းတဲ့ Concept တစ်ခု ရှိပါတယ်။
+Nested Loop ဆိုတာကတော့ Loop တစ်ခုရဲ့ အတွင်းထဲမှာ နောက်ထပ် Loop တစ်ခု ထည့်သွင်းအသုံးပြုထားခြင်း ဖြစ်ပါတယ်။
+</p>
+
+<p class="m-3">
+
+ရိုးရိုးလေးပြောရရင် -
+</p>
+
+<div class="bg-slate-100 rounded-xl p-6 my-4">
+<p class="mono text-lg font-bold text-teal-700">Nested Loop = A Loop inside another Loop.</p>
+</div>
+
+<h3 class="text-2xl font-bold mt-6">🏋️ ဥပမာ - Exercise နဲ့ စဉ်းစားကြည့်ရအောင်။</h3>
+
+<p class="leading-8 mt-5 text-gray-700">
+
+Push-up 10 ကြိမ်ကို 3 Sets လုပ်ရမယ်ဆိုပါစို့။
+</p>
+
+<ul class="list-disc ml-8 mt-5 space-y-2">
+<li>Set 1 → Push-up 10 ကြိမ်</li>
+<li>Set 2 → Push-up 10 ကြိမ်</li>
+<li>Set 3 → Push-up 10 ကြိမ်</li>
+</ul>
+
+<p class="mt-3">ဒီနေရာမှာ -</p>
+
+<ul class="list-disc ml-8 mt-2 space-y-2">
+<li>🔹 Outer Loop = 3 Sets</li>
+<li>🔹 Inner Loop = တစ် Set ကို Push-up 10 ကြိမ်</li>
+</ul>
+
+<p class="mt-3">အလုပ်လုပ်ပုံကတော့ -</p>
+
+<p class="leading-8 mt-5 text-gray-700">
+
+ပထမဆုံး Outer Loop က Set 1 ကို စတင်ပါတယ်။ အဲဒီအချိန်မှာ Inner Loop က Push-up 10 ကြိမ် အပြည့်လုပ်ပေးရပါမယ်။
+10 ကြိမ်ပြည့်သွားမှ Outer Loop က Set 2 ကို ရောက်သွားမှာပါ။
+Set 2 မှာလည်း Push-up 10 ကြိမ် ထပ်လုပ်မယ်။ ဒီလိုနဲ့ Set 3 အထိ ဆက်သွားပါမယ်။
+</p>
+
+<div class="bg-slate-100 rounded-xl p-6 my-4">
+<p class="text-lg font-bold">ဒါဆို စုစုပေါင်း -</p>
+<p class="mono text-xl font-bold text-teal-700 mt-2">3 Sets × 10 Push-ups = 30 Push-ups</p>
+</div>
+
+<p class="leading-8 mt-5 text-gray-700">
+
+ဒီမှာ မှတ်ထားရမှာက Outer Loop တစ်ကြိမ် လည်ပတ်တိုင်း Inner Loop က သူ့အလုပ်ကို အစအဆုံး အရင်လုပ်ဆောင်ပေးရတာပါ။
+</p>
+
+<hr class="my-10">
+
+<h2 class="text-3xl font-bold m-3">
+
+🕒 4. Nested Loop ကို Clock နဲ့ နားလည်ကြည့်ရအောင်
+
+</h2>
+
+<p class="leading-8 mt-5 text-gray-700">
+
+Nested Loop ကို နားလည်ဖို့ နေ့စဉ်ဘဝမှာ မြင်တွေ့နေရတဲ့ နာရီ (Clock) ကို ဥပမာယူကြည့်ရအောင်။
+နာရီတစ်လုံးမှာ အချိန်ကို ဘယ်လိုရေတွက်သလဲ?
+</p>
+
+<ul class="list-disc ml-8 mt-5 space-y-2">
+<li>1 Minute မှာ 60 Seconds ရှိတယ်။</li>
+<li>1 Hour မှာ 60 Minutes ရှိတယ်။</li>
+<li>1 Day မှာ 24 Hours ရှိတယ်။</li>
+</ul>
+
+<p class="mt-3">ဒီအရာတွေကို Nested Loop နဲ့ ချိတ်ဆက်ပြီး စဉ်းစားကြည့်ရအောင်။</p>
+
+<h3 class="text-2xl font-bold mt-6">⏱️ အရင်ဆုံး Seconds ကို ကြည့်မယ်။</h3>
+
+<p class="leading-8 mt-5 text-gray-700">
+
+နာရီမှာ Seconds က 1 ကနေ 60 အထိ တစ်စက္ကန့်ချင်း တိုးသွားပါတယ်။
+60 Seconds ပြည့်သွားတဲ့အခါ Seconds က ပြန်စပြီး Minutes က 1 မိနစ် တိုးသွားပါတယ်။
+ဒီမှာ Seconds ကို ရေတွက်ပေးနေတဲ့ Loop တစ်ခု ရှိတယ်လို့ စဉ်းစားနိုင်ပါတယ်။
+</p>
+
+<h3 class="text-2xl font-bold mt-6">🕒 ဒါဆို Minutes ကရော?</h3>
+
+<p class="leading-8 mt-5 text-gray-700">
+
+Minutes ကလည်း 1 ကနေ 60 အထိ ရေတွက်ပါတယ်။
+ဒါပေမဲ့ Minutes တစ်မိနစ် တိုးဖို့အတွက် Seconds က 60 ပြည့်ဖို့ လိုပါတယ်။
+ဆိုလိုတာက -
+</p>
+
+<ul class="list-disc ml-8 mt-2 space-y-2">
+<li>Seconds 60 ပြည့်မယ်။</li>
+<li>Minutes 1 တိုးမယ်။</li>
+<li>Seconds က ပြန်စမယ်။</li>
+<li>နောက်ထပ် Seconds 60 ပြည့်မယ်။</li>
+<li>Minutes ထပ်တိုးမယ်။</li>
+</ul>
+
+<p class="mt-3">ဒီလိုနဲ့ Minutes 60 ပြည့်သွားတဲ့အခါ Hours က 1 နာရီ တိုးသွားပါတယ်။</p>
+
+<h3 class="text-2xl font-bold mt-6">🕰️ Hours ကရော ဘယ်လိုလဲ?</h3>
+
+<p class="leading-8 mt-5 text-gray-700">
+
+Hours က 1 ကနေ 24 အထိ ရေတွက်ပါတယ်။
+Minutes 60 ပြည့်တိုင်း Hours က 1 တိုးပါတယ်။
+24 Hours ပြည့်သွားရင် တစ်ရက် (1 Day) ပြည့်သွားပါပြီ။
+</p>
+
+<div class="bg-slate-100 rounded-xl p-6 my-4">
+<h3 class="text-2xl font-bold mb-3">💡 ဒါဆို Nested Loop နဲ့ ဘယ်လိုဆက်စပ်နေလဲ?</h3>
+<p class="leading-8 text-gray-700">
+
+ဒီမှာ Loop တွေရဲ့ အလုပ်လုပ်ပုံကို ကြည့်ပါ။
+</p>
+<ul class="list-disc ml-8 mt-3 space-y-2">
+<li><strong>Outer Loop (Day)</strong> → တစ်ရက်အတွင်း 24 Hours ကို ထိန်းချုပ်ပေးတယ်။</li>
+<li><strong>Middle Loop (Hour)</strong> → တစ်နာရီအတွင်း 60 Minutes ကို ထိန်းချုပ်ပေးတယ်။</li>
+<li><strong>Inner Loop (Minute)</strong> → တစ်မိနစ်အတွင်း 60 Seconds ကို ထိန်းချုပ်ပေးတယ်။</li>
+</ul>
+<p class="leading-8 mt-3 text-gray-700">
+
+အတွင်းဆုံး Loop ဖြစ်တဲ့ Seconds က အရင်ဆုံး သူ့အလုပ်ကို ပြီးအောင်လုပ်ရပါတယ်။
+Seconds 60 ပြည့်မှ Minutes တစ်ခု တိုးမယ်။ Minutes 60 ပြည့်မှ Hours တစ်ခု တိုးမယ်။ Hours 24 ပြည့်မှ Day တစ်ရက် ပြည့်မယ်။
+ဒါကြောင့် Loop တစ်ခုအတွင်းမှာ နောက်ထပ် Loop တွေ ထည့်ပြီး အဆင့်ဆင့် လုပ်ဆောင်စေတာဟာ Nested Loop ရဲ့ သဘောတရားနဲ့ ဆင်တူပါတယ်။
+</p>
+</div>
+
+<h3 class="text-2xl font-bold mt-6">♾️ ဒါပေမဲ့ နာရီက ဘာကြောင့် အမြဲလည်ပတ်နေတာလဲ?</h3>
+
+<p class="leading-8 mt-5 text-gray-700">
+
+နာရီတစ်လုံးက 24 Hours ပြည့်သွားတာနဲ့ အလုပ်ရပ်မသွားပါဘူး။
+နောက်တစ်ရက်အတွက် အချိန်ကို ထပ်မံရေတွက်ပါတယ်။
+ဒီလိုနဲ့ နာရီတစ်လုံးဟာ အချိန်ဆက်လက်လည်ပတ်နေသရွေ့ ထပ်ခါထပ်ခါ အလုပ်လုပ်နေပါတယ်။
+ဒါကြောင့် Clock ဥပမာမှာ -
+</p>
+
+<div class="bg-slate-100 rounded-xl p-6 my-4">
+<p class="mono text-lg font-bold text-teal-700">Seconds → Minutes → Hours → Days → Repeat Again</p>
+</div>
+
+<p class="leading-8 mt-5 text-gray-700">
+
+ဆိုတဲ့ အဆင့်ဆင့် လုပ်ဆောင်ပုံကို တွေ့နိုင်ပါတယ်။
+</p>
+
+<div class="bg-teal-50 rounded-xl p-6 my-4 border border-teal-200">
+<h3 class="text-2xl font-bold mb-3">📌 အဓိက မှတ်ထားရမှာက</h3>
+<p class="leading-8 text-gray-700">
+
+Nested Loop ဆိုတာ Loop တစ်ခုက အလုပ်လုပ်နေတဲ့အချိန်မှာ သူ့အတွင်းက Loop ကလည်း ထပ်ခါထပ်ခါ အလုပ်လုပ်ပေးရတာပါ။
+Clock ကို ကြည့်ပြီး Seconds တစ်ခုချင်းစီ၊ Minutes တစ်မိနစ်ချင်းစီ၊ Hours တစ်နာရီချင်းစီ ဘယ်လိုတိုးသွားသလဲဆိုတာ စဉ်းစားကြည့်ပါ။ ဒါဟာ Nested Loop ရဲ့ အလုပ်လုပ်ပုံကို နားလည်ဖို့ ကောင်းတဲ့
+ဥပမာတစ်ခု ဖြစ်ပါတယ်။ ❤️
+</p>
+</div>
+
+<hr class="my-10">
+
+<div class="bg-slate-100 rounded-xl p-6">
+
+<h3 class="text-2xl font-bold mb-3">
+
+❤️ Final Reminder
+
+</h3>
+
+<p class="leading-8 text-gray-700">
+
+Coding မှာ Code တစ်ကြောင်းချင်းစီကို အလွတ်ကျက်ထားတာထက် ဘာကြောင့် ဒီလိုရေးရသလဲ၊ ဘယ်လိုအလုပ်လုပ်သလဲဆိုတာ နားလည်ဖို့က ပိုအရေးကြီးပါတယ်။
+Loop ကို နားလည်ရင် Repetition ကို နားလည်လာမယ်။
+Nested Loop ကို နားလည်ရင် Repetition inside Repetition ကို နားလည်လာမယ်။
+ဒါကြောင့် Code ကို မြင်တာနဲ့ အဖြေကို ချက်ချင်းမစဉ်းစားဘဲ Outer Loop ဘယ်နှစ်ကြိမ်လည်မလဲ၊ Inner Loop က ဘယ်အချိန်မှာ စပြီး ဘယ်အချိန်မှာ ပြီးမလဲ ဆိုတာကို အရင်စဉ်းစားကြည့်ပါနော်။ 💡
+</p>
+
+<p class="m-2 text-teal-600 font-bold">🚀 Learn Smart. Build Strong Future.</p>
+<p class="m-2 text-teal-600 font-bold">💻 Hsu Academic Boost (HAB)</p>
+<p class="m-2 text-gray-700">👉 ဒီသင်ခန်းစာနဲ့ အခြား Computer Science သင်ခန်းစာတွေကို အခမဲ့ လေ့လာနိုင်ပါတယ်။</p>
+</div>
+
+</section>
+
+
+</body>
+
+</html>
